@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="NF Suplementos">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Ofertas de fim de ano · NF Suplementos Votuporanga">
-<meta property="og:description" content="53 produtos originais com preço. Monte seu pedido e receba no mesmo dia em Votuporanga.">
+<meta property="og:description" content="52 produtos originais com preço. Monte seu pedido e receba no mesmo dia em Votuporanga.">
 <meta property="og:url" content="https://nfsuplementosvotu.com.br/catalogo/">
 <meta property="og:image" content="https://nfsuplementosvotu.com.br/assets/og-nf-suplementos.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--preto:#000;--branco:#fff;--papel:#f1f1ee;--cinza:#666;--linha:#deded9;--laranja:#ff6b1a;--verde:#128c4a;
+:root{--preto:#000;--branco:#fff;--papel:#f1f1ee;--cinza:#666;--linha:#deded9;--laranja:#b6ff1a;--verde:#128c4a;
 --titulo:"Anton","Arial Narrow",Impact,sans-serif;--texto:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--larg:1240px;--topo:62px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -81,7 +81,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chip{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--linha);white-space:nowrap}
 .chip:hover{border-color:#000}
 .chip.ativo{background:#000;border-color:#000;color:#fff}
-.chip-of{border-color:var(--laranja);color:#b84300}
+.chip-of{border-color:#000;color:#000;background:var(--laranja)}
 .chip-of.ativo{background:var(--laranja);border-color:var(--laranja);color:#000}
 
 /* seções */
@@ -214,7 +214,7 @@ body.aberto{overflow:hidden}
 @media(min-width:760px){.passos{grid-template-columns:repeat(3,1fr);gap:20px}.abre-in{padding:44px 16px 46px}}
 
 /* sabores e combo de dois produtos */
-.p-sabor{margin:6px 0 0;font-size:12px;font-weight:600;color:#000;display:inline-block;background:#ffe6d6;border-radius:6px;padding:2px 7px}
+.p-sabor{margin:6px 0 0;font-size:12px;font-weight:600;color:#000;display:inline-block;background:#eef0ea;border-radius:6px;padding:2px 7px}
 .p-img2{grid-template-columns:1fr 1fr;padding:0 6%}
 .p-img2 img{width:100%;height:80%}
 .obs-aviso{display:block;font-size:13px;color:#000;background:#ffe6d6;border-radius:10px;padding:8px 10px;margin-bottom:8px;line-height:1.35}
@@ -225,8 +225,8 @@ body.aberto{overflow:hidden}
 
 /* ===== fim de ano 2026: faixa, combos em carrossel, ultimas unidades ===== */
 .faixa-ano{display:inline-block;margin:0 0 14px;background:var(--laranja);color:#000;font-weight:700;font-size:13px;letter-spacing:.4px;text-transform:uppercase;padding:7px 12px;border-radius:999px;animation:faixa 2.4s ease-in-out infinite}
-@keyframes faixa{0%,100%{box-shadow:0 0 0 0 rgba(255,107,26,.55)}50%{box-shadow:0 0 0 8px rgba(255,107,26,0)}}
-.p-ultimas{margin:6px 0 0;display:inline-block;align-self:flex-start;font-size:11.5px;font-weight:700;color:#b84300;background:#fff1e8;border-radius:999px;padding:2px 9px}
+@keyframes faixa{0%,100%{box-shadow:0 0 0 0 rgba(182,255,26,.55)}50%{box-shadow:0 0 0 8px rgba(182,255,26,0)}}
+.p-ultimas{margin:6px 0 0;display:inline-block;align-self:flex-start;font-size:11.5px;font-weight:700;color:#1d3300;background:#e9ffc2;border-radius:999px;padding:2px 9px}
 .combos{margin:4px 0 30px}
 .combos-h{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 16px;margin-bottom:14px}
 .combos-h h3{margin:0;flex:1 1 100%;font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:clamp(26px,6vw,40px);line-height:1;color:#fff}
@@ -249,6 +249,13 @@ body.aberto{overflow:hidden}
 .pontos span.on{background:var(--laranja);width:20px;border-radius:5px}
 .of-sub{margin:0 0 12px;font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:clamp(22px,5vw,32px);line-height:1;color:#fff}
 @media(prefers-reduced-motion:reduce){.p-combo{opacity:1;transform:none;transition:none}}
+/* 13/12 (Nathan): topo menor, faixa de fim de ano em destaque */
+.abre h1 span{font-size:clamp(34px,8.6vw,70px);max-width:14ch}
+.faixa-ano{display:block;width:fit-content;font-family:var(--titulo);font-weight:400;font-size:clamp(26px,7.4vw,54px);line-height:1.02;letter-spacing:.3px;padding:12px 18px;border-radius:14px;margin:4px 0 18px}
+.faixa-ano small{display:block;font-family:var(--texto);font-weight:700;font-size:clamp(14px,3.6vw,20px);letter-spacing:.3px;margin-top:4px;text-transform:none}
+/* combos com foto de estudio (fundo preto da propria foto) */
+.p-combo .p-img{background:#000}
+.p-combo .p-img img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
 
 </style>
 </head>
@@ -263,9 +270,9 @@ body.aberto{overflow:hidden}
 
 <section class="abre">
 <div class="abre-in">
-<p class="faixa-ano">Ofertas de fim de ano · Loja toda em oferta</p>
+<p class="faixa-ano">Ofertas de fim de ano<small>Loja toda em oferta</small></p>
 <h1>Suplementos em Votuporanga. <span>Monte seu pedido e receba hoje.</span></h1>
-<p class="abre-p">43 produtos e 10 combos com preço de fim de ano. Entrega grátis na cidade para pedido feito até as 14h. Você escolhe aqui e fecha com a Fernanda no WhatsApp.</p>
+<p class="abre-p">43 produtos e 9 combos com preço de fim de ano. Entrega grátis na cidade para pedido feito até as 14h. Você escolhe aqui e fecha com a Fernanda no WhatsApp.</p>
 <ol class="passos">
 <li><span><b>Adicione</b> os produtos ao pedido</span></li>
 <li><span><b>Confira</b> a lista e diga o sabor</span></li>
@@ -292,154 +299,139 @@ body.aberto{overflow:hidden}
 <div class="combos-h"><h3>Combos de fim de ano</h3><p>Arraste para o lado e veja todos. O valor cheio de cada item e o preço do combo.</p>
 <div class="setas"><button type="button" class="seta" data-dir="-1" aria-label="Combo anterior">‹</button><button type="button" class="seta" data-dir="1" aria-label="Próximo combo">›</button></div></div>
 <div class="trilho" id="trilho" tabindex="0">
-<article class="p p-combo" data-sabor="1" data-id="treino-completo" data-nome="Combo Kit Treino Completo (Whey 2W Isolado + Concentrado Byopure 900g + Creatina 345g Byopure + Coqueteleira NF + 2x Sachê Byopure)" data-preco="25990" data-busca="combo kit treino completo combo kit treino completo (whey 2w isolado + concentrado byopure 900g + creatina 345g byopure + coqueteleira nf + 2x sachê byopure) whey 2w isolado + concentrado byopure 900g + creatina 345g byopure + coqueteleira nf + 2x sachê byopure (dose única)">
-<div class="p-img"><span class="selo">-23%</span><img src="mockups/combo-treino-completo.png" alt="Combo Kit Treino Completo (Whey 2W Isolado + Concentrado Byopure 900g + Creatina 345g Byopure + Coqueteleira NF + 2x Sachê Byopure)" loading="lazy" decoding="async" width="300" height="300"></div>
+<article class="p p-combo" data-sabor="1" data-id="treino-completo" data-nome="Combo Kit Treino Completo (Whey 2W Isolado + Concentrado Byopure 900g + Creatina 345g Byopure + Coqueteleira NF + 2x Sachê Byopure)" data-preco="27380" data-busca="combo kit treino completo combo kit treino completo (whey 2w isolado + concentrado byopure 900g + creatina 345g byopure + coqueteleira nf + 2x sachê byopure) whey 2w isolado + concentrado byopure 900g + creatina 345g byopure + coqueteleira nf + 2x sachê byopure (dose única)">
+<div class="p-img"><span class="selo">-19%</span><img src="mockups/combo-treino-completo-foto.jpg" alt="Combo Kit Treino Completo (Whey 2W Isolado + Concentrado Byopure 900g + Creatina 345g Byopure + Coqueteleira NF + 2x Sachê Byopure)" loading="lazy" decoding="async" width="300" height="300"></div>
 <div class="p-txt">
 <p class="p-marca">Combo</p>
 <h3 class="p-nome">KIT TREINO COMPLETO</h3>
 <p class="p-desc">Whey 2W Isolado + Concentrado Byopure 900g + Creatina 345g Byopure + Coqueteleira NF + 2x Sachê Byopure (dose única)</p><p class="p-sabor">Sabores conforme a disponibilidade</p>
 </div>
 <div class="p-pe">
-<p class="p-preco"><s>R$ 338,90</s><strong>R$ 259,90</strong></p>
+<p class="p-preco"><s>R$ 338,90</s><strong>R$ 273,80</strong></p>
 <div class="qtd" data-qtd>
 <button type="button" class="menos" aria-label="Tirar um Combo Kit Treino Completo (Whey 2W Isolado + Concentrado Byopure 900g + Creatina 345g Byopure + Coqueteleira NF + 2x Sachê Byopure) do pedido" hidden>−</button>
 <span class="n" aria-live="polite" hidden>0</span>
 <button type="button" class="mais" aria-label="Adicionar Combo Kit Treino Completo (Whey 2W Isolado + Concentrado Byopure 900g + Creatina 345g Byopure + Coqueteleira NF + 2x Sachê Byopure) ao pedido"><span class="mais-t">Adicionar</span><span class="mais-s" aria-hidden="true">+</span></button>
 </div>
 </div>
-</article><article class="p p-combo" data-sabor="1" data-id="crazyness" data-nome="Combo Whey Crazyness + Creatina 210g + Coqueteleira (Whey Crazyness 1kg Byopure + Creatina 210g Byopure + Coqueteleira NF)" data-preco="12990" data-busca="combo kit crazyness + creatina combo whey crazyness + creatina 210g + coqueteleira (whey crazyness 1kg byopure + creatina 210g byopure + coqueteleira nf) whey crazyness 1kg byopure + creatina 210g byopure + coqueteleira nf">
-<div class="p-img"><span class="selo">-40%</span><img src="mockups/combo-crazyness.png" alt="Combo Whey Crazyness + Creatina 210g + Coqueteleira (Whey Crazyness 1kg Byopure + Creatina 210g Byopure + Coqueteleira NF)" loading="lazy" decoding="async" width="300" height="300"></div>
+</article><article class="p p-combo" data-sabor="1" data-id="crazyness" data-nome="Combo Whey Crazyness + Creatina 210g + Coqueteleira (Whey Crazyness 1kg Byopure + Creatina 210g Byopure + Coqueteleira NF)" data-preco="13980" data-busca="combo kit crazyness + creatina combo whey crazyness + creatina 210g + coqueteleira (whey crazyness 1kg byopure + creatina 210g byopure + coqueteleira nf) whey crazyness 1kg byopure + creatina 210g byopure + coqueteleira nf">
+<div class="p-img"><span class="selo">-35%</span><img src="mockups/combo-crazyness-foto.jpg" alt="Combo Whey Crazyness + Creatina 210g + Coqueteleira (Whey Crazyness 1kg Byopure + Creatina 210g Byopure + Coqueteleira NF)" loading="lazy" decoding="async" width="300" height="300"></div>
 <div class="p-txt">
 <p class="p-marca">Combo</p>
 <h3 class="p-nome">KIT CRAZYNESS + CREATINA</h3>
 <p class="p-desc">Whey Crazyness 1kg Byopure + Creatina 210g Byopure + Coqueteleira NF</p><p class="p-sabor">Sabores conforme a disponibilidade</p>
 </div>
 <div class="p-pe">
-<p class="p-preco"><s>R$ 214,80</s><strong>R$ 129,90</strong></p>
+<p class="p-preco"><s>R$ 214,80</s><strong>R$ 139,80</strong></p>
 <div class="qtd" data-qtd>
 <button type="button" class="menos" aria-label="Tirar um Combo Whey Crazyness + Creatina 210g + Coqueteleira (Whey Crazyness 1kg Byopure + Creatina 210g Byopure + Coqueteleira NF) do pedido" hidden>−</button>
 <span class="n" aria-live="polite" hidden>0</span>
 <button type="button" class="mais" aria-label="Adicionar Combo Whey Crazyness + Creatina 210g + Coqueteleira (Whey Crazyness 1kg Byopure + Creatina 210g Byopure + Coqueteleira NF) ao pedido"><span class="mais-t">Adicionar</span><span class="mais-s" aria-hidden="true">+</span></button>
 </div>
 </div>
-</article><article class="p p-combo" data-sabor="1" data-id="energia" data-nome="Combo Kit Energia (Pré-treino Crazybull 300g Byopure + Cafeína 60 cáps Byopure + 2x Gel Z2 40g)" data-preco="10990" data-busca="combo kit energia combo kit energia (pré-treino crazybull 300g byopure + cafeína 60 cáps byopure + 2x gel z2 40g) pré-treino crazybull 300g byopure + cafeína 60 cáps byopure + 2x gel z2 40g">
-<div class="p-img"><span class="selo">-27%</span><img src="mockups/combo-energia.png" alt="Combo Kit Energia (Pré-treino Crazybull 300g Byopure + Cafeína 60 cáps Byopure + 2x Gel Z2 40g)" loading="lazy" decoding="async" width="300" height="300"></div>
+</article><article class="p p-combo" data-sabor="1" data-id="energia" data-nome="Combo Kit Energia (Pré-treino Crazybull 300g Byopure + Cafeína 60 cáps Byopure + 2x Gel Z2 40g)" data-preco="12090" data-busca="combo kit energia combo kit energia (pré-treino crazybull 300g byopure + cafeína 60 cáps byopure + 2x gel z2 40g) pré-treino crazybull 300g byopure + cafeína 60 cáps byopure + 2x gel z2 40g">
+<div class="p-img"><span class="selo">-20%</span><img src="mockups/combo-energia-foto.jpg" alt="Combo Kit Energia (Pré-treino Crazybull 300g Byopure + Cafeína 60 cáps Byopure + 2x Gel Z2 40g)" loading="lazy" decoding="async" width="300" height="300"></div>
 <div class="p-txt">
 <p class="p-marca">Combo</p>
 <h3 class="p-nome">KIT ENERGIA</h3>
 <p class="p-desc">Pré-treino Crazybull 300g Byopure + Cafeína 60 cáps Byopure + 2x Gel Z2 40g</p><p class="p-sabor">Sabores conforme a disponibilidade</p>
 </div>
 <div class="p-pe">
-<p class="p-preco"><s>R$ 150,90</s><strong>R$ 109,90</strong></p>
+<p class="p-preco"><s>R$ 150,90</s><strong>R$ 120,90</strong></p>
 <div class="qtd" data-qtd>
 <button type="button" class="menos" aria-label="Tirar um Combo Kit Energia (Pré-treino Crazybull 300g Byopure + Cafeína 60 cáps Byopure + 2x Gel Z2 40g) do pedido" hidden>−</button>
 <span class="n" aria-live="polite" hidden>0</span>
 <button type="button" class="mais" aria-label="Adicionar Combo Kit Energia (Pré-treino Crazybull 300g Byopure + Cafeína 60 cáps Byopure + 2x Gel Z2 40g) ao pedido"><span class="mais-t">Adicionar</span><span class="mais-s" aria-hidden="true">+</span></button>
 </div>
 </div>
-</article><article class="p p-combo" data-sabor="1" data-id="massa" data-nome="Combo Kit Massa (Mammut Mass 3kg Dowmith + Maltodextrina 1kg New Nutrition + Coqueteleira NF)" data-preco="9990" data-busca="combo kit massa combo kit massa (mammut mass 3kg dowmith + maltodextrina 1kg new nutrition + coqueteleira nf) mammut mass 3kg dowmith + maltodextrina 1kg new nutrition + coqueteleira nf">
-<div class="p-img"><span class="selo">-43%</span><img src="mockups/combo-massa.png" alt="Combo Kit Massa (Mammut Mass 3kg Dowmith + Maltodextrina 1kg New Nutrition + Coqueteleira NF)" loading="lazy" decoding="async" width="300" height="300"></div>
+</article><article class="p p-combo" data-sabor="1" data-id="massa" data-nome="Combo Kit Massa (Mammut Mass 3kg Dowmith + Maltodextrina 1kg New Nutrition + Coqueteleira NF)" data-preco="11470" data-busca="combo kit massa combo kit massa (mammut mass 3kg dowmith + maltodextrina 1kg new nutrition + coqueteleira nf) mammut mass 3kg dowmith + maltodextrina 1kg new nutrition + coqueteleira nf">
+<div class="p-img"><span class="selo">-34%</span><img src="mockups/combo-massa-foto.jpg" alt="Combo Kit Massa (Mammut Mass 3kg Dowmith + Maltodextrina 1kg New Nutrition + Coqueteleira NF)" loading="lazy" decoding="async" width="300" height="300"></div>
 <div class="p-txt">
 <p class="p-marca">Combo</p>
 <h3 class="p-nome">KIT MASSA</h3>
 <p class="p-desc">Mammut Mass 3kg Dowmith + Maltodextrina 1kg New Nutrition + Coqueteleira NF</p><p class="p-sabor">Sabores conforme a disponibilidade</p>
 </div>
 <div class="p-pe">
-<p class="p-preco"><s>R$ 174,90</s><strong>R$ 99,90</strong></p>
+<p class="p-preco"><s>R$ 174,90</s><strong>R$ 114,70</strong></p>
 <div class="qtd" data-qtd>
 <button type="button" class="menos" aria-label="Tirar um Combo Kit Massa (Mammut Mass 3kg Dowmith + Maltodextrina 1kg New Nutrition + Coqueteleira NF) do pedido" hidden>−</button>
 <span class="n" aria-live="polite" hidden>0</span>
 <button type="button" class="mais" aria-label="Adicionar Combo Kit Massa (Mammut Mass 3kg Dowmith + Maltodextrina 1kg New Nutrition + Coqueteleira NF) ao pedido"><span class="mais-t">Adicionar</span><span class="mais-s" aria-hidden="true">+</span></button>
 </div>
 </div>
-</article><article class="p p-combo" data-sabor="1" data-id="corrida" data-nome="Combo Kit Prova e Corrida (3x Gel Z2 40g + 3x Carbs Gel Dobro + 4x Hydramaxi Sachê Sudract + Salt Caps 60 cáps Byopure)" data-preco="5990" data-busca="combo kit prova e corrida combo kit prova e corrida (3x gel z2 40g + 3x carbs gel dobro + 4x hydramaxi sachê sudract + salt caps 60 cáps byopure) 3x gel z2 40g + 3x carbs gel dobro + 4x hydramaxi sachê sudract + salt caps 60 cáps byopure">
-<div class="p-img"><span class="selo">-48%</span><img src="mockups/combo-corrida.png" alt="Combo Kit Prova e Corrida (3x Gel Z2 40g + 3x Carbs Gel Dobro + 4x Hydramaxi Sachê Sudract + Salt Caps 60 cáps Byopure)" loading="lazy" decoding="async" width="300" height="300"></div>
+</article><article class="p p-combo" data-sabor="1" data-id="corrida" data-nome="Combo Kit Prova e Corrida (3x Gel Z2 40g + 3x Carbs Gel Dobro + 4x Hydramaxi Sachê Sudract + Salt Caps 60 cáps Byopure)" data-preco="7020" data-busca="combo kit prova e corrida combo kit prova e corrida (3x gel z2 40g + 3x carbs gel dobro + 4x hydramaxi sachê sudract + salt caps 60 cáps byopure) 3x gel z2 40g + 3x carbs gel dobro + 4x hydramaxi sachê sudract + salt caps 60 cáps byopure">
+<div class="p-img"><span class="selo">-39%</span><img src="mockups/combo-corrida-foto.jpg" alt="Combo Kit Prova e Corrida (3x Gel Z2 40g + 3x Carbs Gel Dobro + 4x Hydramaxi Sachê Sudract + Salt Caps 60 cáps Byopure)" loading="lazy" decoding="async" width="300" height="300"></div>
 <div class="p-txt">
 <p class="p-marca">Combo</p>
 <h3 class="p-nome">KIT PROVA E CORRIDA</h3>
 <p class="p-desc">3x Gel Z2 40g + 3x Carbs Gel Dobro + 4x Hydramaxi Sachê Sudract + Salt Caps 60 cáps Byopure</p><p class="p-sabor">Sabores conforme a disponibilidade</p>
 </div>
 <div class="p-pe">
-<p class="p-preco"><s>R$ 115,60</s><strong>R$ 59,90</strong></p>
+<p class="p-preco"><s>R$ 115,60</s><strong>R$ 70,20</strong></p>
 <div class="qtd" data-qtd>
 <button type="button" class="menos" aria-label="Tirar um Combo Kit Prova e Corrida (3x Gel Z2 40g + 3x Carbs Gel Dobro + 4x Hydramaxi Sachê Sudract + Salt Caps 60 cáps Byopure) do pedido" hidden>−</button>
 <span class="n" aria-live="polite" hidden>0</span>
 <button type="button" class="mais" aria-label="Adicionar Combo Kit Prova e Corrida (3x Gel Z2 40g + 3x Carbs Gel Dobro + 4x Hydramaxi Sachê Sudract + Salt Caps 60 cáps Byopure) ao pedido"><span class="mais-t">Adicionar</span><span class="mais-s" aria-hidden="true">+</span></button>
 </div>
 </div>
-</article><article class="p p-combo" data-id="vitaminas" data-nome="Combo Kit Vitaminas (Byovit 60 cáps Byopure + Vitamina C 60 cáps Byopure + Vitamina D 60 cáps Byopure)" data-preco="5490" data-busca="combo kit vitaminas combo kit vitaminas (byovit 60 cáps byopure + vitamina c 60 cáps byopure + vitamina d 60 cáps byopure) byovit 60 cáps byopure + vitamina c 60 cáps byopure + vitamina d 60 cáps byopure">
-<div class="p-img"><span class="selo">-55%</span><img src="mockups/combo-vitaminas.png" alt="Combo Kit Vitaminas (Byovit 60 cáps Byopure + Vitamina C 60 cáps Byopure + Vitamina D 60 cáps Byopure)" loading="lazy" decoding="async" width="300" height="300"></div>
+</article><article class="p p-combo" data-id="vitaminas" data-nome="Combo Kit Vitaminas (Byovit 60 cáps Byopure + Vitamina C 60 cáps Byopure + Vitamina D 60 cáps Byopure)" data-preco="6480" data-busca="combo kit vitaminas combo kit vitaminas (byovit 60 cáps byopure + vitamina c 60 cáps byopure + vitamina d 60 cáps byopure) byovit 60 cáps byopure + vitamina c 60 cáps byopure + vitamina d 60 cáps byopure">
+<div class="p-img"><span class="selo">-47%</span><img src="mockups/combo-vitaminas-foto.jpg" alt="Combo Kit Vitaminas (Byovit 60 cáps Byopure + Vitamina C 60 cáps Byopure + Vitamina D 60 cáps Byopure)" loading="lazy" decoding="async" width="300" height="300"></div>
 <div class="p-txt">
 <p class="p-marca">Combo</p>
 <h3 class="p-nome">KIT VITAMINAS</h3>
 <p class="p-desc">Byovit 60 cáps Byopure + Vitamina C 60 cáps Byopure + Vitamina D 60 cáps Byopure</p>
 </div>
 <div class="p-pe">
-<p class="p-preco"><s>R$ 122,90</s><strong>R$ 54,90</strong></p>
+<p class="p-preco"><s>R$ 122,90</s><strong>R$ 64,80</strong></p>
 <div class="qtd" data-qtd>
 <button type="button" class="menos" aria-label="Tirar um Combo Kit Vitaminas (Byovit 60 cáps Byopure + Vitamina C 60 cáps Byopure + Vitamina D 60 cáps Byopure) do pedido" hidden>−</button>
 <span class="n" aria-live="polite" hidden>0</span>
 <button type="button" class="mais" aria-label="Adicionar Combo Kit Vitaminas (Byovit 60 cáps Byopure + Vitamina C 60 cáps Byopure + Vitamina D 60 cáps Byopure) ao pedido"><span class="mais-t">Adicionar</span><span class="mais-s" aria-hidden="true">+</span></button>
 </div>
 </div>
-</article><article class="p p-combo" data-sabor="1" data-id="lipo-z-saches" data-nome="Combo Lipo Z + 3 sachês de whey (Lipo Z Crazyness 60 cápsulas + 3x Sachê Byopure)" data-preco="6990" data-busca="combo lipo z + 3 sachês de whey combo lipo z + 3 sachês de whey (lipo z crazyness 60 cápsulas + 3x sachê byopure) lipo z crazyness 60 cápsulas + 3x sachê byopure (dose única)">
-<div class="p-img"><span class="selo">-36%</span><img src="mockups/combo-lipo-z-saches.png" alt="Combo Lipo Z + 3 sachês de whey (Lipo Z Crazyness 60 cápsulas + 3x Sachê Byopure)" loading="lazy" decoding="async" width="300" height="300"></div>
+</article><article class="p p-combo" data-sabor="1" data-id="lipo-z-saches" data-nome="Combo Lipo Z + 3 sachês de whey (Lipo Z Crazyness 60 cápsulas + 3x Sachê Byopure)" data-preco="8090" data-busca="combo lipo z + 3 sachês de whey combo lipo z + 3 sachês de whey (lipo z crazyness 60 cápsulas + 3x sachê byopure) lipo z crazyness 60 cápsulas + 3x sachê byopure (dose única)">
+<div class="p-img"><span class="selo">-26%</span><img src="mockups/combo-lipo-z-saches-foto.jpg" alt="Combo Lipo Z + 3 sachês de whey (Lipo Z Crazyness 60 cápsulas + 3x Sachê Byopure)" loading="lazy" decoding="async" width="300" height="300"></div>
 <div class="p-txt">
 <p class="p-marca">Combo</p>
 <h3 class="p-nome">LIPO Z + 3 SACHÊS DE WHEY</h3>
 <p class="p-desc">Lipo Z Crazyness 60 cápsulas + 3x Sachê Byopure (dose única)</p><p class="p-sabor">Sabores conforme a disponibilidade</p>
 </div>
 <div class="p-pe">
-<p class="p-preco"><s>R$ 110,00</s><strong>R$ 69,90</strong></p>
+<p class="p-preco"><s>R$ 110,00</s><strong>R$ 80,90</strong></p>
 <div class="qtd" data-qtd>
 <button type="button" class="menos" aria-label="Tirar um Combo Lipo Z + 3 sachês de whey (Lipo Z Crazyness 60 cápsulas + 3x Sachê Byopure) do pedido" hidden>−</button>
 <span class="n" aria-live="polite" hidden>0</span>
 <button type="button" class="mais" aria-label="Adicionar Combo Lipo Z + 3 sachês de whey (Lipo Z Crazyness 60 cápsulas + 3x Sachê Byopure) ao pedido"><span class="mais-t">Adicionar</span><span class="mais-s" aria-hidden="true">+</span></button>
 </div>
 </div>
-</article><article class="p p-combo" data-id="noite" data-nome="Combo Magnésio Inositol + Melatonina (Magnésio Inositol + Melatonina 30ml Nutra Gold)" data-preco="9990" data-busca="combo kit magnésio + melatonina combo magnésio inositol + melatonina (magnésio inositol + melatonina 30ml nutra gold) magnésio inositol + melatonina 30ml nutra gold">
-<div class="p-img"><span class="selo">-31%</span><img src="mockups/combo-noite.png" alt="Combo Magnésio Inositol + Melatonina (Magnésio Inositol + Melatonina 30ml Nutra Gold)" loading="lazy" decoding="async" width="300" height="300"></div>
+</article><article class="p p-combo" data-id="noite" data-nome="Combo Magnésio Inositol + Melatonina (Magnésio Inositol + Melatonina 30ml Nutra Gold)" data-preco="10980" data-busca="combo kit magnésio + melatonina combo magnésio inositol + melatonina (magnésio inositol + melatonina 30ml nutra gold) magnésio inositol + melatonina 30ml nutra gold">
+<div class="p-img"><span class="selo">-24%</span><img src="mockups/combo-noite-foto.jpg" alt="Combo Magnésio Inositol + Melatonina (Magnésio Inositol + Melatonina 30ml Nutra Gold)" loading="lazy" decoding="async" width="300" height="300"></div>
 <div class="p-txt">
 <p class="p-marca">Combo</p>
 <h3 class="p-nome">KIT MAGNÉSIO + MELATONINA</h3>
 <p class="p-desc">Magnésio Inositol + Melatonina 30ml Nutra Gold</p>
 </div>
 <div class="p-pe">
-<p class="p-preco"><s>R$ 144,00</s><strong>R$ 99,90</strong></p>
+<p class="p-preco"><s>R$ 144,00</s><strong>R$ 109,80</strong></p>
 <div class="qtd" data-qtd>
 <button type="button" class="menos" aria-label="Tirar um Combo Magnésio Inositol + Melatonina (Magnésio Inositol + Melatonina 30ml Nutra Gold) do pedido" hidden>−</button>
 <span class="n" aria-live="polite" hidden>0</span>
 <button type="button" class="mais" aria-label="Adicionar Combo Magnésio Inositol + Melatonina (Magnésio Inositol + Melatonina 30ml Nutra Gold) ao pedido"><span class="mais-t">Adicionar</span><span class="mais-s" aria-hidden="true">+</span></button>
 </div>
 </div>
-</article><article class="p p-combo" data-sabor="1" data-id="nf" data-nome="Combo Camiseta NF + Coqueteleira + 2 sachês (Camiseta Dry Fit NF + Coqueteleira NF + 2x Sachê Byopure)" data-preco="2990" data-busca="combo kit nf combo camiseta nf + coqueteleira + 2 sachês (camiseta dry fit nf + coqueteleira nf + 2x sachê byopure) camiseta dry fit nf + coqueteleira nf + 2x sachê byopure (dose única)">
-<div class="p-img"><span class="selo">-49%</span><img src="mockups/combo-nf.png" alt="Combo Camiseta NF + Coqueteleira + 2 sachês (Camiseta Dry Fit NF + Coqueteleira NF + 2x Sachê Byopure)" loading="lazy" decoding="async" width="300" height="300"></div>
+</article><article class="p p-combo" data-sabor="1" data-id="nf" data-nome="Combo Camiseta NF + Coqueteleira + 2 sachês (Camiseta Dry Fit NF + Coqueteleira NF + 2x Sachê Byopure)" data-preco="3880" data-busca="combo kit nf combo camiseta nf + coqueteleira + 2 sachês (camiseta dry fit nf + coqueteleira nf + 2x sachê byopure) camiseta dry fit nf + coqueteleira nf + 2x sachê byopure (dose única)">
+<div class="p-img"><span class="selo">-34%</span><img src="mockups/combo-nf-foto.jpg" alt="Combo Camiseta NF + Coqueteleira + 2 sachês (Camiseta Dry Fit NF + Coqueteleira NF + 2x Sachê Byopure)" loading="lazy" decoding="async" width="300" height="300"></div>
 <div class="p-txt">
 <p class="p-marca">Combo</p>
 <h3 class="p-nome">KIT NF</h3>
 <p class="p-desc">Camiseta Dry Fit NF + Coqueteleira NF + 2x Sachê Byopure (dose única)</p><p class="p-sabor">Sabores conforme a disponibilidade</p>
 </div>
 <div class="p-pe">
-<p class="p-preco"><s>R$ 58,90</s><strong>R$ 29,90</strong></p>
+<p class="p-preco"><s>R$ 58,90</s><strong>R$ 38,80</strong></p>
 <div class="qtd" data-qtd>
 <button type="button" class="menos" aria-label="Tirar um Combo Camiseta NF + Coqueteleira + 2 sachês (Camiseta Dry Fit NF + Coqueteleira NF + 2x Sachê Byopure) do pedido" hidden>−</button>
 <span class="n" aria-live="polite" hidden>0</span>
 <button type="button" class="mais" aria-label="Adicionar Combo Camiseta NF + Coqueteleira + 2 sachês (Camiseta Dry Fit NF + Coqueteleira NF + 2x Sachê Byopure) ao pedido"><span class="mais-t">Adicionar</span><span class="mais-s" aria-hidden="true">+</span></button>
-</div>
-</div>
-</article><article class="p p-combo" data-sabor="1" data-id="degustacao" data-nome="Combo Degustação 5 sachês Byopure (5x Sachê Byopure)" data-preco="2990" data-busca="combo kit degustação 5 sachês combo degustação 5 sachês byopure (5x sachê byopure) 5x sachê byopure (dose única)">
-<div class="p-img"><span class="selo">-15%</span><img src="mockups/combo-degustacao.png" alt="Combo Degustação 5 sachês Byopure (5x Sachê Byopure)" loading="lazy" decoding="async" width="300" height="300"></div>
-<div class="p-txt">
-<p class="p-marca">Combo</p>
-<h3 class="p-nome">KIT DEGUSTAÇÃO 5 SACHÊS</h3>
-<p class="p-desc">5x Sachê Byopure (dose única)</p><p class="p-sabor">Sabores conforme a disponibilidade</p>
-</div>
-<div class="p-pe">
-<p class="p-preco"><s>R$ 35,00</s><strong>R$ 29,90</strong></p>
-<div class="qtd" data-qtd>
-<button type="button" class="menos" aria-label="Tirar um Combo Degustação 5 sachês Byopure (5x Sachê Byopure) do pedido" hidden>−</button>
-<span class="n" aria-live="polite" hidden>0</span>
-<button type="button" class="mais" aria-label="Adicionar Combo Degustação 5 sachês Byopure (5x Sachê Byopure) ao pedido"><span class="mais-t">Adicionar</span><span class="mais-s" aria-hidden="true">+</span></button>
 </div>
 </div>
 </article>

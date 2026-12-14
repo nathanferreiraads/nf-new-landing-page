@@ -144,7 +144,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <section class="abre">
 <div class="abre-in">
-<p class="faixa-ano">Ofertas de fim de ano · Loja toda em oferta</p>
+<p class="faixa-ano">Ofertas de fim de ano<small>Loja toda em oferta</small></p>
 <h1>Suplementos em Votuporanga. <span>Monte seu pedido e receba hoje.</span></h1>
 <p class="abre-p">{len(POR_ID)} produtos e {len(D["ofertas"]["combos"])} combos com preço de fim de ano. Entrega grátis na cidade para pedido feito até as 14h. Você escolhe aqui e fecha com a Fernanda no WhatsApp.</p>
 <ol class="passos">

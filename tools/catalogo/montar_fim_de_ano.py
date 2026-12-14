@@ -84,17 +84,19 @@ cats = [
  ]},
 ]
 POR = {i["id"]: i for c in cats for i in c["itens"]}
+if os.path.exists(os.path.join(R, "catalogo", "mockups", "sache-foto.png")): POR["byopure-saches"]["img"] = M + "sache-foto.png"
 
 def C(id, nome, falado, itens, por, img_ids, sabores=True):
     """itens: [(id, quantidade)]; o 'de' e a soma dos precos normais (sache sem preco normal: R$ 7,00)"""
     def cent(s): return round(float(s.replace(".", "").replace(",", ".")) * 100)
     de = sum(cent(POR[i]["de"] or POR[i]["preco"]) * q for i, q in itens)
     soma_por = sum(cent(POR[i]["preco"]) * q for i, q in itens)
-    assert cent(por) < soma_por, (id, por, soma_por)
+    # Nathan (13/12): o combo custa a SOMA dos precos de oferta (sem desconto extra; sache cobrado a R$ 7,00, nada de brinde)
+    por = "%d,%02d" % (soma_por // 100, soma_por % 100)
     desc = " + ".join(("%dx " % q if q > 1 else "") + POR[i]["falado"] for i, q in itens)
     curto = " + ".join(("%dx " % q if q > 1 else "") + POR[i]["falado"].replace(" (dose única)", "") for i, q in itens)
     return {"id": id, "marca": "Combo", "nome": nome, "falado": falado + " (" + curto + ")", "desc": desc, "de": "%d,%02d" % (de // 100, de % 100),
-            "preco": por, "img": M + "combo-" + id + ".png", "itens": itens, "_imgs": img_ids, "sabores": sabores}
+            "preco": por, "img": M + "combo-" + id + ("-foto.jpg" if os.path.exists(os.path.join(R, "catalogo", "mockups", "combo-" + id + "-foto.jpg")) else ".png"), "itens": itens, "_imgs": img_ids, "sabores": sabores}
 
 combos = [
  C("treino-completo", "KIT TREINO COMPLETO", "Combo Kit Treino Completo", [("byopure-whey-2w-isolado-conc", 1), ("byopure-creatina-pura-345g", 1), ("nf-suplementos-coqueteleira-nf", 1), ("byopure-saches", 2)], "259,90", ["byopure-whey-2w-isolado-conc", "byopure-creatina-pura-345g", "nf-suplementos-coqueteleira-nf"]),
@@ -106,7 +108,6 @@ combos = [
  C("lipo-z-saches", "LIPO Z + 3 SACHÊS DE WHEY", "Combo Lipo Z + 3 sachês de whey", [("byopure-crazyness-lipo-z-60cps", 1), ("byopure-saches", 3)], "69,90", ["byopure-crazyness-lipo-z-60cps", "byopure-saches"]),
  C("noite", "KIT MAGNÉSIO + MELATONINA", "Combo Magnésio Inositol + Melatonina", [("byopure-magnesio-inositol", 1), ("nutra-gold-melatonina-30ml", 1)], "99,90", ["byopure-magnesio-inositol", "nutra-gold-melatonina-30ml"], False),
  C("nf", "KIT NF", "Combo Camiseta NF + Coqueteleira + 2 sachês", [("nf-suplementos-camiseta-dry-fit-nf", 1), ("nf-suplementos-coqueteleira-nf", 1), ("byopure-saches", 2)], "29,90", ["nf-suplementos-camiseta-dry-fit-nf", "nf-suplementos-coqueteleira-nf", "byopure-saches"]),
- C("degustacao", "KIT DEGUSTAÇÃO 5 SACHÊS", "Combo Degustação 5 sachês Byopure", [("byopure-saches", 5)], "29,90", ["byopure-saches"]),
 ]
 
 # ---------- imagens ----------
@@ -132,7 +133,10 @@ def abre(rel):
             if r > 238 and g > 238 and b > 238: px[x, y] = (255, 255, 255, 0)
     bb = im.getbbox(); return im.crop(bb) if bb else im
 for c in combos:
-    imgs = [abre(POR[i]["img"]) for i in c["_imgs"]]
+    if c["img"].endswith("-foto.jpg"):   # foto de estudio do Codex (13/12): nao monta o recorte
+        del c["_imgs"]; continue
+    imgs = [abre(POR[i]["img"]) for i in c["_imgs"] if i != "byopure-saches" or os.path.exists(os.path.join(MK, "sache-foto.png"))]
+    if not imgs: imgs = [abre("mockups/saches-byopure.png")]
     W, H = 900, 900; tela = Image.new("RGBA", (W, H), (241, 241, 238, 255))
     alvo = H * (0.66 if len(imgs) == 1 else 0.56)
     alts = []

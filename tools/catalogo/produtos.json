@@ -13,8 +13,8 @@
     "falado": "Combo Kit Treino Completo (Whey 2W Isolado + Concentrado Byopure 900g + Creatina 345g Byopure + Coqueteleira NF + 2x Sachê Byopure)",
     "desc": "Whey 2W Isolado + Concentrado Byopure 900g + Creatina 345g Byopure + Coqueteleira NF + 2x Sachê Byopure (dose única)",
     "de": "338,90",
-    "preco": "259,90",
-    "img": "mockups/combo-treino-completo.png",
+    "preco": "273,80",
+    "img": "mockups/combo-treino-completo-foto.jpg",
     "itens": [
      [
       "byopure-whey-2w-isolado-conc",
@@ -42,8 +42,8 @@
     "falado": "Combo Whey Crazyness + Creatina 210g + Coqueteleira (Whey Crazyness 1kg Byopure + Creatina 210g Byopure + Coqueteleira NF)",
     "desc": "Whey Crazyness 1kg Byopure + Creatina 210g Byopure + Coqueteleira NF",
     "de": "214,80",
-    "preco": "129,90",
-    "img": "mockups/combo-crazyness.png",
+    "preco": "139,80",
+    "img": "mockups/combo-crazyness-foto.jpg",
     "itens": [
      [
       "byopure-crazyness-whey-1kg",
@@ -67,8 +67,8 @@
     "falado": "Combo Kit Energia (Pré-treino Crazybull 300g Byopure + Cafeína 60 cáps Byopure + 2x Gel Z2 40g)",
     "desc": "Pré-treino Crazybull 300g Byopure + Cafeína 60 cáps Byopure + 2x Gel Z2 40g",
     "de": "150,90",
-    "preco": "109,90",
-    "img": "mockups/combo-energia.png",
+    "preco": "120,90",
+    "img": "mockups/combo-energia-foto.jpg",
     "itens": [
      [
       "byopure-crazybull-pre-300g",
@@ -92,8 +92,8 @@
     "falado": "Combo Kit Massa (Mammut Mass 3kg Dowmith + Maltodextrina 1kg New Nutrition + Coqueteleira NF)",
     "desc": "Mammut Mass 3kg Dowmith + Maltodextrina 1kg New Nutrition + Coqueteleira NF",
     "de": "174,90",
-    "preco": "99,90",
-    "img": "mockups/combo-massa.png",
+    "preco": "114,70",
+    "img": "mockups/combo-massa-foto.jpg",
     "itens": [
      [
       "dowmith-mammut-mass-3kg",
@@ -117,8 +117,8 @@
     "falado": "Combo Kit Prova e Corrida (3x Gel Z2 40g + 3x Carbs Gel Dobro + 4x Hydramaxi Sachê Sudract + Salt Caps 60 cáps Byopure)",
     "desc": "3x Gel Z2 40g + 3x Carbs Gel Dobro + 4x Hydramaxi Sachê Sudract + Salt Caps 60 cáps Byopure",
     "de": "115,60",
-    "preco": "59,90",
-    "img": "mockups/combo-corrida.png",
+    "preco": "70,20",
+    "img": "mockups/combo-corrida-foto.jpg",
     "itens": [
      [
       "z2-gel-z2-40g",
@@ -146,8 +146,8 @@
     "falado": "Combo Kit Vitaminas (Byovit 60 cáps Byopure + Vitamina C 60 cáps Byopure + Vitamina D 60 cáps Byopure)",
     "desc": "Byovit 60 cáps Byopure + Vitamina C 60 cáps Byopure + Vitamina D 60 cáps Byopure",
     "de": "122,90",
-    "preco": "54,90",
-    "img": "mockups/combo-vitaminas.png",
+    "preco": "64,80",
+    "img": "mockups/combo-vitaminas-foto.jpg",
     "itens": [
      [
       "byopure-byovit-60cps",
@@ -171,8 +171,8 @@
     "falado": "Combo Lipo Z + 3 sachês de whey (Lipo Z Crazyness 60 cápsulas + 3x Sachê Byopure)",
     "desc": "Lipo Z Crazyness 60 cápsulas + 3x Sachê Byopure (dose única)",
     "de": "110,00",
-    "preco": "69,90",
-    "img": "mockups/combo-lipo-z-saches.png",
+    "preco": "80,90",
+    "img": "mockups/combo-lipo-z-saches-foto.jpg",
     "itens": [
      [
       "byopure-crazyness-lipo-z-60cps",
@@ -192,8 +192,8 @@
     "falado": "Combo Magnésio Inositol + Melatonina (Magnésio Inositol + Melatonina 30ml Nutra Gold)",
     "desc": "Magnésio Inositol + Melatonina 30ml Nutra Gold",
     "de": "144,00",
-    "preco": "99,90",
-    "img": "mockups/combo-noite.png",
+    "preco": "109,80",
+    "img": "mockups/combo-noite-foto.jpg",
     "itens": [
      [
       "byopure-magnesio-inositol",
@@ -213,8 +213,8 @@
     "falado": "Combo Camiseta NF + Coqueteleira + 2 sachês (Camiseta Dry Fit NF + Coqueteleira NF + 2x Sachê Byopure)",
     "desc": "Camiseta Dry Fit NF + Coqueteleira NF + 2x Sachê Byopure (dose única)",
     "de": "58,90",
-    "preco": "29,90",
-    "img": "mockups/combo-nf.png",
+    "preco": "38,80",
+    "img": "mockups/combo-nf-foto.jpg",
     "itens": [
      [
       "nf-suplementos-camiseta-dry-fit-nf",
@@ -227,23 +227,6 @@
      [
       "byopure-saches",
       2
-     ]
-    ],
-    "sabores": true
-   },
-   {
-    "id": "degustacao",
-    "marca": "Combo",
-    "nome": "KIT DEGUSTAÇÃO 5 SACHÊS",
-    "falado": "Combo Degustação 5 sachês Byopure (5x Sachê Byopure)",
-    "desc": "5x Sachê Byopure (dose única)",
-    "de": "35,00",
-    "preco": "29,90",
-    "img": "mockups/combo-degustacao.png",
-    "itens": [
-     [
-      "byopure-saches",
-      5
      ]
     ],
     "sabores": true

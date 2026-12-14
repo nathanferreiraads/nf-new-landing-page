@@ -22,10 +22,10 @@
   if (!calmo && !location.hash) setTimeout(function () {
     if (window.scrollY > 40) return;
     var alvo = document.getElementById("ofertas"); if (!alvo) return;
-    var fim = alvo.getBoundingClientRect().top + window.scrollY - 70, ini = window.scrollY, t0 = null, dur = 1600;
+    var fim = alvo.getBoundingClientRect().top + window.scrollY - 128; if (fim <= 0) return; var ini = window.scrollY, t0 = null, dur = 1600;
     var mexeu = false; ["wheel", "touchstart", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { mexeu = true; }, { once: true, passive: true }); });
     (function passo(ts) { if (mexeu) return; if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      window.scrollTo(0, ini + (fim - ini) * e); if (k < 1) requestAnimationFrame(passo); })(performance.now());
+      window.scrollTo({ top: ini + (fim - ini) * e, behavior: "instant" }); if (k < 1) requestAnimationFrame(passo); })(performance.now());
   }, 1500);
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(comecar, 300); } }, { threshold: 0.25 });
