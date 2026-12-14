@@ -6,7 +6,7 @@ headers = []
 [functions."*"]
 
 [build]
-publish = "/Users/nathanferreira/Library/CloudStorage/OneDrive-Pessoal/Área de Trabalho/Tráfego Pago/Clientes/NF Suplementos/nf-new-landing-page"
+publish = "/private/tmp/claude-501/s/366162738447/scratchpad/nf/site"
 publishOrigin = "default"
 
 [build.environment]

@@ -184,3 +184,30 @@ body.aberto{overflow:hidden}
 @media(min-width:1180px){.grade-of{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .rodape-feito{font-size:13px;color:#cfcfcf;border-top:1px solid #2e2e2e;padding-top:14px;margin-top:16px!important}
 .rodape-feito a{font-weight:700}
+
+/* ===== fim de ano 2026: faixa, combos em carrossel, ultimas unidades ===== */
+.faixa-ano{display:inline-block;margin:0 0 14px;background:var(--laranja);color:#000;font-weight:700;font-size:13px;letter-spacing:.4px;text-transform:uppercase;padding:7px 12px;border-radius:999px;animation:faixa 2.4s ease-in-out infinite}
+@keyframes faixa{0%,100%{box-shadow:0 0 0 0 rgba(255,107,26,.55)}50%{box-shadow:0 0 0 8px rgba(255,107,26,0)}}
+.p-ultimas{margin:6px 0 0;display:inline-block;align-self:flex-start;font-size:11.5px;font-weight:700;color:#b84300;background:#fff1e8;border-radius:999px;padding:2px 9px}
+.combos{margin:4px 0 30px}
+.combos-h{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 16px;margin-bottom:14px}
+.combos-h h3{margin:0;flex:1 1 100%;font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:clamp(26px,6vw,40px);line-height:1;color:#fff}
+.combos-h p{margin:0;flex:1;color:#bdbdbd;font-size:14px}
+.setas{display:flex;gap:8px}
+.seta{width:44px;height:44px;border-radius:50%;border:1.5px solid #3a3a3a;background:#111;color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.seta:hover{background:var(--laranja);border-color:var(--laranja);color:#000}
+.trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.trilho::-webkit-scrollbar{display:none}
+.p-combo{flex:0 0 78%;scroll-snap-align:start;background:#fff;color:#000;border-radius:18px;padding:12px;opacity:0;transform:translateX(40px);transition:opacity .7s ease,transform .7s ease}
+.combos.entrou .p-combo{opacity:1;transform:none}
+.combos.entrou .p-combo:nth-child(2){transition-delay:.12s}.combos.entrou .p-combo:nth-child(3){transition-delay:.24s}.combos.entrou .p-combo:nth-child(4){transition-delay:.36s}
+@media(min-width:640px){.p-combo{flex-basis:300px}}
+.p-combo .p-nome{font-size:24px}
+.p-combo .p-desc{font-size:12.5px}
+.p-combo .p-preco strong{font-family:var(--titulo);font-weight:400;font-size:32px;letter-spacing:.2px}
+.p-combo .selo{font-size:13px}
+.pontos{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.pontos span{width:7px;height:7px;border-radius:50%;background:#444;transition:all .3s}
+.pontos span.on{background:var(--laranja);width:20px;border-radius:5px}
+.of-sub{margin:0 0 12px;font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:clamp(22px,5vw,32px);line-height:1;color:#fff}
+@media(prefers-reduced-motion:reduce){.p-combo{opacity:1;transform:none;transition:none}}
