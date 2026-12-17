@@ -25,6 +25,7 @@ D = json.load(open(os.path.join(RAIZ, "tools/catalogo/produtos.json"), encoding=
 POR_ID = {i["id"]: i for c in D["categorias"] for i in c["itens"]}
 CAT_SAB = {i["id"]: i.get("sabores", c.get("sabores", False)) for c in D["categorias"] for i in c["itens"]}
 TOTAL = len(POR_ID) + len(D["ofertas"]["combos"])
+REL = D["ofertas"].get("relampago", [])
 
 FAQ = [
  ("Como funciona o pedido pelo catálogo?",
@@ -70,10 +71,11 @@ def card(p, destaque=False, sab=False, cls=""):
 </article>'''
 
 def pagina():
-    nav = '<a href="#ofertas" class="chip chip-of">Ofertas</a>' + "".join(
+    nav = ('<a href="#relampago" class="chip chip-of">Relâmpago</a>' if REL else '') + '<a href="#ofertas" class="chip chip-of">Ofertas</a>' + "".join(
         '<a href="#%s" class="chip">%s</a>' % (c["id"], esc(c["titulo"])) for c in D["categorias"])
     of = D["ofertas"]
     combos_html = "".join(card(x, False, x.get("sabores", True), "p-combo") for x in of["combos"])
+    rel_html = "".join(card(x, False, x.get("sabores", False), "p-rel") for x in REL)
     of_cards = "".join(card(POR_ID[i], True, CAT_SAB[i]) for i in of["produtos"])
     secoes = ""
     for c in D["categorias"]:
@@ -169,6 +171,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <section class="ofertas" id="ofertas" aria-labelledby="t-ofertas">
 <header class="cat-h"><h2 id="t-ofertas">{esc(of['titulo'])}</h2><p>{esc(of['texto'])}</p></header>
+{f"""<div class="relampago" id="relampago"><h3 class="rel-t"><span>⚡</span>{esc(of['relampago_titulo'])}</h3><p class="rel-p">{esc(of['relampago_texto'])}</p>
+<div class="grade grade-rel">
+{rel_html}
+</div></div>""" if REL else ""}
 <div class="combos" aria-roledescription="carrossel" aria-label="{esc(of['combos_titulo'])}">
 <div class="combos-h"><h3>{esc(of['combos_titulo'])}</h3><p>{esc(of['combos_texto'])}</p>
 <div class="setas"><button type="button" class="seta" data-dir="-1" aria-label="Combo anterior">‹</button><button type="button" class="seta" data-dir="1" aria-label="Próximo combo">›</button></div></div>
