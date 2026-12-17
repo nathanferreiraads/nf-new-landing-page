@@ -123,6 +123,8 @@ relampago = [
 ]
 # Mammut 79,90 entra como o proprio produto (mesmo id do card da categoria: o carrinho soma os dois juntos)
 relampago.insert(2, dict(POR["dowmith-mammut-mass-3kg"], marca="Oferta relâmpago"))
+# Nathan (17/12): camiseta em destaque tambem
+relampago.insert(3, dict(POR["nf-suplementos-camiseta-dry-fit-nf"], marca="Oferta relâmpago"))
 
 # ---------- imagens ----------
 MK = os.path.join(R, "catalogo", "mockups")

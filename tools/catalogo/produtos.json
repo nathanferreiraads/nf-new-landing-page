@@ -246,6 +246,17 @@
     "qtd": 8
    },
    {
+    "id": "nf-suplementos-camiseta-dry-fit-nf",
+    "marca": "Oferta relâmpago",
+    "nome": "CAMISETA DRY FIT NF",
+    "falado": "Camiseta Dry Fit NF",
+    "desc": "Tecido dry fit · tamanho no WhatsApp",
+    "de": "29,90",
+    "preco": "19,90",
+    "img": "mockups/camiseta-nf.png",
+    "qtd": 14
+   },
+   {
     "id": "rel-5-gel-z2",
     "marca": "Oferta relâmpago",
     "nome": "5 GÉIS Z2 40G",
