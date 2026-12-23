@@ -18,17 +18,22 @@
   t.addEventListener("scroll", function () { window.requestAnimationFrame(pintar); }, { passive: true });
   function andar() { if (document.hidden || Date.now() - parado < 8000) return; var r = t.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return; ir(atual() + 1); }
   function comecar() { caixa.classList.add("entrou"); pintar(); if (!calmo && n > 1) timer = setInterval(andar, 3500); }
-  // ao abrir: a pagina desce devagar ate as ofertas, se a pessoa ainda nao rolou e nao veio por um link com #
-  if (!calmo && !location.hash) setTimeout(function () {
-    if (window.scrollY > 40) return;
-    var alvo = document.getElementById("ofertas"); if (!alvo) return;
-    var fim = alvo.getBoundingClientRect().top + window.scrollY - 128; if (fim <= 0) return; var ini = window.scrollY, t0 = null, dur = 1600;
-    var mexeu = false; ["wheel", "touchstart", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { mexeu = true; }, { once: true, passive: true }); });
-    (function passo(ts) { if (mexeu) return; if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      window.scrollTo({ top: ini + (fim - ini) * e, behavior: "instant" }); if (k < 1) requestAnimationFrame(passo); })(performance.now());
-  }, 1500);
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(comecar, 300); } }, { threshold: 0.25 });
     io.observe(caixa);
   } else comecar();
+})();
+
+/* banners do topo (23/12/2026): passam sozinhos a cada 4,5 s, param quando a pessoa mexe */
+(function () {
+  "use strict";
+  var t = document.getElementById("bn-trilho"), pts = document.getElementById("bn-pontos"); if (!t) return;
+  var n = t.children.length, parado = 0, calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (var i = 0; i < n; i++) pts.appendChild(document.createElement("span"));
+  function atual() { return Math.round(t.scrollLeft / t.clientWidth); }
+  function pintar() { var a = atual(); for (var i = 0; i < n; i++) pts.children[i].classList.toggle("on", i === a); }
+  ["pointerdown", "touchstart", "wheel", "focusin"].forEach(function (ev) { t.addEventListener(ev, function () { parado = Date.now(); }, { passive: true }); });
+  t.addEventListener("scroll", function () { window.requestAnimationFrame(pintar); }, { passive: true });
+  if (!calmo) setInterval(function () { if (document.hidden || Date.now() - parado < 8000 || window.scrollY > t.offsetHeight) return; t.scrollTo({ left: ((atual() + 1) % n) * t.clientWidth, behavior: "smooth" }); }, 4500);
+  pintar();
 })();

@@ -26,6 +26,7 @@ POR_ID = {i["id"]: i for c in D["categorias"] for i in c["itens"]}
 CAT_SAB = {i["id"]: i.get("sabores", c.get("sabores", False)) for c in D["categorias"] for i in c["itens"]}
 TOTAL = len(POR_ID) + len(D["ofertas"]["combos"])
 REL = D["ofertas"].get("relampago", [])
+ACIMA = D["ofertas"].get("acima")
 
 FAQ = [
  ("Como funciona o pedido pelo catálogo?",
@@ -53,15 +54,21 @@ def card(p, destaque=False, sab=False, cls=""):
     if p.get("selo"): selo = '<span class="selo selo-nome">%s</span>' % esc(p["selo"])
     elif de > c: selo = '<span class="selo">-%d%%</span>' % round((1 - c / de) * 100)
     antes = '<s>R$ %s</s>' % reais(de) if de > c else ""
-    return f'''<article class="p{' p-destaque' if destaque else ''}{(' ' + cls) if cls else ''}"{' data-sabor="1"' if sab else ''} data-id="{esc(p['id'])}" data-nome="{esc(p['falado'])}" data-preco="{c}" data-busca="{esc((p['marca'] + ' ' + p['nome'] + ' ' + p['falado'] + ' ' + p['desc']).lower())}">
+    ac = centavos(p["acima"]) if p.get("acima") else 0
+    if ac:
+        selo = '<span class="selo">-%d%%</span>' % round((1 - ac / c) * 100)
+        preco = '<s>R$ %s</s><strong>R$ %s</strong><small class="p-acima">nas compras acima de R$ %s</small>' % (reais(c), reais(ac), reais(centavos(ACIMA["min"])).replace(",00", ""))
+    else: preco = antes + "<strong>R$ %s</strong>" % reais(c)
+    q = p.get("qtd", 99); ult = "Última unidade" if q == 1 else "Últimas unidades" if 0 < q <= 3 else ""
+    return f'''<article class="p{' p-destaque' if destaque else ''}{(' ' + cls) if cls else ''}"{' data-sabor="1"' if sab else ''} data-id="{esc(p['id'])}" data-nome="{esc(p['falado'])}" data-preco="{c}"{(' data-acima="%d"' % ac) if ac else ''}{' data-max="%d"' % q if q < 99 else ''}{' data-pede="1"' if p.get("pede") else ''} data-busca="{esc((p['marca'] + ' ' + p['nome'] + ' ' + p['falado'] + ' ' + p['desc']).lower())}">
 <div class="p-img{' p-img2' if p.get('img2') else ''}">{selo}<img src="{esc(p['img'])}" alt="{esc(p['falado'])}" loading="lazy" decoding="async" width="300" height="300">{('<img src="%s" alt="" loading="lazy" decoding="async" width="300" height="300">' % esc(p['img2'])) if p.get('img2') else ''}</div>
 <div class="p-txt">
 <p class="p-marca">{esc(p['marca'])}</p>
 <h3 class="p-nome">{esc(p['nome'])}</h3>
-<p class="p-desc">{esc(p['desc'])}</p>{'<p class="p-ultimas">Últimas unidades</p>' if 0 < p.get('qtd', 99) <= 3 else ''}{'<p class="p-sabor">Sabores conforme a disponibilidade</p>' if sab else ''}
+<p class="p-desc">{esc(p['desc'])}</p>{'<p class="p-ultimas">%s</p>' % ult if ult else ''}{'<p class="p-sabor">Sabores conforme a disponibilidade</p>' if sab else ''}
 </div>
 <div class="p-pe">
-<p class="p-preco">{antes}<strong>R$ {reais(c)}</strong></p>
+<p class="p-preco">{preco}</p>
 <div class="qtd" data-qtd>
 <button type="button" class="menos" aria-label="Tirar um {esc(p['falado'])} do pedido" hidden>−</button>
 <span class="n" aria-live="polite" hidden>0</span>
@@ -74,13 +81,18 @@ def pagina():
     nav = ('<a href="#relampago" class="chip chip-of">Relâmpago</a>' if REL else '') + '<a href="#ofertas" class="chip chip-of">Ofertas</a>' + "".join(
         '<a href="#%s" class="chip">%s</a>' % (c["id"], esc(c["titulo"])) for c in D["categorias"])
     of = D["ofertas"]
+    def ban(i, b):
+        r, ct = b["p"].split(",")
+        return f'''<a class="bn" href="{esc(b['href'])}"><img src="{esc(b['img'])}" alt="" width="1000" height="1000"{'' if i == 0 else ' loading="lazy"'} decoding="async">
+<span class="bn-t"><span class="bn-selo">{esc(b['selo'])}</span><span class="bn-h">{esc(b['t'])}</span><span class="bn-p"><small>R$</small>{r}<sup>,{ct}</sup></span><span class="bn-s">{b['sub']}</span><span class="bn-cta">{esc(b['cta'])}</span></span></a>'''
+    banners = "".join(ban(i, b) for i, b in enumerate(of.get("banners", [])))
     combos_html = "".join(card(x, False, x.get("sabores", True), "p-combo") for x in of["combos"])
     rel_html = "".join(card(x, False, x.get("sabores", False), "p-rel") for x in REL)
     of_cards = "".join(card(POR_ID[i], True, CAT_SAB[i]) for i in of["produtos"])
     secoes = ""
     for c in D["categorias"]:
         extra = ""
-        if c["id"] == "whey":
+        if c["id"] == "creatina":
             extra = ' <a href="/blog/byopure-em-votuporanga/">A NF é loja parceira oficial da Byopure em Votuporanga: veja qual escolher.</a>'
         secoes += f'''<section class="cat" id="{c['id']}" aria-labelledby="t-{c['id']}">
 <header class="cat-h"><h2 id="t-{c['id']}">{esc(c['titulo'])}</h2><p>{esc(c['texto'])}{extra}</p></header>
@@ -101,8 +113,8 @@ def pagina():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ofertas de fim de ano NF Suplementos Votuporanga: whey, creatina e pré-treino</title>
-<meta name="description" content="Ofertas de fim de ano na NF Suplementos, loja toda em oferta, com combos. Catálogo com preço: whey, creatina, pré-treino, termogênicos e vitaminas originais. Monte seu pedido, envie no WhatsApp e receba no mesmo dia em Votuporanga.">
+<title>Ofertas de fim de ano NF Suplementos Votuporanga: creatina, pré-treino e vitaminas</title>
+<meta name="description" content="Ofertas de fim de ano na NF Suplementos, loja toda em oferta, com combos. Catálogo com preço: creatina, pré-treino, termogênicos e vitaminas originais. Monte seu pedido, envie no WhatsApp e receba no mesmo dia em Votuporanga.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{SITE}/catalogo/">
 <meta name="geo.region" content="BR-SP">
@@ -144,11 +156,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <a class="header-wa" href="{oi}" target="_blank" rel="noopener" data-produto="catálogo: dúvida no topo">{WA_SVG}<span>Tirar dúvida</span></a>
 </header>
 
+<p class="tira"><b>Compras acima de R$ 99:</b> camiseta de treino NF por <b>R$ 19,90</b> e coqueteleira por <b>R$ 4,90</b></p>
+<section class="banners" aria-label="Ofertas em destaque"><div class="bn-trilho" id="bn-trilho">{banners}</div><div class="pontos" id="bn-pontos" aria-hidden="true"></div></section>
+
 <section class="abre">
 <div class="abre-in">
-<p class="faixa-ano">Ofertas de fim de ano<small>Loja toda em oferta</small></p>
-<h1>Suplementos em Votuporanga. <span>Monte seu pedido e receba hoje.</span></h1>
-<p class="abre-p">{len(POR_ID)} produtos e {len(D["ofertas"]["combos"])} combos com preço de fim de ano. Entrega grátis na cidade para pedido feito até as 14h. Você escolhe aqui e fecha com a Fernanda no WhatsApp.</p>
+<h1>Suplementos em Votuporanga <span>Pediu até as 14h, chega hoje, com entrega grátis.</span></h1>
 <ol class="passos">
 <li><span><b>Adicione</b> os produtos ao pedido</span></li>
 <li><span><b>Confira</b> a lista e diga o sabor</span></li>
@@ -156,7 +169,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </ol>
 <label class="busca"><span class="so-leitor">Buscar produto ou marca</span>
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-<input type="search" id="busca" placeholder="Buscar whey, creatina, Byopure..." autocomplete="off" enterkeyhint="search"></label>
+<input type="search" id="busca" placeholder="Buscar creatina, vitamina, gel..." autocomplete="off" enterkeyhint="search"></label>
 </div>
 </section>
 
@@ -165,7 +178,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <main id="catalogo">
 <p class="busca-info" id="busca-info" hidden></p>
 <div class="vazio" id="busca-vazio" hidden>
-<p>Não achei esse produto no catálogo. A loja tem mais de 200 itens, pergunte para a Fernanda.</p>
+<p>Não achei esse produto no catálogo. Pergunte para a Fernanda no WhatsApp.</p>
 <a class="search-empty" href="{wa("Olá! Procurei um produto no catálogo e não achei. Vocês têm?")}" target="_blank" rel="noopener" data-produto="catálogo: busca sem resultado">Perguntar no WhatsApp</a>
 </div>
 
@@ -183,7 +196,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="pontos" id="pontos" aria-hidden="true"></div>
 </div>
-<h3 class="of-sub">Mais pedidos com preço de fim de ano</h3>
+<h3 class="of-sub">Mais ofertas da loja</h3>
 <div class="grade grade-of">
 {of_cards}
 </div>
@@ -216,9 +229,10 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <div class="pedido-corpo">
 <p class="pedido-vazio" id="pedido-vazio">Seu pedido está vazio. Toque em Adicionar nos produtos do catálogo.</p>
 <ul class="itens" id="itens"></ul>
+<div class="acima" id="acima" hidden data-min="{centavos(ACIMA['min'])}"><p id="acima-t"></p><div class="acima-b"><i id="acima-i"></i></div><div class="acima-add" id="acima-add"></div></div>
 <label class="obs" id="obs-caixa" hidden><span id="obs-titulo">Observação (opcional)</span>
 <small class="obs-aviso" id="obs-aviso" hidden>Os sabores dependem do estoque do dia. Escreva o que você prefere e a Fernanda confirma no WhatsApp o que tem.</small>
-<textarea id="obs" rows="2" maxlength="200" placeholder="Ex.: whey de chocolate, pré-treino de uva"></textarea></label>
+<textarea id="obs" rows="2" maxlength="200" placeholder="Ex.: pré-treino de uva, gel de pitaya"></textarea></label>
 </div>
 <footer class="pedido-pe" id="pedido-pe" hidden>
 <p class="total"><span>Total</span><strong id="total">R$ 0,00</strong></p>

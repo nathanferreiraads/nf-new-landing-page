@@ -1,5 +1,5 @@
 {
- "_leia": "Fonte unica do catalogo. FIM DE ANO 2026 (13/12): so o estoque contado em 13/12, 'de' = preco normal, 'preco' = preco da oferta, 'qtd' = estoque (ate 3 mostra 'Ultimas unidades'). Mudou? Edite aqui e rode: python3 tools/gerar_catalogo.py && python3 tools/gerar_seo.py. NUNCA escrever que a loja vai fechar (pedido do Nathan).",
+ "_leia": "Fonte unica do catalogo. FIM DE ANO 2026 (13/12): so o estoque contado em 22/12, 'de' = preco normal, 'preco' = preco da oferta, 'qtd' = estoque (ate 3 mostra 'Ultimas unidades'). Mudou? Edite aqui e rode: python3 tools/gerar_catalogo.py && python3 tools/gerar_seo.py. NUNCA escrever que a loja vai fechar (pedido do Nathan).",
  "ofertas": {
   "titulo": "Ofertas de fim de ano",
   "texto": "Loja toda em oferta. Aproveite para virar o ano com suplemento de melhor custo-benefício.",
@@ -7,33 +7,46 @@
   "combos_texto": "Arraste para o lado e veja todos. O valor cheio de cada item e o preço do combo.",
   "combos": [
    {
-    "id": "treino-completo",
+    "id": "creatina-pre",
     "marca": "Combo",
-    "nome": "KIT TREINO COMPLETO",
-    "falado": "Combo Kit Treino Completo (Whey 2W Isolado + Concentrado Byopure 900g + Creatina 345g Byopure + Coqueteleira NF + 2x Sachê Byopure)",
-    "desc": "Whey 2W Isolado + Concentrado Byopure 900g + Creatina 345g Byopure + Coqueteleira NF + 2x Sachê Byopure (dose única)",
-    "de": "338,90",
-    "preco": "273,80",
-    "img": "mockups/combo-treino-completo-foto.jpg",
+    "nome": "CREATINA + PRÉ-TREINO",
+    "falado": "Combo Creatina + Pré-treino (Creatina 345g Byopure + Pré-treino Crazybull 300g Byopure)",
+    "desc": "Creatina 345g Byopure + Pré-treino Crazybull 300g Byopure",
+    "de": "205,00",
+    "preco": "124,80",
+    "img": "mockups/combo-creatina-pre-foto.jpg",
     "itens": [
-     [
-      "byopure-whey-2w-isolado-conc",
-      1
-     ],
      [
       "byopure-creatina-pura-345g",
       1
      ],
      [
-      "nf-suplementos-coqueteleira-nf",
+      "byopure-crazybull-pre-300g",
       1
-     ],
-     [
-      "byopure-saches",
-      2
      ]
     ],
     "sabores": true
+   },
+   {
+    "id": "creatina-termo",
+    "marca": "Combo",
+    "nome": "CREATINA + LIPO Z",
+    "falado": "Combo Creatina + Lipo Z (Creatina 345g Byopure + Lipo Z Crazyness 60 cápsulas)",
+    "desc": "Creatina 345g Byopure + Lipo Z Crazyness 60 cápsulas",
+    "de": "199,00",
+    "preco": "114,80",
+    "img": "mockups/combo-creatina-termo-foto.jpg",
+    "itens": [
+     [
+      "byopure-creatina-pura-345g",
+      1
+     ],
+     [
+      "byopure-crazyness-lipo-z-60cps",
+      1
+     ]
+    ],
+    "sabores": false
    },
    {
     "id": "energia",
@@ -42,7 +55,7 @@
     "falado": "Combo Kit Energia (Pré-treino Crazybull 300g Byopure + Cafeína 60 cáps Byopure + 2x Gel Z2 40g)",
     "desc": "Pré-treino Crazybull 300g Byopure + Cafeína 60 cáps Byopure + 2x Gel Z2 40g",
     "de": "150,90",
-    "preco": "105,90",
+    "preco": "94,80",
     "img": "mockups/combo-energia-foto.jpg",
     "itens": [
      [
@@ -67,7 +80,7 @@
     "falado": "Combo Kit Massa (Mammut Mass 3kg Dowmith + Maltodextrina 1kg New Nutrition + Coqueteleira NF)",
     "desc": "Mammut Mass 3kg Dowmith + Maltodextrina 1kg New Nutrition + Coqueteleira NF",
     "de": "174,90",
-    "preco": "104,70",
+    "preco": "99,70",
     "img": "mockups/combo-massa-foto.jpg",
     "itens": [
      [
@@ -92,7 +105,7 @@
     "falado": "Combo Kit Prova e Corrida (3x Gel Z2 40g + 3x Carbs Gel Dobro + 4x Hydramaxi Sachê Sudract + Salt Caps 60 cáps Byopure)",
     "desc": "3x Gel Z2 40g + 3x Carbs Gel Dobro + 4x Hydramaxi Sachê Sudract + Salt Caps 60 cáps Byopure",
     "de": "115,60",
-    "preco": "70,20",
+    "preco": "53,30",
     "img": "mockups/combo-corrida-foto.jpg",
     "itens": [
      [
@@ -121,7 +134,7 @@
     "falado": "Combo Kit Vitaminas (Byovit 60 cáps Byopure + Vitamina C 60 cáps Byopure + Vitamina D 60 cáps Byopure)",
     "desc": "Byovit 60 cáps Byopure + Vitamina C 60 cáps Byopure + Vitamina D 60 cáps Byopure",
     "de": "122,90",
-    "preco": "64,80",
+    "preco": "45,00",
     "img": "mockups/combo-vitaminas-foto.jpg",
     "itens": [
      [
@@ -142,8 +155,8 @@
    {
     "id": "lipo-z-saches",
     "marca": "Combo",
-    "nome": "LIPO Z + 3 SACHÊS DE WHEY",
-    "falado": "Combo Lipo Z + 3 sachês de whey (Lipo Z Crazyness 60 cápsulas + 3x Sachê Byopure)",
+    "nome": "LIPO Z + 3 SACHÊS",
+    "falado": "Combo Lipo Z + 3 sachês (Lipo Z Crazyness 60 cápsulas + 3x Sachê Byopure)",
     "desc": "Lipo Z Crazyness 60 cápsulas + 3x Sachê Byopure (dose única)",
     "de": "110,00",
     "preco": "70,90",
@@ -159,65 +172,19 @@
      ]
     ],
     "sabores": true
-   },
-   {
-    "id": "noite",
-    "marca": "Combo",
-    "nome": "KIT MAGNÉSIO + MELATONINA",
-    "falado": "Combo Magnésio Inositol + Melatonina (Magnésio Inositol + Melatonina 30ml Nutra Gold)",
-    "desc": "Magnésio Inositol + Melatonina 30ml Nutra Gold",
-    "de": "144,00",
-    "preco": "109,80",
-    "img": "mockups/combo-noite-foto.jpg",
-    "itens": [
-     [
-      "byopure-magnesio-inositol",
-      1
-     ],
-     [
-      "nutra-gold-melatonina-30ml",
-      1
-     ]
-    ],
-    "sabores": false
-   },
-   {
-    "id": "nf",
-    "marca": "Combo",
-    "nome": "KIT NF",
-    "falado": "Combo Camiseta NF + Coqueteleira + 2 sachês (Camiseta Dry Fit NF + Coqueteleira NF + 2x Sachê Byopure)",
-    "desc": "Camiseta Dry Fit NF + Coqueteleira NF + 2x Sachê Byopure (dose única)",
-    "de": "58,90",
-    "preco": "38,80",
-    "img": "mockups/combo-nf-foto.jpg",
-    "itens": [
-     [
-      "nf-suplementos-camiseta-dry-fit-nf",
-      1
-     ],
-     [
-      "nf-suplementos-coqueteleira-nf",
-      1
-     ],
-     [
-      "byopure-saches",
-      2
-     ]
-    ],
-    "sabores": true
    }
   ],
   "relampago_titulo": "Ofertas relâmpago",
-  "relampago_texto": "Leve mais e pague menos em pré-treino, termogênico, gel e sachê. Enquanto durar o estoque.",
+  "relampago_texto": "Os menores preços da loja. Enquanto durar o estoque.",
   "relampago": [
    {
     "id": "rel-2-pre",
     "marca": "Oferta relâmpago",
     "nome": "2 PRÉ-TREINOS",
-    "falado": "Oferta 2 pré-treinos por R$ 119,90",
+    "falado": "Oferta 2 pré-treinos por R$ 99,90",
     "desc": "Escolha 2: Crazybull 300g, Crazyness 200g ou Byo Blast 150g. Pode misturar, diga quais no pedido.",
     "de": "129,80",
-    "preco": "119,90",
+    "preco": "99,90",
     "img": "mockups/crazybull-pre-treino.png",
     "sabores": true,
     "img2": "mockups/crazyness-pre-treino.png"
@@ -243,28 +210,18 @@
     "de": "114,90",
     "preco": "79,90",
     "img": "mockups/mammut.png",
-    "qtd": 8
+    "qtd": 7
    },
    {
-    "id": "nf-suplementos-camiseta-dry-fit-nf",
+    "id": "z2-gel-z2-40g",
     "marca": "Oferta relâmpago",
-    "nome": "CAMISETA DRY FIT NF",
-    "falado": "Camiseta Dry Fit NF",
-    "desc": "Tecido dry fit · tamanho no WhatsApp",
-    "de": "29,90",
-    "preco": "19,90",
-    "img": "mockups/camiseta-nf.png",
-    "qtd": 14
-   },
-   {
-    "id": "rel-5-gel-z2",
-    "marca": "Oferta relâmpago",
-    "nome": "5 GÉIS Z2 40G",
-    "falado": "Oferta 5 géis Z2 por R$ 25",
-    "desc": "Tropical, Pitaya, Freezin' Cola ou Pink Lemonade. Pode misturar os sabores.",
-    "de": "40,00",
-    "preco": "25,00",
+    "nome": "GEL Z2 40G",
+    "falado": "Gel Z2 40g",
+    "desc": "Tropical, Pitaya, Freezin' Cola ou Pink Lemonade",
+    "de": "11,00",
+    "preco": "5,00",
     "img": "mockups/gel-z2.png",
+    "qtd": 60,
     "sabores": true
    },
    {
@@ -273,7 +230,7 @@
     "nome": "10 CARBS GEL DOBRO",
     "falado": "Oferta 10 Carbs Gel Dobro por R$ 29,90",
     "desc": "Gel de carboidrato. Pode misturar os sabores.",
-    "de": "49,00",
+    "de": "39,00",
     "preco": "29,90",
     "img": "mockups/carbs-neutro-fresh.png",
     "sabores": true
@@ -290,67 +247,110 @@
     "sabores": true
    },
    {
-    "id": "rel-pre-junto",
+    "id": "nf-suplementos-camiseta-dry-fit-nf",
     "marca": "Oferta relâmpago",
-    "nome": "PRÉ-TREINO NA COMPRA DE CREATINA OU WHEY",
-    "falado": "Pré-treino por R$ 54,90 na compra de creatina ou whey",
-    "desc": "Crazybull, Crazyness ou Byo Blast. Vale com uma creatina ou um whey no mesmo pedido.",
-    "de": "64,90",
-    "preco": "54,90",
-    "img": "mockups/crazybull-pre-treino.png",
-    "sabores": true,
-    "img2": "mockups/creatina-345g-byopure.png"
+    "nome": "CAMISETA DRY FIT NF",
+    "falado": "Camiseta Dry Fit NF",
+    "desc": "Tecido dry fit · tamanho no WhatsApp",
+    "de": "29,90",
+    "preco": "29,90",
+    "img": "mockups/camiseta-nf.png",
+    "qtd": 14,
+    "acima": "19,90"
    },
    {
-    "id": "rel-termo-junto",
+    "id": "nf-suplementos-coqueteleira-nf",
     "marca": "Oferta relâmpago",
-    "nome": "TERMOGÊNICO NA COMPRA DE CREATINA OU WHEY",
-    "falado": "Termogênico por R$ 44,90 na compra de creatina ou whey",
-    "desc": "Lipo Z ou Byo Hot. Vale com uma creatina ou um whey no mesmo pedido.",
-    "de": "49,90",
-    "preco": "44,90",
-    "img": "mockups/lipo-z.png",
-    "sabores": false,
-    "img2": "mockups/creatina-345g-byopure.png"
+    "nome": "COQUETELEIRA NF",
+    "falado": "Coqueteleira NF",
+    "desc": "Coqueteleira oficial da NF",
+    "de": "15,00",
+    "preco": "15,00",
+    "img": "mockups/coqueteleira-nf.png",
+    "qtd": 5,
+    "acima": "4,90"
    }
   ],
   "produtos": [
-   "byopure-whey-2w-isolado-conc",
    "byopure-creatina-pura-345g",
-   "byopure-creatina-pura-210g",
+   "byopure-byo-blast-150g",
+   "byopure-cafeina-60cps",
    "byopure-byocoffe-300g",
-   "byopure-byobeef",
-   "caffeine-army-super-coffee-220g"
+   "newnutrition-maltodextrina-1kg",
+   "newnutrition-psyllium-216g"
+  ],
+  "acima": {
+   "min": "99,00",
+   "itens": {
+    "nf-suplementos-camiseta-dry-fit-nf": "19,90",
+    "nf-suplementos-coqueteleira-nf": "4,90"
+   }
+  },
+  "banners": [
+   {
+    "img": "mockups/banner-nf.jpg",
+    "selo": "Compras acima de R$ 99",
+    "t": "Camiseta NF por",
+    "p": "19,90",
+    "sub": "e coqueteleira NF por <b>R$ 4,90</b>. O desconto entra sozinho no pedido.",
+    "href": "#relampago",
+    "cta": "Montar meu pedido"
+   },
+   {
+    "img": "mockups/banner-pre.jpg",
+    "selo": "Leve 2, pode misturar",
+    "t": "2 pré-treinos por",
+    "p": "99,90",
+    "sub": "Crazybull, Crazyness ou Byo Blast. Já libera a camiseta por R$ 19,90.",
+    "href": "#pre-treino",
+    "cta": "Ver pré-treinos"
+   },
+   {
+    "img": "mockups/banner-vit.jpg",
+    "selo": "Até 78% de desconto",
+    "t": "Vitaminas por",
+    "p": "15,00",
+    "sub": "Cada uma. Byovit, vitamina C, vitamina D, tetra magnésio, melatonina e mais.",
+    "href": "#vitaminas",
+    "cta": "Ver vitaminas"
+   },
+   {
+    "img": "mockups/banner-termo.jpg",
+    "selo": "Lipo Z, Byo Hot e Brutal",
+    "t": "Termogênico a partir de",
+    "p": "39,90",
+    "sub": "Ou leve 2 (Lipo Z ou Byo Hot) por <b>R$ 89,90</b>.",
+    "href": "#termogenicos",
+    "cta": "Ver termogênicos"
+   },
+   {
+    "img": "mockups/banner-geis.jpg",
+    "selo": "Pra treino e prova",
+    "t": "Gel Z2 por",
+    "p": "5,00",
+    "sub": "Carbs Gel Dobro por <b>R$ 3,90</b> e Carb Up por <b>R$ 2,90</b>.",
+    "href": "#geis",
+    "cta": "Ver géis"
+   }
   ]
  },
  "categorias": [
   {
-   "id": "whey",
-   "titulo": "Whey e hipercalórico",
-   "sabores": true,
-   "texto": "Whey Byopure, proteína da carne e hipercalórico, com preço de fim de ano.",
+   "id": "creatina",
+   "titulo": "Creatina e hipercalórico",
+   "sabores": false,
+   "texto": "Creatina pura Byopure de 345 g e hipercalórico de 3 kg.",
    "itens": [
     {
-     "id": "byopure-whey-2w-isolado-conc",
+     "id": "byopure-creatina-pura-345g",
      "marca": "Byopure",
-     "nome": "WHEY 2W ISOLADO + CONCENTRADO 900G",
-     "falado": "Whey 2W Isolado + Concentrado Byopure 900g",
-     "desc": "Pote 900 g · com enzima lactase",
-     "de": "199,90",
-     "preco": "185,00",
-     "img": "mockups/whey-2w-byopure.png",
-     "qtd": 2
-    },
-    {
-     "id": "byopure-byobeef",
-     "marca": "Byopure",
-     "nome": "BYOBEEF 900G",
-     "falado": "Byobeef Byopure 900g",
-     "desc": "Proteína isolada da carne · 900 g",
-     "de": "189,00",
-     "preco": "169,90",
-     "img": "mockups/byobeef-byopure.png",
-     "qtd": 1
+     "nome": "CREATINA PURA 345G",
+     "falado": "Creatina 345g Byopure",
+     "desc": "Monohidratada · 345 g",
+     "de": "110,00",
+     "preco": "69,90",
+     "img": "mockups/creatina-345g-byopure.png",
+     "qtd": 7
     },
     {
      "id": "dowmith-mammut-mass-3kg",
@@ -361,37 +361,7 @@
      "de": "114,90",
      "preco": "79,90",
      "img": "mockups/mammut.png",
-     "qtd": 8
-    }
-   ]
-  },
-  {
-   "id": "creatina",
-   "titulo": "Creatina",
-   "sabores": false,
-   "texto": "Creatina pura Byopure, monohidratada, em três tamanhos.",
-   "itens": [
-    {
-     "id": "byopure-creatina-pura-210g",
-     "marca": "Byopure",
-     "nome": "CREATINA PURA 210G",
-     "falado": "Creatina 210g Byopure",
-     "desc": "Monohidratada · 210 g",
-     "de": "69,90",
-     "preco": "45,00",
-     "img": "mockups/creatina-210g-byopure.png",
-     "qtd": 3
-    },
-    {
-     "id": "byopure-creatina-pura-345g",
-     "marca": "Byopure",
-     "nome": "CREATINA PURA 345G",
-     "falado": "Creatina 345g Byopure",
-     "desc": "Monohidratada · 345 g",
-     "de": "110,00",
-     "preco": "69,90",
-     "img": "mockups/creatina-345g-byopure.png",
-     "qtd": 8
+     "qtd": 7
     }
    ]
   },
@@ -421,7 +391,7 @@
      "de": "95,00",
      "preco": "64,90",
      "img": "mockups/crazybull-pre-treino.png",
-     "qtd": 9
+     "qtd": 7
     },
     {
      "id": "byopure-byo-blast-150g",
@@ -430,9 +400,9 @@
      "falado": "Byo Blast 150g Byopure",
      "desc": "Pré-treino · 150 g",
      "de": "80,00",
-     "preco": "65,00",
+     "preco": "54,90",
      "img": "mockups/byoblast-pre-treino.png",
-     "qtd": 10
+     "qtd": 9
     },
     {
      "id": "nutra-gold-blast-night-300g",
@@ -441,7 +411,7 @@
      "falado": "Blast Night 300g Nutra Gold",
      "desc": "Pré-treino noturno · 300 g",
      "de": "85,00",
-     "preco": "49,90",
+     "preco": "39,90",
      "img": "mockups/blast-night-pre-treino.png",
      "qtd": 1
     },
@@ -452,7 +422,7 @@
      "falado": "Cafeína 60 cáps Byopure",
      "desc": "200 mg por cápsula",
      "de": "33,90",
-     "preco": "25,00",
+     "preco": "19,90",
      "img": "mockups/caffeina-byopure.png",
      "qtd": 11,
      "sabores": false
@@ -479,24 +449,13 @@
     {
      "id": "caffeine-army-super-coffee-220g",
      "marca": "Caffeine Army",
-     "nome": "SUPER COFFEE 220G",
-     "falado": "SuperCoffee 220g Caffeine Army",
-     "desc": "Lata 220 g",
+     "nome": "SUPER COFFEE",
+     "falado": "Super Coffee Caffeine Army",
+     "desc": "Lata · tamanho e sabor no WhatsApp",
      "de": "149,90",
      "preco": "129,90",
      "img": "mockups/supercoffe-220g.png",
-     "qtd": 3
-    },
-    {
-     "id": "caffeine-army-super-coffee-380g",
-     "marca": "Caffeine Army",
-     "nome": "SUPER COFFEE 380G",
-     "falado": "SuperCoffee 380g Caffeine Army",
-     "desc": "Lata grande 380 g",
-     "de": "209,90",
-     "preco": "149,90",
-     "img": "mockups/supercoffe-380g.png",
-     "qtd": 1
+     "qtd": 4
     }
    ]
   },
@@ -547,7 +506,7 @@
      "falado": "Brutal Termogênico Nyer",
      "desc": "Termogênico em cápsulas",
      "de": "69,90",
-     "preco": "49,90",
+     "preco": "39,90",
      "img": "nyer-brutal.jpg",
      "qtd": 2
     }
@@ -568,7 +527,7 @@
      "de": "65,00",
      "preco": "49,90",
      "img": "mockups/byohidrat.png",
-     "qtd": 2
+     "qtd": 5
     },
     {
      "id": "byopure-beta-alanina-150g",
@@ -589,7 +548,7 @@
      "falado": "Palatinose 300g Byopure",
      "desc": "Carboidrato · 300 g",
      "de": "69,00",
-     "preco": "39,90",
+     "preco": "29,90",
      "img": "mockups/palatinose.png",
      "qtd": 2,
      "sabores": false
@@ -601,7 +560,7 @@
      "falado": "Arginina 150g Byopure",
      "desc": "100% pura · 150 g",
      "de": "59,00",
-     "preco": "39,90",
+     "preco": "29,90",
      "img": "mockups/arginina.png",
      "qtd": 1,
      "sabores": false
@@ -613,7 +572,7 @@
      "falado": "Maltodextrina 1kg New Nutrition",
      "desc": "Carboidrato · 1 kg",
      "de": "45,00",
-     "preco": "19,90",
+     "preco": "14,90",
      "img": "mockups/malto-dextrina.png",
      "qtd": 4
     },
@@ -624,7 +583,7 @@
      "falado": "Dextrose 1kg Body Action",
      "desc": "Carboidrato · 1 kg",
      "de": "45,00",
-     "preco": "19,90",
+     "preco": "14,90",
      "img": "mockups/dextrose.png",
      "qtd": 1
     }
@@ -634,7 +593,7 @@
    "id": "vitaminas",
    "titulo": "Vitaminas e saúde",
    "sabores": false,
-   "texto": "Vitaminas, minerais e ômega 3 para o dia a dia.",
+   "texto": "Vitaminas a R$ 15 cada, minerais, fibra e ômega 3.",
    "itens": [
     {
      "id": "dowmith-omega-3-concentrado",
@@ -649,13 +608,13 @@
     },
     {
      "id": "byopure-magnesio-inositol",
-     "marca": "Byopure",
+     "marca": "Body Action",
      "nome": "MAGNÉSIO INOSITOL",
      "falado": "Magnésio Inositol",
-     "desc": "Byopure 352 g ou Body Action",
+     "desc": "Em pó · sabor no WhatsApp",
      "de": "99,00",
      "preco": "79,90",
-     "img": "mockups/magnesio-inositol-byopure.png",
+     "img": "mockups/magnesio-inositol-bodyaction.jpg",
      "qtd": 2
     },
     {
@@ -665,7 +624,7 @@
      "falado": "NAC 600 60 cáps Nutrition",
      "desc": "60 cápsulas",
      "de": "45,00",
-     "preco": "34,90",
+     "preco": "15,00",
      "img": "mockups/nac.png",
      "qtd": 1
     },
@@ -676,7 +635,7 @@
      "falado": "Tetra Magnésio 60 cáps Byopure",
      "desc": "4 formas de magnésio",
      "de": "69,00",
-     "preco": "39,90",
+     "preco": "15,00",
      "img": "mockups/tetra-magnesio-byopure.png",
      "qtd": 2
     },
@@ -687,7 +646,7 @@
      "falado": "Psyllium 216g New Nutrition",
      "desc": "Fibra · 216 g",
      "de": "59,00",
-     "preco": "29,90",
+     "preco": "19,90",
      "img": "mockups/psyllium.png",
      "qtd": 3
     },
@@ -698,7 +657,7 @@
      "falado": "Melatonina 30ml Nutra Gold",
      "desc": "Gotas · 30 ml",
      "de": "45,00",
-     "preco": "29,90",
+     "preco": "15,00",
      "img": "mockups/melatonina-nutragold.png",
      "qtd": 3
     },
@@ -709,7 +668,7 @@
      "falado": "Byovit 60 cáps Byopure",
      "desc": "Multivitamínico",
      "de": "44,90",
-     "preco": "25,00",
+     "preco": "15,00",
      "img": "mockups/byovit.png",
      "qtd": 2
     },
@@ -720,7 +679,7 @@
      "falado": "Vitamina C 60 cáps Byopure",
      "desc": "60 cápsulas",
      "de": "39,00",
-     "preco": "19,90",
+     "preco": "15,00",
      "img": "mockups/vitamina-c-byopure.png",
      "qtd": 1
     },
@@ -731,7 +690,7 @@
      "falado": "Vitamina D 60 cáps Byopure",
      "desc": "60 cápsulas",
      "de": "39,00",
-     "preco": "19,90",
+     "preco": "15,00",
      "img": "mockups/vitamina-d-byopure.png",
      "qtd": 1
     },
@@ -742,9 +701,22 @@
      "falado": "Salt Caps 60 cáps Byopure",
      "desc": "Repositor de sais",
      "de": "39,20",
-     "preco": "19,90",
+     "preco": "15,00",
      "img": "mockups/salt-caps.png",
      "qtd": 1
+    },
+    {
+     "id": "vitaminas-variadas",
+     "marca": "Várias marcas",
+     "nome": "MAIS VITAMINAS, CADA UMA",
+     "falado": "Vitamina avulsa",
+     "desc": "B Complex, Multivitamínico Dux, Ferro + Ácido Fólico, Própolis, Multi-Magnésio ou Triple Melatonin. Diga qual no pedido.",
+     "de": "",
+     "preco": "15,00",
+     "img": "mockups/b-complex.png",
+     "qtd": 12,
+     "img2": "mockups/propolis.png",
+     "pede": true
     }
    ]
   },
@@ -772,7 +744,7 @@
      "falado": "Gel Z2 40g",
      "desc": "Tropical, Pitaya, Freezin' Cola ou Pink Lemonade",
      "de": "11,00",
-     "preco": "8,00",
+     "preco": "5,00",
      "img": "mockups/gel-z2.png",
      "qtd": 60
     },
@@ -783,7 +755,7 @@
      "falado": "Carbs Gel Dobro",
      "desc": "Gel de carboidrato",
      "de": "9,80",
-     "preco": "4,90",
+     "preco": "3,90",
      "img": "mockups/carbs-neutro-fresh.png",
      "qtd": 30
     },
@@ -801,8 +773,8 @@
     {
      "id": "sudract-energy-pro-gel",
      "marca": "Sudract",
-     "nome": "ENERGY PRO GEL",
-     "falado": "Energy Pro Gel Sudract",
+     "nome": "ENERGY PRO GEL OU CARBO GEL",
+     "falado": "Energy Pro Gel ou Carbo Gel Sudract",
      "desc": "Gel de carboidrato",
      "de": "5,20",
      "preco": "2,90",
@@ -826,7 +798,7 @@
    "id": "acessorios",
    "titulo": "Camiseta e coqueteleira",
    "sabores": false,
-   "texto": "Camiseta dry fit e coqueteleira da NF.",
+   "texto": "Nas compras acima de R$ 99, a camiseta sai por R$ 19,90 e a coqueteleira por R$ 4,90.",
    "itens": [
     {
      "id": "nf-suplementos-camiseta-dry-fit-nf",
@@ -835,9 +807,10 @@
      "falado": "Camiseta Dry Fit NF",
      "desc": "Tecido dry fit · tamanho no WhatsApp",
      "de": "29,90",
-     "preco": "19,90",
+     "preco": "29,90",
      "img": "mockups/camiseta-nf.png",
-     "qtd": 14
+     "qtd": 14,
+     "acima": "19,90"
     },
     {
      "id": "nf-suplementos-coqueteleira-nf",
@@ -846,9 +819,10 @@
      "falado": "Coqueteleira NF",
      "desc": "Coqueteleira oficial da NF",
      "de": "15,00",
-     "preco": "4,90",
+     "preco": "15,00",
      "img": "mockups/coqueteleira-nf.png",
-     "qtd": 6
+     "qtd": 5,
+     "acima": "4,90"
     }
    ]
   }

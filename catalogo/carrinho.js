@@ -11,27 +11,31 @@
   var cards = D.querySelectorAll(".p[data-id]");
   for (var i = 0; i < cards.length; i++) {
     var c = cards[i], id = c.getAttribute("data-id");
-    if (!prod[id]) { var im = c.querySelector("img"); prod[id] = { sabor: c.getAttribute("data-sabor") === "1", nome: c.getAttribute("data-nome"), preco: parseInt(c.getAttribute("data-preco"), 10) || 0, img: im ? im.getAttribute("src") : "" }; }
+    if (!prod[id]) { var im = c.querySelector("img"); prod[id] = { max: parseInt(c.getAttribute("data-max"), 10) || 99, acima: parseInt(c.getAttribute("data-acima"), 10) || 0, pede: c.getAttribute("data-pede") === "1", sabor: c.getAttribute("data-sabor") === "1", nome: c.getAttribute("data-nome"), preco: parseInt(c.getAttribute("data-preco"), 10) || 0, img: im ? im.getAttribute("src") : "" }; }
   }
   var pedido = {}, ordem = [];                     // id -> quantidade; ordem em que entrou
   try {
     var salvo = JSON.parse(W.localStorage.getItem(CHAVE) || "null");
     if (salvo && salvo.itens) for (var k = 0; k < salvo.itens.length; k++) {
       var it = salvo.itens[k];
-      if (prod[it[0]] && it[1] > 0) { pedido[it[0]] = Math.min(99, it[1] | 0); ordem.push(it[0]); }   // produto que saiu do catálogo some do pedido
+      if (prod[it[0]] && it[1] > 0) { pedido[it[0]] = Math.min(prod[it[0]].max, it[1] | 0); ordem.push(it[0]); }   // produto que saiu do catálogo some do pedido
     }
     if (salvo && salvo.obs) $("obs").value = String(salvo.obs).slice(0, 200);
   } catch (e) {}
 
   function brl(c) { var r = Math.floor(c / 100), ct = c % 100; return "R$ " + String(r).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + (ct < 10 ? "0" : "") + ct; }
   function guardar() { try { W.localStorage.setItem(CHAVE, JSON.stringify({ itens: ordem.map(function (id) { return [id, pedido[id]]; }), obs: $("obs").value })); } catch (e) {} }
-  function contar() { var n = 0, t = 0; ordem.forEach(function (id) { n += pedido[id]; t += pedido[id] * prod[id].preco; }); return { n: n, t: t }; }
+  // compras acima de R$ 99: camiseta e coqueteleira (data-acima) nao contam para chegar no valor, e baixam de preco quando ele chega
+  var MIN = parseInt($("acima").getAttribute("data-min"), 10) || 0;
+  function base() { var t = 0; ordem.forEach(function (id) { if (!prod[id].acima) t += pedido[id] * prod[id].preco; }); return t; }
+  function un(id) { var p = prod[id]; return p.acima && base() >= MIN ? p.acima : p.preco; }
+  function contar() { var n = 0, t = 0; ordem.forEach(function (id) { n += pedido[id]; t += pedido[id] * un(id); }); return { n: n, t: t }; }
 
   function mudar(id, delta, origem) {
     if (!prod[id]) return;
     var q = (pedido[id] || 0) + delta;
     if (q <= 0) { delete pedido[id]; ordem = ordem.filter(function (x) { return x !== id; }); }
-    else { if (!pedido[id]) ordem.push(id); pedido[id] = Math.min(99, q); }
+    else { if (!pedido[id]) ordem.push(id); pedido[id] = Math.min(prod[id].max, q); }
     guardar(); pintar();
     if (delta > 0 && origem) pulsar(origem);
     if (delta > 0) pulsar($("barra"));
@@ -40,16 +44,28 @@
 
   function mensagem() {
     var s = contar(), l = ["Olá! Quero fazer este pedido pelo catálogo:", ""];
-    ordem.forEach(function (id) { l.push("▪ " + pedido[id] + "x " + prod[id].nome + " · " + brl(pedido[id] * prod[id].preco)); });
+    ordem.forEach(function (id) { l.push("▪ " + pedido[id] + "x " + prod[id].nome + " · " + brl(pedido[id] * un(id)) + (prod[id].acima && un(id) === prod[id].acima ? " (compra acima de R$ 99)" : "")); });
     l.push("", "*Total: " + brl(s.t) + "*");
     var o = $("obs").value.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
-    var temSabor = ordem.some(function (id) { return prod[id].sabor; });
-    if (temSabor) l.push(o ? "Sabor / obs.: " + o : "Sabor: me fala quais tem disponível");
+    var temSabor = ordem.some(function (id) { return prod[id].sabor || prod[id].pede; });
+    if (temSabor) l.push(o ? "Sabor / opção: " + o : "Sabor: me fala quais tem disponível");
     else if (o) l.push("Obs.: " + o);
     return l.join("\n");
   }
   function resumo() { return ("pedido: " + ordem.map(function (id) { return pedido[id] + "x " + prod[id].nome; }).join(" + ")).slice(0, 88); }
 
+  function pintarAcima(n) {
+    var b = base(), ok = b >= MIN, cx = $("acima"), add = $("acima-add"); cx.hidden = !n || !MIN; if (cx.hidden) return;
+    cx.classList.toggle("ok", ok);
+    $("acima-t").textContent = ok ? "Liberado! Camiseta NF por R$ 19,90 e coqueteleira por R$ 4,90." : "Faltam " + brl(MIN - b) + " para liberar a camiseta NF por R$ 19,90 e a coqueteleira por R$ 4,90.";
+    $("acima-i").style.width = Math.min(100, Math.round(b / MIN * 100)) + "%";
+    add.textContent = "";
+    if (ok) Object.keys(prod).forEach(function (id) {
+      if (!prod[id].acima || pedido[id]) return;
+      var bt = D.createElement("button"); bt.type = "button"; bt.textContent = "+ " + prod[id].nome + " · " + brl(prod[id].acima);
+      bt.onclick = function () { mudar(id, 1); }; add.appendChild(bt);
+    });
+  }
   function pintar() {
     var s = contar();
     // cada card (o mesmo produto pode estar em Ofertas e na categoria)
@@ -71,8 +87,8 @@
         '<span class="qtd tem"><button type="button" class="menos">−</button><span class="n"></span><button type="button" class="mais">+</button></span>';
       li.querySelector("img").src = p.img;
       li.querySelector(".nm").textContent = p.nome;
-      li.querySelector(".vl").textContent = brl(pedido[id] * p.preco);
-      li.querySelector(".un").textContent = brl(p.preco) + " cada";
+      li.querySelector(".vl").textContent = brl(pedido[id] * un(id));
+      li.querySelector(".un").textContent = brl(un(id)) + " cada" + (pedido[id] >= p.max ? " · é o que tem no estoque" : "");
       li.querySelector(".n").textContent = pedido[id];
       li.querySelector(".menos").setAttribute("aria-label", "Tirar um " + p.nome);
       li.querySelector(".mais").setAttribute("aria-label", "Mais um " + p.nome);
@@ -82,9 +98,10 @@
     });
     $("pedido-vazio").hidden = !!s.n;
     $("obs-caixa").hidden = !s.n;
-    var ts = ordem.some(function (id) { return prod[id].sabor; });
+    pintarAcima(s.n);
+    var ts = ordem.some(function (id) { return prod[id].sabor || prod[id].pede; });
     $("obs-aviso").hidden = !ts;
-    $("obs-titulo").textContent = ts ? "Qual sabor você prefere?" : "Observação (opcional)";
+    $("obs-titulo").textContent = ts ? "Qual sabor ou opção você prefere?" : "Observação (opcional)";
     $("pedido-pe").hidden = !s.n;
     $("total").textContent = brl(s.t);
     var a = $("enviar");
