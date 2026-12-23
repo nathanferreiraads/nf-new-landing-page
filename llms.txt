@@ -15,7 +15,7 @@
 - Google: https://www.google.com/maps/place/?q=place_id:ChIJJ413VvNZvZQRInhUreaYYPE (nota 5,0)
 
 ## Páginas
-- [Site](https://nfsuplementosvotu.com.br/): como pedir, entrega, ofertas do mês e perguntas frequentes
+- [Site](https://nfsuplementosvotu.com.br/): como pedir, entrega e perguntas frequentes
 - [Catálogo com preços](https://nfsuplementosvotu.com.br/catalogo/): todos os produtos, por categoria
 - [Catálogo em texto](https://nfsuplementosvotu.com.br/llms-full.txt): a lista completa de produtos e preços atualizada
 - [Blog](https://nfsuplementosvotu.com.br/blog/): guias de suplementação
