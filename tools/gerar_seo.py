@@ -35,8 +35,8 @@ def produtos_do_catalogo():
     for c in d["categorias"]:
         for p in c["itens"]:
             out.append({"nome": p["nome"], "marca": p["marca"], "desc": p["desc"], "secao": c["id"], "titulo_secao": c["titulo"],
-                        "img": SITE + "/catalogo/" + p["img"], "preco": p["preco"].replace(".", "").replace(",", "."), "de": p.get("de")})
-    combos = [{"nome": x["nome"], "desc": x["desc"], "preco": x["preco"]} for x in d["ofertas"]["combos"]]
+                        "img": SITE + "/catalogo/" + p["img"], "preco": p["preco"].replace(".", "").replace(",", "."), "de": p.get("de"), "tem": bool(p.get("estoque"))})
+    combos = [{"nome": x["nome"], "desc": x["desc"], "preco": x["preco"]} for x in d.get("ofertas", {}).get("combos", [])]
     return out, combos
 
 def schema_catalogo(prods):
@@ -47,6 +47,7 @@ def schema_catalogo(prods):
                 "offers": {"@type": "Offer", "price": p["preco"], "priceCurrency": "BRL", "availability": "https://schema.org/InStock",
                            "url": SITE + "/catalogo/", "seller": {"@id": SITE + "/#store"},
                            "areaServed": {"@type": "City", "name": "Votuporanga"}}}
+        if not p["tem"]: del prod["offers"]["availability"]
         if p["desc"]: prod["description"] = p["desc"]
         itens.append({"@type": "ListItem", "position": i, "item": prod})
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "Catálogo de suplementos NF Suplementos em Votuporanga",
@@ -74,7 +75,7 @@ HEAD_COMUM = '''<meta charset="UTF-8">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="geo.region" content="BR-SP">
 <meta name="geo.placename" content="Votuporanga, São Paulo, Brasil">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#0024FF">
 <link rel="icon" type="image/png" href="/assets/logo.png">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">

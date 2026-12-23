@@ -11,7 +11,7 @@
   var cards = D.querySelectorAll(".p[data-id]");
   for (var i = 0; i < cards.length; i++) {
     var c = cards[i], id = c.getAttribute("data-id");
-    if (!prod[id]) { var im = c.querySelector("img"); prod[id] = { max: parseInt(c.getAttribute("data-max"), 10) || 99, acima: parseInt(c.getAttribute("data-acima"), 10) || 0, pede: c.getAttribute("data-pede") === "1", sabor: c.getAttribute("data-sabor") === "1", nome: c.getAttribute("data-nome"), preco: parseInt(c.getAttribute("data-preco"), 10) || 0, img: im ? im.getAttribute("src") : "" }; }
+    if (!prod[id]) { var im = c.querySelector("img"); prod[id] = { max: parseInt(c.getAttribute("data-max"), 10) || 99, consulta: c.getAttribute("data-consulta") === "1", acima: parseInt(c.getAttribute("data-acima"), 10) || 0, pede: c.getAttribute("data-pede") === "1", sabor: c.getAttribute("data-sabor") === "1", nome: c.getAttribute("data-nome"), preco: parseInt(c.getAttribute("data-preco"), 10) || 0, img: im ? im.getAttribute("src") : "" }; }
   }
   var pedido = {}, ordem = [];                     // id -> quantidade; ordem em que entrou
   try {
@@ -44,7 +44,7 @@
 
   function mensagem() {
     var s = contar(), l = ["Olá! Quero fazer este pedido pelo catálogo:", ""];
-    ordem.forEach(function (id) { l.push("▪ " + pedido[id] + "x " + prod[id].nome + " · " + brl(pedido[id] * un(id)) + (prod[id].acima && un(id) === prod[id].acima ? " (compra acima de R$ 99)" : "")); });
+    ordem.forEach(function (id) { l.push("▪ " + pedido[id] + "x " + prod[id].nome + " · " + brl(pedido[id] * un(id)) + (prod[id].consulta ? " (confirmar disponibilidade)" : "")); });
     l.push("", "*Total: " + brl(s.t) + "*");
     var o = $("obs").value.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
     var temSabor = ordem.some(function (id) { return prod[id].sabor || prod[id].pede; });
