@@ -1,0 +1,5 @@
+# fotos e icones: 1 dia no aparelho do cliente, e por 7 dias mostra a guardada enquanto busca a nova
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/catalogo/mockups/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
