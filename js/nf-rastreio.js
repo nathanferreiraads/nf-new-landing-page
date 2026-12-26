@@ -21,6 +21,7 @@
   var PAINEL = "https://nfsuplementos-painel.netlify.app/.netlify/functions";   // o .netlify.app do painel, nunca o domínio
   var NUMERO = "5517997587526";                                                 // o número conectado ao painel
   var MSG_PADRAO = "Olá! Vim pelo site da NF Suplementos.";
+  var PIXEL = "2341778086325337", GA4 = "G-G1QQGVK9EB";                          // os mesmos do GTM-MN4V6NWL (sao publicos)
   var DIAS_ORIGEM = 30;
   var CHAVES = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid"];
   // botão sem produto: o nome que aparece no painel
@@ -198,8 +199,23 @@
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", decorarTudo); else decorarTudo();
   // ViewContent no CATALOGO (09/10/2026, pedido do Nathan): o catalogo e uma pagina so, sem pagina de produto, entao o
   // ViewContent e "viu o catalogo", uma vez por visita, com o mesmo id no pixel (tag padrao do GTM) e no servidor.
-  if (pg === "catalogo") evento("ViewContent", "view_item_list", { content_name: "Catálogo NF Suplementos", content_type: "product_group" });
+  // PAGINA DE PRODUTO (26/12/2026): o <html> diz qual e; o ViewContent sai com o produto, nao com o catalogo.
+  var raiz = D.documentElement, pid = raiz.getAttribute("data-nf-id");
+  if (pid) evento("ViewContent", "view_item", { content_name: raiz.getAttribute("data-nf-produto"), content_type: "product", content_ids: [pid], value: Number(raiz.getAttribute("data-nf-valor")) || null });
+  else if (pg === "catalogo") evento("ViewContent", "view_item_list", { content_name: "Catálogo NF Suplementos", content_type: "product_group" });
+
+  // ---------- 5) InitiateCheckout (26/12/2026, pedido do Nathan): a pessoa preencheu os dados do pedido ----------
+  // Vai direto para o pixel, sem passar pela tag generica do GTM, porque ela nao leva valor nem produto. Mesmo event_id no
+  // servidor. Nome, telefone e cidade vao SO para o nosso servidor (site-capi), que codifica (sha256) antes do Meta: nunca
+  // entram no dataLayer nem no pixel. O Purchase nao sai daqui: e do CRM.
+  function checkout(p, cliente) {
+    var id = novoId("ic"), d = { value: p.valor, currency: "BRL", content_ids: p.ids, content_type: "product", num_items: p.itens };
+    try { if (W.fbq) W.fbq("trackSingle", PIXEL, "InitiateCheckout", d, { eventID: id }); } catch (e) {}
+    try { (function () { W.dataLayer.push(arguments); })("event", "begin_checkout", { send_to: GA4, value: p.valor, currency: "BRL", itens: p.itens }); } catch (e) {}
+    capi("InitiateCheckout", id, { value: p.valor, currency: "BRL", content_ids: p.ids, content_type: "product", num_items: p.itens, content_name: p.nome, cliente: cliente });
+    return id;
+  }
 
   // para a bio e para o teste
-  W.NF = { vid: vid, pagina: pg, origem: origemValida, evento: evento, embutir: embutir, decorar: decorar, versao: "2026-10-09c" };
+  W.NF = { vid: vid, pagina: pg, origem: origemValida, evento: evento, embutir: embutir, decorar: decorar, checkout: checkout, versao: "2026-12-26" };
 })();

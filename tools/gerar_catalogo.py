@@ -25,6 +25,7 @@ D = json.load(open(os.path.join(RAIZ, "tools/catalogo/produtos.json"), encoding=
 POR_ID = {i["id"]: i for c in D["categorias"] for i in c["itens"]}
 CAT_SAB = {i["id"]: i.get("sabores", c.get("sabores", False)) for c in D["categorias"] for i in c["itens"]}
 TOTAL = len(POR_ID)
+SEM_FICHA = {i["id"] for c in D["categorias"] if c["id"] == "acessorios" for i in c["itens"]}   # acessorio nao tem pagina propria (gerar_produtos.py)
 DEST = D["destaque"]
 LOJA = json.load(open(os.path.join(RAIZ, "tools/loja/estoque.json"), encoding="utf-8")); EST = LOJA["produtos"]
 assert set(EST) == set(POR_ID), set(EST) ^ set(POR_ID)
@@ -53,16 +54,20 @@ def card(p, destaque=False, sab=False, cls=""):
     c = centavos(p["preco"]); e = EST[p["id"]]; tem = e["tem"]; sabs = [i["sabor"] for i in e["itens"] if i["tem"] and i.get("sabor")]
     selo = '<span class="selo">Pronta entrega</span>' if tem else '<span class="selo selo-fim">Esgotado</span>'
     preco = "<strong>R$ %s</strong>" % reais(c)
+    ficha = p["id"] not in SEM_FICHA; cl = "p-img" + (" p-img2" if p.get("img2") else "")
+    abre, fecha = ('<a class="%s" href="/catalogo/%s/" tabindex="-1" aria-hidden="true">' % (cl, p["id"]), "</a>") if ficha else ('<div class="%s">' % cl, "</div>")
+    nome = '<a href="/catalogo/%s/">%s</a>' % (p["id"], esc(p["nome"])) if ficha else esc(p["nome"])
+    ver = '<a class="p-ver" href="/catalogo/%s/" aria-label="Ver a ficha: %s">Ver ficha</a>' % (p["id"], esc(p["falado"])) if ficha else ""
     return f'''<article class="p{' p-destaque' if destaque else ''}{(' ' + cls) if cls else ''}{'' if tem else ' esgotado'}" data-id="{esc(p['id'])}" data-nome="{esc(p['falado'])}" data-preco="{c}" data-busca="{esc((p['marca'] + ' ' + p['nome'] + ' ' + p['falado'] + ' ' + p['desc']).lower())}">
-<div class="p-img{' p-img2' if p.get('img2') else ''}">{selo}<img src="{esc(p['img'])}" alt="{esc(p['falado'])}" loading="lazy" decoding="async" width="300" height="300">{('<img src="%s" alt="" loading="lazy" decoding="async" width="300" height="300">' % esc(p['img2'])) if p.get('img2') else ''}</div>
+{abre}{selo}<img src="i/{esc(p['id'])}-p.webp" alt="{esc(p['falado'])}" loading="lazy" decoding="async" width="300" height="300">{('<img src="%s" alt="" loading="lazy" decoding="async" width="300" height="300">' % esc(p['img2'])) if p.get('img2') else ''}{fecha}
 <div class="p-txt">
 <p class="p-marca">{esc(p['marca'])}</p>
-<h3 class="p-nome">{esc(p['nome'])}</h3>
+<h3 class="p-nome">{nome}</h3>
 <p class="p-desc">{esc(p['desc'])}</p>{('<p class="p-sabor">' + esc(sabs[0] if len(sabs) == 1 else "%d sabores" % len(sabs)) + '</p>') if sabs else ''}
 </div>
 <div class="p-pe">
 <p class="p-preco">{preco}</p>
-<div class="acao" data-acao></div>
+<div class="acao" data-acao></div>{ver}
 </div>
 </article>'''
 
@@ -215,7 +220,7 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <label class="campo"><span>Complemento ou referência (opcional)</span><input id="f-ref" maxlength="120"></label>
 <fieldset class="campo" id="cx-forma"><legend>Como você vai pagar?</legend>{"".join('<label class="opcao"><input type="radio" name="forma" value="%s"><span>%s</span></label>' % (a, esc(b)) for a, b in LOJA["config"]["formas"])}<small class="erro" id="e-forma" role="alert"></small></fieldset>
 <label class="campo" id="cx-troco" hidden><span>Troco para quanto? (opcional)</span><input id="f-troco" inputmode="decimal" maxlength="20" placeholder="Ex.: R$ 100"></label>
-<p class="p-desc">Seus dados ficam só neste aparelho e vão direto para o WhatsApp da loja.</p>
+<p class="p-desc">Usamos seus dados para montar o pedido e, de forma codificada, para medir os nossos anúncios.</p>
 </div>
 </div>
 <footer class="pedido-pe" id="pedido-pe" hidden>
@@ -232,6 +237,10 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <header class="pedido-h"><h2 id="t-sabores"></h2><button type="button" class="fechar" aria-label="Fechar os sabores">×</button></header>
 <div class="pedido-corpo"><img class="sab-img" id="sab-img" alt="" src="logo-nf.svg"><ul class="sab-lista" id="sab-lista"></ul></div>
 <footer class="pedido-pe"><button type="button" class="enviar azul" id="sab-ok">Pronto</button></footer></aside>
+<aside class="pedido popup" id="pop" role="dialog" aria-modal="true" aria-labelledby="t-pop" hidden>
+<header class="pedido-h"><h2 id="t-pop"></h2><button type="button" class="fechar" aria-label="Fechar a ficha">×</button></header>
+<div class="pedido-corpo"><div class="pop-topo"><span class="pop-img"><img id="pop-img" alt="" width="92" height="92" src="logo-nf.svg"></span><div><strong id="pop-preco"></strong><p id="pop-info"></p></div></div><div id="pop-ficha" aria-live="polite"></div></div>
+<footer class="pedido-pe"><div class="acao" id="pop-acao"></div></footer></aside>
 
 <script type="application/json" id="loja">{json.dumps(dict(config={k: v for k, v in LOJA["config"].items() if k != "corte_leia"}, produtos=EST), ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>
 <script src="entrega.js" defer></script>

@@ -78,19 +78,30 @@
     if (tentou) erros().forEach(function (e) { $("e-" + e[0]).textContent = e[1]; $("cx-" + e[0]).classList.add("ruim"); });
     $("cx-troco").hidden = forma() !== "dinheiro"; $("rot-bairro").textContent = fora() ? "Cidade e bairro" : "Bairro";
     if (ok) a.setAttribute("data-produto", resumo());
+    if (passo === 2 && !erros().length) { W.clearTimeout(espera); espera = W.setTimeout(iniciou, 1500); }
+  }
+  // dados preenchidos = InitiateCheckout, uma vez por pedido (muda o carrinho, conta de novo). No clique sai na hora.
+  var espera = 0, jaFoi = "";
+  function iniciou() {
+    W.clearTimeout(espera); if (passo !== 2 || erros().length || !W.NF || !W.NF.checkout) return;
+    var s = contar(), marca = ordem.map(function (k) { return k + "x" + pedido[k]; }).join(","); if (!s.n || marca === jaFoi) return; jaFoi = marca;
+    var ids = []; ordem.forEach(function (k) { if (ids.indexOf(item[k].slug) < 0) ids.push(item[k].slug); });
+    W.NF.checkout({ valor: s.t / 100, itens: s.n, ids: ids, nome: resumo() }, { nome: v("nome"), telefone: tel(), cidade: fora() ? "" : "Votuporanga" });
   }
   // endereço com a mensagem inteira, montado só na hora do clique; o código invisível do rastreio vai depois da 1a palavra
   function zap(numero) { var h = "", m = ""; try { h = decodeURIComponent($("enviar").getAttribute("href")); m = (h.match(/[\u200b\u200c\u2060]+/) || [""])[0]; } catch (e) {} return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensagem(numero).replace(/^(\S+)/, "$1" + m)); }
-  $("enviar").addEventListener("click", function (ev) { ev.preventDefault(); var u = zap(), j = W.open(u, "_blank"); if (j) { try { j.opener = null; } catch (e) {} } else W.location.href = u; });
-  function pintar() {
-    var s = contar(), f = frete(s.t);
-    cards.forEach(function (c) {
-      var id = c.getAttribute("data-id"), d = disp(id), pe = c.querySelector("[data-acao]"), n = prod[id].itens.reduce(function (t, k) { return t + (pedido[k] || 0); }, 0); pe.textContent = "";
-      c.classList.toggle("esgotado", !d.length);
+  $("enviar").addEventListener("click", function (ev) { ev.preventDefault(); iniciou(); var u = zap(), j = W.open(u, "_blank"); if (j) { try { j.opener = null; } catch (e) {} } else W.location.href = u; });
+  // o botao de comprar, igual no cartao e no pop-up da ficha
+  function acaoDe(id, pe) {
+      var d = disp(id), n = prod[id].itens.reduce(function (t, k) { return t + (pedido[k] || 0); }, 0); pe.textContent = "";
       if (!d.length) { var w = el("a", "avise", "Me avise quando chegar"); w.target = "_blank"; w.rel = "noopener"; w.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent("Olá! Me avisa quando chegar: " + prod[id].nome + "?"); w.setAttribute("data-produto", "avise: " + prod[id].nome.slice(0, 80)); pe.appendChild(w); }
       else if (d.length === 1 && n) pe.appendChild(botoes(d[0]));
       else { var b = el("button", "por" + (n ? " tem" : ""), d.length === 1 ? "Adicionar" : n ? n + " no pedido · sabores" : "Escolher sabor"); b.type = "button"; b.setAttribute("aria-label", b.textContent + ": " + prod[id].nome); b.onclick = d.length === 1 ? function () { mudar(d[0], 1); } : function () { abrirSabores(id); }; pe.appendChild(b); }
-    });
+  }
+  function pintar() {
+    var s = contar(), f = frete(s.t);
+    cards.forEach(function (c) { var id = c.getAttribute("data-id"); c.classList.toggle("esgotado", !disp(id).length); acaoDe(id, c.querySelector("[data-acao]")); });
+    if (fichaDe) acaoDe(fichaDe, $("pop-acao"));
     $("barra").hidden = !s.n; $("barra-n").textContent = s.n; $("barra-v").textContent = brl(s.t);
     var ul = $("itens"); ul.textContent = "";
     ordem.forEach(function (k) { var li = el("li"), m = el("span", "mini"), im = el("img"); im.alt = ""; im.loading = "lazy"; im.src = prod[item[k].slug].img; m.appendChild(im); li.appendChild(m); li.appendChild(el("span", "nm", nome(k))); li.appendChild(el("span", "vl", brl(pedido[k] * item[k].preco))); li.appendChild(el("span", "un", brl(item[k].preco) + " cada" + (item[k].vence ? " · vale até " + mes(item[k].vence) : ""))); li.appendChild(botoes(k)); ul.appendChild(li); });
@@ -101,11 +112,31 @@
   // ---- sabores ----
   var saborDe = null, antes = null;
   function listarSabores() { var p = prod[saborDe], ul = $("sab-lista"); $("t-sabores").textContent = p.nome; $("sab-img").src = p.img; ul.textContent = ""; p.itens.forEach(function (k) { var i = item[k], li = el("li", i.tem ? "" : "sem"), t = el("span", "sab-n", i.sabor || p.nome); li.appendChild(t); li.appendChild(el("span", "sab-p", i.tem ? brl(i.preco) + (i.vence ? " · vale até " + mes(i.vence) : "") : "Esgotado")); if (i.tem) li.appendChild(botoes(k)); ul.appendChild(li); }); }
+  // ---- pop-up da ficha: o texto mora na pagina do produto; o catalogo so busca quando a pessoa abre, e guarda ----
+  var fichaDe = null, guardadas = {};
+  function abrirFicha(id, href) {
+    var p = prod[id], corpo = $("pop-ficha"), nd = disp(id).length, sab = p.itens.filter(function (k) { return item[k].tem && item[k].sabor; }).map(function (k) { return item[k].sabor; });
+    fichaDe = id; $("t-pop").textContent = p.nome; $("pop-img").src = p.img; $("pop-preco").textContent = brl(p.preco); $("pop-info").textContent = !nd ? "Esgotado no momento" : sab.length ? sab.join(", ") : "Pronta entrega";
+    acaoDe(id, $("pop-acao")); corpo.textContent = "Carregando...";
+    var por = function (h) { if (fichaDe !== id) return; corpo.innerHTML = h; };
+    if (guardadas[id]) por(guardadas[id]);
+    else fetch(href).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { var f = new DOMParser().parseFromString(t, "text/html").getElementById("ficha-texto"); if (!f) throw 0; f.removeAttribute("id"); guardadas[id] = f.outerHTML; por(guardadas[id]); }).catch(function () { W.location.href = href; });
+    abrirDlg("pop"); $("pop").querySelector(".pedido-corpo").scrollTop = 0;
+    try { W.history.pushState({ nfFicha: 1 }, ""); } catch (e) {}
+    if (W.NF && W.NF.evento) W.NF.evento("ViewContent", "view_item", { content_name: p.nome, content_type: "product", content_ids: [id], value: p.preco / 100 });
+  }
+  D.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest(".p a[href^='/catalogo/']"); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+    ev.preventDefault(); abrirFicha(a.closest(".p").getAttribute("data-id"), a.getAttribute("href"));
+  });
+  W.addEventListener("popstate", function () { if (fichaDe) fechar(true); });   // o voltar do celular fecha o pop-up, nao sai do catalogo
   function abrirDlg(id) { antes = D.activeElement; $("fundo").hidden = false; $(id).hidden = false; D.body.classList.add("aberto"); $(id).querySelector(".fechar").focus(); }
-  function abrirSabores(id) { saborDe = id; listarSabores(); abrirDlg("sabores"); }
-  function fechar() { $("fundo").hidden = true; $("pedido").hidden = true; $("sabores").hidden = true; saborDe = null; D.body.classList.remove("aberto"); if (antes && antes.isConnected && antes.focus) antes.focus(); }
+  function abrirSabores(id) { if (fichaDe) fechar(); saborDe = id; listarSabores(); abrirDlg("sabores"); }
+  function fechar(voltou) {
+    if (fichaDe) { fichaDe = null; $("pop").hidden = true; if (voltou !== true && W.history.state && W.history.state.nfFicha) W.history.back(); }
+    $("fundo").hidden = true; $("pedido").hidden = true; $("sabores").hidden = true; saborDe = null; D.body.classList.remove("aberto"); if (antes && antes.isConnected && antes.focus) antes.focus(); }
   $("barra").onclick = function () { passo = 1; tentou = false; pintar(); abrirDlg("pedido"); };
-  D.querySelectorAll(".fechar").forEach(function (b) { b.onclick = fechar; }); $("fundo").onclick = fechar; $("sab-ok").onclick = fechar;
+  D.querySelectorAll(".fechar").forEach(function (b) { b.onclick = function () { fechar(); }; }); $("fundo").onclick = $("sab-ok").onclick = function () { fechar(); };
   D.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("fundo").hidden) fechar(); });
   $("continuar").onclick = function () { passo = 2; pintar(); D.querySelector(".pedido-corpo").scrollTop = 0; }; $("voltar").onclick = function () { passo = 1; pintar(); };
   D.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("#pedido")) { guardar(); guardarCliente(); pintarEntrega(); var s = contar(), f = frete(s.t); $("lin-frete").textContent = f.txt; $("total").textContent = brl(s.t + f.v); pintarEnvio(); } });
@@ -113,7 +144,7 @@
   // com o ERP no ar o pedido é gravado antes de abrir o WhatsApp; se a loja não responder, segue como mensagem, sem número
   $("conferir").onclick = function () {
     tentou = true; pintarEnvio(); var e = erros(); if (e.length) { var c = $("cx-" + e[0][0]); c.scrollIntoView({ block: "center" }); var i = c.querySelector("input"); if (i) i.focus({ preventScroll: true }); return; }
-    if (!C.api) return; var b = $("conferir"), t = b.textContent; b.disabled = true; b.textContent = "Enviando...";
+    iniciou(); if (!C.api) return; var b = $("conferir"), t = b.textContent; b.disabled = true; b.textContent = "Enviando...";
     var ir = function (n) { b.disabled = false; b.textContent = t; W.location.href = zap(n); };
     var f = forma(), corpo = { chave: ns, canal: "site", cliente: { nome: v("nome"), telefone: tel() }, entrega: { tipo: "entrega", cidade: fora() ? "outra" : "Votuporanga", rua: v("rua"), numero: v("numero"), bairro: v("bairro"), referencia: v("ref"), previsao: (prox() || {}).dia }, pagamento: { forma: f, quando: f === "pix" || f === "link" ? "antes" : "na_entrega", troco: v("troco") }, observacao: $("obs").value, itens: ordem.map(function (k) { return { id: item[k].id, quantidade: pedido[k] }; }) };
     fetch(C.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
@@ -151,4 +182,5 @@
   }, { passive: true });
 
   pintar(); atualizar(); W.setInterval(pintarEntrega, 60000);
+  if (/[?&]pedido=1/.test(location.search) && ordem.length) { abrirDlg("pedido"); try { W.history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} }
 })();

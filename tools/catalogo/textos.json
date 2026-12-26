@@ -1,0 +1,788 @@
+{
+ "_leia": "Texto das paginas de produto por TIPO. So alegacao permitida para suplemento alimentar (IN 28/2018 da ANVISA). Nada de cura, emagrecimento, hormonio ou promessa de resultado. O fato de cada produto vem de fichas.json (rotulo).",
+ "tipos": {
+  "whey": {
+   "serve": "O whey é proteína do soro do leite em pó. Ele ajuda a completar a proteína do dia, e a proteína auxilia na formação dos músculos e ossos.",
+   "faq": [
+    [
+     "Preciso tomar whey só depois do treino?",
+     "Não. O que mais conta é a proteína do dia inteiro. Depois do treino é só o horário mais prático."
+    ],
+    [
+     "Quem tem intolerância à lactose pode tomar?",
+     "Depende do produto. Veja os alergênicos nesta página e no rótulo. Na dúvida, chame a gente e indicamos um sem lactose."
+    ]
+   ],
+   "porque": [
+    [
+     "Não bate a proteína do dia?",
+     "Um shake resolve de 20 a 30 g em um minuto, sem cozinhar."
+    ],
+    [
+     "Chega do treino sem fome ou sem tempo?",
+     "É só misturar na água e tomar."
+    ],
+    [
+     "Belisca doce à tarde?",
+     "Troque por um shake com sabor de sobremesa e com proteína."
+    ]
+   ]
+  },
+  "proteina": {
+   "serve": "É uma proteína em pó de origem bovina, sem ser do leite. A proteína auxilia na formação dos músculos e ossos.",
+   "faq": [
+    [
+     "Tem gosto de carne?",
+     "Não. Os sabores são de fruta e a bebida fica parecida com um suco."
+    ],
+    [
+     "Serve no lugar do whey?",
+     "Sim, para completar a proteína do dia. Compare a tabela dos dois antes de escolher."
+    ]
+   ],
+   "porque": [
+    [
+     "Whey de leite pesa no estômago?",
+     "Esta proteína vem da carne, não do leite."
+    ],
+    [
+     "Enjoou de shake cremoso?",
+     "Fica leve, parecido com um suco."
+    ],
+    [
+     "Não bate a proteína do dia?",
+     "Uma dose completa o que faltou no prato."
+    ]
+   ]
+  },
+  "proteina-colageno": {
+   "serve": "Junta proteína e colágeno na mesma dose. A proteína auxilia na formação dos músculos e ossos.",
+   "faq": [
+    [
+     "Substitui o whey?",
+     "Ele também soma proteína no dia. Compare os gramas de proteína por dose na tabela desta página."
+    ]
+   ],
+   "porque": [
+    [
+     "Quer proteína e colágeno sem dois potes?",
+     "Vêm juntos na mesma dose."
+    ],
+    [
+     "Não gosta de shake grande?",
+     "A dose é menor e mais prática."
+    ]
+   ]
+  },
+  "creatina": {
+   "serve": "A creatina auxilia no aumento do desempenho físico em exercícios repetidos, curtos e de alta intensidade, como a musculação.",
+   "faq": [
+    [
+     "Preciso fazer saturação?",
+     "Não precisa. Uma dose de 3 g todos os dias já resolve, inclusive no dia sem treino."
+    ],
+    [
+     "Qual o melhor horário?",
+     "O que você não esquece. O que importa é tomar todo dia."
+    ],
+    [
+     "Creatina tem cafeína?",
+     "Não. Ela não é estimulante e pode ser tomada à noite."
+    ]
+   ],
+   "porque": [
+    [
+     "Travou na mesma carga?",
+     "A creatina ajuda no desempenho das séries curtas e pesadas."
+    ],
+    [
+     "Cansa antes de terminar o treino?",
+     "Ela é usada justamente nos esforços repetidos, um atrás do outro."
+    ],
+    [
+     "Não sabe por onde começar?",
+     "É o suplemento mais simples: uma dose por dia, todo dia."
+    ]
+   ]
+  },
+  "pre": {
+   "serve": "É a dose de antes do treino. A cafeína auxilia no aumento do estado de alerta e na melhora da concentração.",
+   "faq": [
+    [
+     "Posso tomar à noite?",
+     "A cafeína pode atrapalhar o sono. Se você treina à noite, prefira um pré-treino sem cafeína."
+    ],
+    [
+     "Senti um formigamento, é normal?",
+     "A beta-alanina costuma dar um formigamento passageiro na pele. Se incomodar, use meia dose."
+    ]
+   ],
+   "aviso": "cafeina",
+   "porque": [
+    [
+     "Chega cansado no treino?",
+     "A cafeína ajuda no estado de alerta e na concentração."
+    ],
+    [
+     "Treina depois do trabalho e quase desiste?",
+     "Tome de 20 a 30 minutos antes e vá."
+    ],
+    [
+     "Café já não dá conta?",
+     "Aqui a cafeína vem com outros ingredientes para treino, na dose certa."
+    ]
+   ]
+  },
+  "pre-sem": {
+   "serve": "É um pré-treino sem cafeína, com aminoácidos usados por quem treina pesado.",
+   "faq": [
+    [
+     "Se não tem cafeína, o que ele tem?",
+     "Os ingredientes estão na tabela desta página, com a quantidade de cada um por dose."
+    ],
+    [
+     "Senti um formigamento, é normal?",
+     "A beta-alanina costuma dar um formigamento passageiro na pele. Se incomodar, use meia dose."
+    ]
+   ],
+   "porque": [
+    [
+     "Treina à noite e depois não dorme?",
+     "Este não tem cafeína."
+    ],
+    [
+     "Cafeína dispara o seu coração?",
+     "Dá para ter pré-treino sem estimulante."
+    ],
+    [
+     "Já toma muito café no dia?",
+     "Não soma mais cafeína."
+    ]
+   ]
+  },
+  "termogenico": {
+   "serve": "É um suplemento com cafeína em cápsulas. A cafeína auxilia no aumento do estado de alerta e na melhora da concentração. Não emagrece sozinho: quem faz isso é alimentação e treino.",
+   "faq": [
+    [
+     "Termogênico emagrece?",
+     "Nenhum suplemento emagrece sozinho. Ele entra como apoio para quem já cuida da alimentação e do treino."
+    ],
+    [
+     "Posso tomar junto com pré-treino?",
+     "Não é indicado somar os dois, porque a cafeína acumula. Escolha um por dia."
+    ]
+   ],
+   "aviso": "cafeina",
+   "porque": [
+    [
+     "Falta disposição para treinar?",
+     "A cafeína ajuda no estado de alerta e na concentração."
+    ],
+    [
+     "Não quer preparar bebida?",
+     "É cápsula: toma com água e pronto."
+    ],
+    [
+     "Quer apoio enquanto ajusta a alimentação?",
+     "Ele acompanha a dieta e o treino, não faz o trabalho sozinho."
+    ]
+   ]
+  },
+  "cafeina": {
+   "serve": "A cafeína auxilia no aumento do estado de alerta e na melhora da concentração.",
+   "faq": [
+    [
+     "Quantas posso tomar por dia?",
+     "Siga a porção do rótulo e conte também o café, o energético e o pré-treino do dia."
+    ]
+   ],
+   "aviso": "cafeina",
+   "porque": [
+    [
+     "Sono na hora de treinar ou estudar?",
+     "A cafeína ajuda no estado de alerta e na concentração."
+    ],
+    [
+     "Não sabe quanta cafeína tem no seu café?",
+     "Aqui a dose é medida, em uma cápsula."
+    ]
+   ]
+  },
+  "hibisco": {
+   "serve": "É uma bebida em pó com extratos vegetais, para tomar gelada ao longo do dia.",
+   "faq": [
+    [
+     "Emagrece?",
+     "Nenhum suplemento emagrece sozinho. Alimentação e treino é que fazem isso."
+    ]
+   ],
+   "porque": [
+    [
+     "Não consegue beber água pura?",
+     "Com sabor fica mais fácil beber ao longo do dia."
+    ],
+    [
+     "Quer trocar o refrigerante?",
+     "É uma bebida gelada, leve e com sabor."
+    ]
+   ]
+  },
+  "cafe": {
+   "serve": "É um café solúvel com ingredientes a mais, pronto em segundos. A cafeína auxilia no aumento do estado de alerta e na melhora da concentração.",
+   "faq": [
+    [
+     "Serve como pré-treino?",
+     "Muita gente toma antes de treinar, por causa da cafeína. Veja quanto tem por dose na tabela."
+    ],
+    [
+     "Precisa adoçar?",
+     "Os sabores já vêm adoçados. Prove antes."
+    ]
+   ],
+   "aviso": "cafeina",
+   "porque": [
+    [
+     "Acorda sem energia?",
+     "A cafeína ajuda no estado de alerta e na concentração."
+    ],
+    [
+     "Sem tempo de passar café?",
+     "É só misturar na água, quente ou fria."
+    ],
+    [
+     "Quer mais que um cafezinho?",
+     "Vem com outros ingredientes na mesma xícara."
+    ]
+   ]
+  },
+  "gel": {
+   "serve": "É carboidrato rápido em sachê. O carboidrato auxilia na manutenção do desempenho em exercícios de resistência de longa duração, como corrida e pedal.",
+   "faq": [
+    [
+     "Quando tomar?",
+     "Em treino longo, o comum é um sachê a cada 40 a 60 minutos, com água. Teste no treino, nunca na prova."
+    ],
+    [
+     "Com ou sem cafeína?",
+     "Com cafeína ajuda no foco do final. Se você treina à noite ou é sensível, vá no sem cafeína."
+    ]
+   ],
+   "porque": [
+    [
+     "Quebra no meio do treino longo?",
+     "O carboidrato ajuda a manter o desempenho em corrida e pedal longos."
+    ],
+    [
+     "Não consegue comer correndo?",
+     "É um sachê, abre e toma em segundos."
+    ],
+    [
+     "Medo de passar mal na prova?",
+     "Teste no treino e chegue no dia sabendo o que funciona."
+    ]
+   ]
+  },
+  "sais": {
+   "serve": "Repõe sódio e outros sais que saem no suor em treinos longos ou no calor.",
+   "faq": [
+    [
+     "Preciso em treino curto?",
+     "Em treino curto, a água costuma bastar. Os sais fazem mais sentido em treino longo ou no calor."
+    ],
+    [
+     "Quem tem pressão alta pode?",
+     "O produto tem sódio. Fale antes com o seu médico."
+    ]
+   ],
+   "porque": [
+    [
+     "Termina o treino com a roupa branca de sal?",
+     "Repõe sódio e outros sais que saem no suor."
+    ],
+    [
+     "Só água não resolve no calor?",
+     "Em treino longo, o corpo perde água e sais."
+    ]
+   ]
+  },
+  "beta-alanina": {
+   "serve": "É um aminoácido usado na rotina de quem faz treino intenso, tomado todos os dias.",
+   "faq": [
+    [
+     "O formigamento é normal?",
+     "Sim, costuma ser passageiro. Dividir a dose no dia ajuda."
+    ],
+    [
+     "Pode tomar com creatina?",
+     "Pode. São produtos diferentes e muita gente toma os dois."
+    ]
+   ],
+   "porque": [
+    [
+     "Trava no fim da série?",
+     "É o aminoácido mais usado por quem faz treino intenso e repetido."
+    ],
+    [
+     "Já toma creatina e quer o próximo passo?",
+     "As duas combinam e entram na mesma rotina."
+    ]
+   ]
+  },
+  "aminoacido": {
+   "serve": "É um aminoácido puro em pó, para somar na rotina de quem treina.",
+   "faq": [
+    [
+     "Pode misturar com outros suplementos?",
+     "Pode, em água ou suco. Se você usa remédio, fale antes com o seu médico."
+    ]
+   ],
+   "porque": [
+    [
+     "Quer saber exatamente o que está tomando?",
+     "É um ingrediente só, puro, sem mistura."
+    ],
+    [
+     "Gosta de montar o próprio pré-treino?",
+     "Entra fácil na sua combinação."
+    ]
+   ]
+  },
+  "magnesio": {
+   "serve": "O magnésio auxilia no funcionamento muscular e no metabolismo energético.",
+   "faq": [
+    [
+     "Qual o melhor horário?",
+     "O que você não esquece, de preferência com uma refeição, ou como o rótulo indicar."
+    ]
+   ],
+   "porque": [
+    [
+     "Come pouca verdura e castanha?",
+     "É daí que vem o magnésio, e muita gente come pouco."
+    ],
+    [
+     "Treina pesado?",
+     "O magnésio ajuda no funcionamento dos músculos."
+    ]
+   ]
+  },
+  "magnesio-noite": {
+   "serve": "É uma bebida em pó com magnésio, inositol e melatonina, pensada para o fim do dia. O magnésio auxilia no funcionamento muscular e no metabolismo energético.",
+   "faq": [
+    [
+     "Tem melatonina?",
+     "Sim, 0,21 mg por porção. Por isso, tome só à noite e não dirija depois."
+    ]
+   ],
+   "aviso": "melatonina",
+   "porque": [
+    [
+     "Sua noite é cheia de tela e cafezinho?",
+     "Crie um ritual de bebida quente ou fria antes de deitar."
+    ],
+    [
+     "Cansou de tanta cápsula?",
+     "É pó com sabor, uma dose à noite."
+    ]
+   ]
+  },
+  "multi": {
+   "serve": "Reúne vitaminas e minerais em uma dose por dia, para complementar a alimentação.",
+   "faq": [
+    [
+     "Substitui fruta e verdura?",
+     "Não. Ele complementa a alimentação, não substitui."
+    ]
+   ],
+   "porque": [
+    [
+     "Come na correria?",
+     "Vitaminas e minerais do dia em uma dose só."
+    ],
+    [
+     "Um pote para cada vitamina?",
+     "Aqui vêm juntas."
+    ]
+   ]
+  },
+  "vitc": {
+   "serve": "A vitamina C auxilia no funcionamento do sistema imune e na absorção de ferro, e é um antioxidante que ajuda a proteger contra os danos dos radicais livres.",
+   "faq": [
+    [
+     "Tomar mais protege mais?",
+     "Não. Siga a porção do rótulo."
+    ]
+   ],
+   "porque": [
+    [
+     "Quase não come fruta?",
+     "Uma cápsula completa a vitamina C do dia."
+    ],
+    [
+     "Quer cuidar das defesas do corpo?",
+     "A vitamina C ajuda no funcionamento do sistema imune."
+    ]
+   ]
+  },
+  "vitd": {
+   "serve": "A vitamina D auxilia na formação de ossos e dentes, no funcionamento muscular e do sistema imune, e na absorção de cálcio.",
+   "faq": [
+    [
+     "Preciso fazer exame antes?",
+     "O ideal é conferir a sua dosagem com um médico ou nutricionista."
+    ]
+   ],
+   "porque": [
+    [
+     "Passa o dia longe do sol?",
+     "É no sol que o corpo faz vitamina D."
+    ],
+    [
+     "Quer cuidar dos ossos e músculos?",
+     "A vitamina D ajuda na formação dos ossos e no funcionamento muscular."
+    ]
+   ]
+  },
+  "k2d3": {
+   "serve": "Junta vitamina D e vitamina K. A D auxilia na absorção de cálcio e na formação de ossos e dentes; a K auxilia na manutenção dos ossos.",
+   "faq": [
+    [
+     "Quem usa anticoagulante pode?",
+     "A vitamina K interfere nesse tipo de remédio. Só com o ok do seu médico."
+    ]
+   ],
+   "porque": [
+    [
+     "Já toma vitamina D?",
+     "Aqui ela vem com a K, que ajuda na manutenção dos ossos."
+    ],
+    [
+     "Não quer dois potes?",
+     "São as duas na mesma cápsula."
+    ]
+   ]
+  },
+  "complexo-b": {
+   "serve": "As vitaminas do complexo B auxiliam no metabolismo energético.",
+   "faq": [
+    [
+     "A urina ficou mais amarela, é normal?",
+     "Sim, costuma acontecer com a vitamina B2 e não é preocupante."
+    ]
+   ],
+   "porque": [
+    [
+     "Alimentação bagunçada?",
+     "As vitaminas do complexo B ajudam no metabolismo energético."
+    ],
+    [
+     "Quer praticidade?",
+     "Todas em uma cápsula."
+    ]
+   ]
+  },
+  "omega3": {
+   "serve": "Os ácidos graxos EPA e DHA auxiliam na manutenção de níveis saudáveis de triglicerídeos, junto com alimentação equilibrada e hábitos saudáveis.",
+   "faq": [
+    [
+     "Como comparar dois ômegas?",
+     "Olhe a soma de EPA e DHA por porção na tabela, não só o peso da cápsula."
+    ]
+   ],
+   "porque": [
+    [
+     "Peixe quase nunca entra no prato?",
+     "É no peixe que está o ômega 3."
+    ],
+    [
+     "Já comprou ômega e não sabia o quanto vinha?",
+     "Abra a tabela e veja o EPA e o DHA da dose."
+    ]
+   ]
+  },
+  "colageno": {
+   "serve": "É colágeno em pó com vitaminas e minerais, para dissolver em água ou suco uma vez ao dia.",
+   "faq": [
+    [
+     "Em quanto tempo faz efeito?",
+     "Varia de pessoa para pessoa e não dá para prometer prazo. O que conta é o uso constante e a alimentação."
+    ]
+   ],
+   "porque": [
+    [
+     "Quer colágeno e desiste no terceiro dia?",
+     "Em pó com sabor, vira parte da rotina."
+    ],
+    [
+     "Muito pote no armário?",
+     "Já vem com vitaminas e minerais junto."
+    ]
+   ]
+  },
+  "colageno2": {
+   "serve": "É um suplemento em cápsulas com colágeno tipo II, diferente do colágeno hidrolisado em pó.",
+   "faq": [
+    [
+     "É igual ao colágeno em pó?",
+     "Não. O tipo II é usado em dose pequena, em cápsula. O hidrolisado vai em gramas, no pó."
+    ]
+   ],
+   "porque": [
+    [
+     "Não quer pó nem copo?",
+     "É cápsula pequena."
+    ],
+    [
+     "Recebeu indicação de colágeno tipo II?",
+     "É este, diferente do colágeno em pó."
+    ]
+   ]
+  },
+  "fibra": {
+   "serve": "As fibras auxiliam no funcionamento do intestino.",
+   "faq": [
+    [
+     "Precisa beber mais água?",
+     "Sim, sempre. Fibra sem água faz o efeito contrário."
+    ]
+   ],
+   "porque": [
+    [
+     "Intestino preguiçoso?",
+     "As fibras ajudam no funcionamento do intestino, com bastante água."
+    ],
+    [
+     "Come pouca salada?",
+     "Misture na água, no iogurte ou na fruta."
+    ]
+   ]
+  },
+  "melatonina": {
+   "serve": "É um suplemento de melatonina em gotas, para adultos.",
+   "faq": [
+    [
+     "Tomar mais gotas faz mais efeito?",
+     "Não aumente por conta própria. Siga a dose do rótulo."
+    ]
+   ],
+   "aviso": "melatonina",
+   "porque": [
+    [
+     "Prefere gotas a comprimido?",
+     "É líquida, uma gota embaixo da língua."
+    ],
+    [
+     "Quer dose pequena e medida?",
+     "O conta-gotas controla."
+    ]
+   ]
+  },
+  "neutro": {
+   "serve": "É um suplemento em cápsulas, para somar na rotina com orientação.",
+   "faq": [
+    [
+     "Posso tomar junto com remédio?",
+     "Fale antes com o seu médico ou farmacêutico."
+    ]
+   ],
+   "porque": [
+    [
+     "Já usa e quer comprar original?",
+     "Aqui é lacrado, da marca, com entrega em Votuporanga."
+    ],
+    [
+     "Está na dúvida se é para você?",
+     "Pergunte para a gente antes de comprar."
+    ]
+   ]
+  },
+  "cromo": {
+   "serve": "O cromo auxilia no metabolismo de proteínas, carboidratos e gorduras.",
+   "faq": [
+    [
+     "Tira a vontade de doce?",
+     "Não dá para prometer isso. O cromo participa do metabolismo dos nutrientes, e quem usa remédio para diabetes precisa falar com o médico."
+    ]
+   ],
+   "porque": [
+    [
+     "Quer cromo sem complicar?",
+     "É uma cápsula, e o cromo ajuda no metabolismo dos nutrientes."
+    ],
+    [
+     "Recebeu indicação?",
+     "Confira a dose na tabela antes de comprar."
+    ]
+   ]
+  },
+  "carbo": {
+   "serve": "É carboidrato em pó para bebida. O carboidrato auxilia na manutenção do desempenho em exercícios de resistência de longa duração.",
+   "faq": [
+    [
+     "Quem tem diabetes pode?",
+     "É açúcar para o corpo. Só com orientação do seu médico."
+    ]
+   ],
+   "porque": [
+    [
+     "Falta gás no treino longo?",
+     "O carboidrato ajuda a manter o desempenho em corrida e pedal longos."
+    ],
+    [
+     "Comer antes de treinar pesa?",
+     "É bebida: mais leve que uma refeição."
+    ]
+   ]
+  },
+  "hiper": {
+   "serve": "É um pó com muita caloria, carboidrato e proteína, para quem precisa comer mais e não consegue só com a comida.",
+   "faq": [
+    [
+     "Vou ganhar só músculo?",
+     "Depende do treino e da alimentação. Se a caloria passar muito do que você gasta, vem gordura junto."
+    ],
+    [
+     "Posso dividir a dose?",
+     "Pode, e costuma cair melhor. Meia dose duas vezes ao dia é um bom começo."
+    ]
+   ],
+   "porque": [
+    [
+     "Come, treina e o peso não sobe?",
+     "Uma dose soma muita caloria, carboidrato e proteína."
+    ],
+    [
+     "Não aguenta mais uma refeição?",
+     "Beber é mais fácil que mastigar."
+    ],
+    [
+     "Dose grande pesa?",
+     "Divida em duas no dia."
+    ]
+   ]
+  },
+  "pasta": {
+   "serve": "É pasta de amendoim, com gordura e proteína do próprio amendoim, para passar no pão, na fruta ou bater no shake.",
+   "faq": [
+    [
+     "Quem tem alergia a amendoim pode?",
+     "Não."
+    ]
+   ],
+   "porque": [
+    [
+     "Fome no meio da tarde?",
+     "Uma colher no pão ou na fruta sustenta."
+    ],
+    [
+     "Quer doce sem largar a dieta de vez?",
+     "É amendoim, com gordura e proteína dele mesmo."
+    ]
+   ]
+  },
+  "barra": {
+   "serve": "É uma barra de proteína pronta para comer. A proteína auxilia na formação dos músculos e ossos.",
+   "faq": [
+    [
+     "Substitui uma refeição?",
+     "Não. É um lanche."
+    ]
+   ],
+   "porque": [
+    [
+     "Passa o dia na rua?",
+     "Vai na bolsa e não precisa de geladeira."
+    ],
+    [
+     "Vontade de doce?",
+     "Tem gosto de chocolate e tem proteína."
+    ]
+   ]
+  }
+ },
+ "avisos": {
+  "cafeina": "Contém cafeína. Não é indicado para crianças, gestantes, lactantes e pessoas sensíveis à cafeína. Quem tem pressão alta, problema de coração ou usa remédio deve falar antes com o médico. Não some com outro estimulante no mesmo dia.",
+  "melatonina": "Para maiores de 19 anos. Não é indicado para gestantes, lactantes, crianças e quem faz atividade que exige atenção constante. Quem tem alguma doença ou usa remédio deve falar antes com o médico."
+ },
+ "por_id": {
+  "byopure-crazyness-whey-1kg": "whey",
+  "byopure-whey-world-collection-900g": "whey",
+  "byopure-whey-2w-isolado-conc": "whey",
+  "byopure-byobeef": "proteina",
+  "byopure-byohydro-isolado-hidro": "whey",
+  "byopure-crazyness-whey-1-8kg": "whey",
+  "dux-nutrition-fresh-whey-900g": "whey",
+  "dux-nutrition-whey-dux": "whey",
+  "nutra-gold-whey-3w-nutra-gold": "whey",
+  "dowmith-whey-concentrado": "whey",
+  "dux-nutrition-fresh-whey-450g": "whey",
+  "nutra-gold-whey-3w-grego": "whey",
+  "dux-nutrition-body-collagen-protein": "proteina-colageno",
+  "byopure-saches": "whey",
+  "byopure-creatina-pura-345g": "creatina",
+  "byopure-creatina-pura-210g": "creatina",
+  "byopure-creatina-pura-510g": "creatina",
+  "byopure-creatina-c-sabor-315g": "creatina",
+  "dux-nutrition-creatina-pura-300g": "creatina",
+  "byopure-byo-blast-150g": "pre",
+  "byopure-crazyness-pre-200g": "pre",
+  "byopure-crazybull-pre-300g": "pre",
+  "nutra-gold-blast-night-300g": "pre-sem",
+  "nyer-nutrition-dark-pump-pre-treino": "pre",
+  "byopure-cyclope-fury-420g": "pre",
+  "byopure-magic-owl-300g": "pre-sem",
+  "byopure-testo-boost-120cps": "neutro",
+  "nutra-gold-blast-day-300g": "pre",
+  "darkness-evora-pw-300g": "pre",
+  "nyer-nutrition-brutal-termogenico": "termogenico",
+  "byopure-byo-hot-60cps": "termogenico",
+  "byopure-byo-sek-300g": "hibisco",
+  "byopure-crazyness-lipo-z-60cps": "termogenico",
+  "byopure-cafeina-60cps": "cafeina",
+  "byopure-byocoffe-300g": "cafe",
+  "caffeine-army-super-coffee-220g": "cafe",
+  "caffeine-army-super-coffee-380g": "cafe",
+  "sudract-hydramaxi-sache": "sais",
+  "sudract-energy-pro-gel": "gel",
+  "byopure-salt-caps-60cps": "sais",
+  "byopure-byo-hidrat-720g": "sais",
+  "z2-gel-z2-40g": "gel",
+  "probiotica-carb-up-gel-black": "gel",
+  "dobro-carbs-gel": "gel",
+  "sudract-energy-gel-black": "gel",
+  "sudract-carbo-ultra-gel": "gel",
+  "sudract-isotonic-drink-pro": "sais",
+  "z2-saltz-sache-15g": "sais",
+  "body-action-energel-black-30g": "gel",
+  "dobro-bt-gel-nitrato-30g": "gel",
+  "dobro-bt-gel-nitrato-30g-com-cafeina": "gel",
+  "byopure-beta-alanina-150g": "beta-alanina",
+  "byopure-arginina-150g": "aminoacido",
+  "byopure-glutamina-300g": "aminoacido",
+  "byopure-magnesio-inositol": "magnesio-noite",
+  "byopure-byovit-60cps": "multi",
+  "byopure-tetra-magnesio-60cps": "magnesio",
+  "byopure-vitamina-c-60cps": "vitc",
+  "byopure-vitamina-d-60cps": "vitd",
+  "dowmith-omega-3-concentrado": "omega3",
+  "newnutrition-psyllium-216g": "fibra",
+  "nutra-gold-melatonina-30ml": "melatonina",
+  "nutrition-propolis-60cps": "neutro",
+  "nutrition-b-complex-60cps": "complexo-b",
+  "nutrition-nac-60cps": "neutro",
+  "byopure-coenzyme-q10-60cps": "neutro",
+  "byopure-collagen-type-ii-msm": "colageno2",
+  "dux-nutrition-omega-3-fish-oil": "omega3",
+  "body-action-colageno-hidrolisado": "colageno",
+  "venom-labs-colageno-venom": "colageno",
+  "nutrition-k2-d3-30cps": "k2d3",
+  "nutrition-picolinato-de-cromo": "cromo",
+  "nutrition-joints-60cps": "neutro",
+  "byopure-palatinose-300g": "carbo",
+  "dowmith-mammut-mass-3kg": "hiper",
+  "newnutrition-maltodextrina-1kg": "carbo",
+  "body-action-dextrose-1kg": "carbo",
+  "dowmith-pasta-nutz-300g": "pasta",
+  "integralmedica-protein-crisp": "barra"
+ }
+}
