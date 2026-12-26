@@ -120,7 +120,7 @@ def pagina():
 <!-- NF-SCHEMA-CATALOGO (gerado por tools/gerar_seo.py a partir do produtos.json; nao editar a mao) -->
 <!-- /NF-SCHEMA-CATALOGO -->
 <script type="application/ld+json">{faq_ld}</script>
-<meta name="theme-color" content="#0024FF">
+<meta name="theme-color" content="#FFFFFF">
 <!-- rastreio da NF: ANTES do GTM -->
 <script src="/js/nf-rastreio.js"></script>
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':

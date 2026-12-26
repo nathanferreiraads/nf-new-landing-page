@@ -1,5 +1,5 @@
 {
- "_leia": "Fonte unica do catalogo. 23/12/2026: catalogo COMPLETO com os precos normais (os praticados em outubro), sem promocao. 'estoque' = contagem de 22/12: com estoque ganha o selo Pronta entrega e vem primeiro; sem o campo, a disponibilidade e confirmada no WhatsApp. Mudou? Edite aqui e rode: python3 tools/gerar_catalogo.py && python3 tools/gerar_seo.py",
+ "_leia": "Fonte unica do catalogo. 23/12/2026: catalogo COMPLETO com os precos normais (os praticados em outubro), sem promocao. 'estoque' = contagem do Djalma de 25/12/2026: com estoque ganha o selo Pronta entrega e vem primeiro; sem o campo, a disponibilidade e confirmada no WhatsApp. Mudou? Edite aqui e rode: python3 tools/gerar_catalogo.py && python3 tools/gerar_seo.py",
  "categorias": [
   {
    "id": "whey",
@@ -87,26 +87,6 @@
      "img": "mockups/whey-dux-900g.png"
     },
     {
-     "id": "integralmedica-whey-concentrado",
-     "marca": "Integralmédica",
-     "nome": "WHEY CONCENTRADO",
-     "falado": "Whey Concentrado Integralmédica",
-     "desc": "Pote ou Refil 900g",
-     "preco": "165,90",
-     "de": null,
-     "img": "mockups/whey-integralmedica.png"
-    },
-    {
-     "id": "max-titanium-100-whey",
-     "marca": "Max Titanium",
-     "nome": "100% WHEY",
-     "falado": "100% Whey Max Titanium",
-     "desc": "Pote ou Refil 900g",
-     "preco": "165,90",
-     "de": null,
-     "img": "mockups/whey-max-titanium.png"
-    },
-    {
      "id": "nutra-gold-whey-3w-nutra-gold",
      "marca": "Nutra Gold",
      "nome": "WHEY 3W NUTRA GOLD",
@@ -135,16 +115,6 @@
      "preco": "199,00",
      "de": null,
      "img": "mockups/freshwhey-450g-dux.png"
-    },
-    {
-     "id": "probiotica-100-pure-whey",
-     "marca": "Probiótica",
-     "nome": "100% PURE WHEY",
-     "falado": "100% Pure Whey 900g Probiótica",
-     "desc": "Pote ou refil 900g",
-     "preco": "159,90",
-     "de": null,
-     "img": "mockups/whey-probiotica.png"
     },
     {
      "id": "nutra-gold-whey-3w-grego",
@@ -183,7 +153,7 @@
      "preco": "79,90",
      "de": null,
      "img": "mockups/creatina-345g-byopure.png",
-     "estoque": 7
+     "estoque": 5
     },
     {
      "id": "byopure-creatina-pura-210g",
@@ -193,7 +163,8 @@
      "desc": "Monohidratada · 100% Pura",
      "preco": "49,90",
      "de": null,
-     "img": "mockups/creatina-210g-byopure.png"
+     "img": "mockups/creatina-210g-byopure.png",
+     "estoque": 1
     },
     {
      "id": "byopure-creatina-pura-510g",
@@ -225,56 +196,6 @@
      "preco": "89,00",
      "de": null,
      "img": "mockups/creatina-300g-dux.png"
-    },
-    {
-     "id": "black-skull-creatina-pura-300g",
-     "marca": "Black Skull",
-     "nome": "CREATINA PURA 300G",
-     "falado": "Creatina Pura 300g Black Skull",
-     "desc": "Monohidratada · 300g",
-     "preco": "75,00",
-     "de": null,
-     "img": "mockups/creatina-300g-blackskull.png"
-    },
-    {
-     "id": "max-titanium-creatina-pura-300g",
-     "marca": "Max Titanium",
-     "nome": "CREATINA PURA 300G",
-     "falado": "Creatina Pura 300g Max Titanium",
-     "desc": "Monohidratada · 300g",
-     "preco": "85,00",
-     "de": null,
-     "img": "mockups/creatina-300g-max-titanium.png"
-    },
-    {
-     "id": "probiotica-creatina-pura-300g",
-     "marca": "Probiótica",
-     "nome": "CREATINA PURA 300G",
-     "falado": "Creatina Pura 300g Probiótica",
-     "desc": "Monohidratada · 300g",
-     "preco": "80,00",
-     "de": null,
-     "img": "mockups/creatina-300g-probiotica.png"
-    },
-    {
-     "id": "isn-nutrition-creatina-kreas-300g",
-     "marca": "ISN Nutrition",
-     "nome": "CREATINA KREAS 300G",
-     "falado": "Creatina Kreas 300g ISN",
-     "desc": "Monohidratada · 300g",
-     "preco": "49,90",
-     "de": null,
-     "img": "mockups/kreas-300g.png"
-    },
-    {
-     "id": "nyer-nutrition-creatina-pura-300g",
-     "marca": "Nyer Nutrition",
-     "nome": "CREATINA PURA 300G",
-     "falado": "Creatina Pura 300g Nyer",
-     "desc": "Monohidratada · 300g",
-     "preco": "59,90",
-     "de": null,
-     "img": "nyer-creatina.jpg"
     }
    ],
    "sabores": false
@@ -315,7 +236,7 @@
      "preco": "95,00",
      "de": null,
      "img": "mockups/crazybull-pre-treino.png",
-     "estoque": 7
+     "estoque": 9
     },
     {
      "id": "nutra-gold-blast-night-300g",
@@ -325,8 +246,7 @@
      "desc": "Pré-Treino Noturno",
      "preco": "85,00",
      "de": null,
-     "img": "mockups/blast-night-pre-treino.png",
-     "estoque": 1
+     "img": "mockups/blast-night-pre-treino.png"
     },
     {
      "id": "nyer-nutrition-dark-pump-pre-treino",
@@ -440,7 +360,7 @@
      "preco": "89,00",
      "de": null,
      "img": "mockups/lipo-z.png",
-     "estoque": 12
+     "estoque": 11
     },
     {
      "id": "byopure-cafeina-60cps",
@@ -451,7 +371,7 @@
      "preco": "33,90",
      "de": null,
      "img": "mockups/caffeina-byopure.png",
-     "estoque": 11
+     "estoque": 10
     }
    ],
    "sabores": false
@@ -481,7 +401,7 @@
      "preco": "149,90",
      "de": null,
      "img": "mockups/supercoffe-220g.png",
-     "estoque": 4
+     "estoque": 3
     },
     {
      "id": "caffeine-army-super-coffee-380g",
@@ -491,7 +411,8 @@
      "desc": "Pote 380g · Tamanho Família",
      "preco": "209,90",
      "de": null,
-     "img": "mockups/supercoffe-380g.png"
+     "img": "mockups/supercoffe-380g.png",
+     "estoque": 1
     }
    ],
    "sabores": true
@@ -510,7 +431,7 @@
      "preco": "3,50",
      "de": null,
      "img": "sudract-hydramaxi.jpg",
-     "estoque": 25
+     "estoque": 16
     },
     {
      "id": "sudract-energy-pro-gel",
@@ -521,7 +442,7 @@
      "preco": "5,20",
      "de": null,
      "img": "sudract-energy-gel.jpg",
-     "estoque": 8
+     "estoque": 7
     },
     {
      "id": "byopure-salt-caps-60cps",
@@ -555,7 +476,7 @@
      "preco": "11,00",
      "de": null,
      "img": "mockups/gel-z2.png",
-     "estoque": 60
+     "estoque": 57
     },
     {
      "id": "probiotica-carb-up-gel-black",
@@ -566,7 +487,7 @@
      "preco": "5,80",
      "de": null,
      "img": "mockups/carbup.png",
-     "estoque": 20
+     "estoque": 14
     },
     {
      "id": "dobro-carbs-gel",
@@ -577,19 +498,19 @@
      "preco": "9,80",
      "de": null,
      "img": "mockups/carbs-neutro-fresh.png",
-     "estoque": 30
+     "estoque": 31
     },
     {
      "id": "byopure-saches",
      "marca": "Byopure",
      "nome": "SACHÊS BYOPURE",
      "falado": "Sachê Byopure (dose única)",
-     "desc": "Whey, Byohydro, Byobeef ou ByoCoffee · dose única",
+     "desc": "Whey 2W chocolate branco ou ByoBeef maracujá · dose única",
      "de": null,
      "preco": "7,00",
      "img": "mockups/saches-byopure.png",
      "sabores": true,
-     "estoque": 50
+     "estoque": 17
     },
     {
      "id": "sudract-energy-gel-black",
@@ -678,7 +599,7 @@
      "preco": "65,00",
      "de": null,
      "img": "mockups/beta-alanina.png",
-     "estoque": 4
+     "estoque": 2
     },
     {
      "id": "byopure-arginina-150g",
@@ -729,7 +650,7 @@
      "preco": "44,90",
      "de": null,
      "img": "mockups/byovit.png",
-     "estoque": 2
+     "estoque": 5
     },
     {
      "id": "byopure-tetra-magnesio-60cps",
@@ -762,7 +683,7 @@
      "preco": "39,00",
      "de": null,
      "img": "mockups/vitamina-d-byopure.png",
-     "estoque": 1
+     "estoque": 4
     },
     {
      "id": "dowmith-omega-3-concentrado",
@@ -772,8 +693,7 @@
      "desc": "120 Cápsulas · EPA & DHA",
      "preco": "129,00",
      "de": null,
-     "img": "mockups/omega-3-dowmith.png",
-     "estoque": 1
+     "img": "mockups/omega-3-dowmith.png"
     },
     {
      "id": "newnutrition-psyllium-216g",
@@ -791,7 +711,7 @@
      "marca": "Nutra Gold",
      "nome": "MELATONINA 30ML",
      "falado": "Melatonina 30ml Nutra Gold",
-     "desc": "Sublingual · Sono Profundo",
+     "desc": "Sublingual · 30ml",
      "preco": "45,00",
      "de": null,
      "img": "mockups/melatonina-nutragold.png",
@@ -806,7 +726,7 @@
      "preco": "39,90",
      "de": null,
      "img": "mockups/propolis.png",
-     "estoque": 1
+     "estoque": 3
     },
     {
      "id": "nutrition-b-complex-60cps",
@@ -827,8 +747,7 @@
      "desc": "N-Acetil L-Cisteína",
      "preco": "45,00",
      "de": null,
-     "img": "mockups/nac.png",
-     "estoque": 1
+     "img": "mockups/nac.png"
     },
     {
      "id": "byopure-coenzyme-q10-60cps",
@@ -949,8 +868,7 @@
      "desc": "Carboidrato · Morango",
      "preco": "45,00",
      "de": null,
-     "img": "mockups/malto-dextrina.png",
-     "estoque": 4
+     "img": "mockups/malto-dextrina.png"
     },
     {
      "id": "body-action-dextrose-1kg",
@@ -961,8 +879,7 @@
      "preco": "45,00",
      "de": null,
      "img": "mockups/dextrose.png",
-     "sabores": false,
-     "estoque": 1
+     "sabores": false
     }
    ],
    "sabores": true
@@ -972,16 +889,6 @@
    "titulo": "Pastas e barras",
    "texto": "Pasta de amendoim e barra proteica para o lanche.",
    "itens": [
-    {
-     "id": "dr-peanut-pasta-de-amendoim-600g",
-     "marca": "Dr Peanut",
-     "nome": "PASTA DE AMENDOIM 600G",
-     "falado": "Pasta de Amendoim 600g Dr Peanut",
-     "desc": "Diversos Sabores",
-     "preco": "56,00",
-     "de": null,
-     "img": "mockups/dr-peanut.png"
-    },
     {
      "id": "dowmith-pasta-nutz-300g",
      "marca": "Dowmith",
@@ -1001,16 +908,6 @@
      "preco": "9,90",
      "de": null,
      "img": "mockups/protein-crisp-integralmedica.png"
-    },
-    {
-     "id": "nutrata-barrinha-whey-grego",
-     "marca": "Nutrata",
-     "nome": "BARRINHA WHEY GREGO",
-     "falado": "Barrinha Whey Grego Nutrata",
-     "desc": "Barra proteica · Unidade",
-     "preco": "9,00",
-     "de": null,
-     "img": "mockups/barrinha-nutrata.png"
     }
    ],
    "sabores": true
@@ -1040,7 +937,7 @@
      "preco": "29,90",
      "de": null,
      "img": "mockups/camiseta-nf.png",
-     "estoque": 14
+     "estoque": 13
     },
     {
      "id": "integralmedica-coqueteleira",

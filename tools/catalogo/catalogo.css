@@ -226,3 +226,33 @@ body.aberto{overflow:hidden}
 .abre h1 span{display:block;font:500 16px/1.4 var(--texto);font-stretch:100%;text-transform:none;color:#E3E8FF;max-width:56ch;margin-top:10px;letter-spacing:0}
 .passos li::before{font-weight:900;font-size:19px}
 .total strong{font-size:28px}
+
+/* ===== visual leve (26/12/2026, Nathan): fundo claro; azul e amarelo so em detalhe ===== */
+.topo{background:rgba(255,255,255,.96);color:var(--preto);border-bottom:1px solid #E0E5F5}
+.marca img{height:46px;background:#0024FF;border-radius:10px;padding:5px 8px}
+.marca span{color:#3D4768;border-color:#D5DCF3}
+.header-wa{border-color:#0024FF;color:#0024FF}.header-wa:hover{background:#0024FF;color:#fff}
+.tira{color:var(--preto)}
+.bn-trilho,.banners{background:#fff}
+.banners{padding:12px 0 6px}
+.bn{color:var(--preto);padding:0 12px}
+.bn img{border-radius:20px;height:clamp(230px,66vw,320px)}
+.bn-t{margin-top:-16px;padding:0 6px 10px}
+.bn-selo{color:var(--preto)}
+.bn-h{color:var(--preto);font-size:clamp(27px,7.6vw,56px)}
+.bn-s{color:#3D4768}.bn-s b{color:var(--preto)}
+.bn-p{color:#0024FF}.bn-p em{color:#3D4768}
+.bn-cta{background:#0024FF;color:#fff}
+.pontos span{background:#CBD4F2}.pontos span.on{background:#0024FF}
+.abre{background:#F5F7FE;color:var(--preto);border-top:1px solid #E0E5F5}
+.abre h1{color:var(--preto)}.abre h1 span,.abre-p,.passos li{color:#3D4768}
+.passos li{border-color:#D5DCF3}.passos li::before{color:#0024FF}.passos b{color:var(--preto)}
+.busca input{border:1.5px solid #CBD4F2;color:var(--preto)}
+.chip-of,.chip-of.ativo{color:var(--preto)}
+.ofertas{background:#F5F7FE;color:var(--preto);box-shadow:0 0 0 100vmax #F5F7FE}
+.ofertas .cat-h h2{color:#0024FF}.ofertas .cat-h p{color:#3D4768}
+.ofertas .p{border:1px solid #E0E5F5}
+.selo{color:var(--preto)}
+.rodape{background:#F5F7FE;color:#3D4768;border-top:1px solid #E0E5F5}
+.rodape a{color:#0024FF}.rodape-nf{color:var(--preto)}.rodape-obs{color:#5A6485}
+@media(min-width:760px){.bn img{height:420px}.bn-t{margin-top:0;padding:0 0 0 10px}}
