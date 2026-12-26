@@ -1,2 +1,5 @@
 # /go: link rastreavel criado no Painel NF (aba Links). A pagina mora no painel; aqui so redireciona.
 /go/*  https://nfsuplementos-painel.netlify.app/go/:splat  302
+# arquivos internos do projeto: nao sao pagina, ninguem de fora precisa ler (o ! vale mesmo com o arquivo existindo)
+/tools/*    /404.html  404!
+/netlify/*  /404.html  404!
