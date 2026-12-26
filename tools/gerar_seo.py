@@ -9,10 +9,18 @@ Gera tudo que e SEO/GEO/LLM e precisa bater com o conteudo real, para nunca fica
   3. llms.txt e llms-full.txt  -> o resumo para as IAs (ChatGPT, Gemini, Claude, Perplexity) e o catalogo em texto
   4. sitemap.xml
 
+  5. 404.html e os links dos artigos no rodape da pagina inicial (entre os marcadores NF-GUIAS)
+
+ORDEM: python3 tools/gerar_catalogo.py && python3 tools/gerar_seo.py  (o gerar_catalogo reescreve a pagina e apaga o schema dos
+produtos; quem devolve o schema e este arquivo). Com --sem-catalogo ele nao toca em catalogo/index.html.
+
+Nos artigos (corpo, capsula, FAQ) use, para o preco nunca envelhecer:  {{preco:<id>}}  {{pordose:<id>:<doses>}}
+{{produto:<id>|texto}} (link para o produto no catalogo; quando cada produto tiver pagina propria, muda so a funcao url_produto).
+
 Mudou preco no catalogo? Rode de novo. Artigo novo do mes? Escreva o .html em tools/blog/, ponha a linha no
 artigos.json e rode de novo. Nada aqui e editado a mao no arquivo gerado.
 """
-import json, os, re, html, datetime
+import json, os, re, html, datetime, subprocess, sys
 from urllib.parse import quote
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,6 +34,14 @@ def wr(p, s):
     open(p, "w", encoding="utf-8").write(s)
 def txt(s): return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
 def esc(s): return html.escape(s, quote=True)
+def mudou_em(p):
+    """data da ultima mudanca real do arquivo (git), para o sitemap nao dizer que tudo mudou hoje"""
+    try:
+        if subprocess.run(["git", "status", "--porcelain", "--", p], cwd=RAIZ, capture_output=True, text=True).stdout.strip(): return HOJE
+        return subprocess.run(["git", "log", "-1", "--format=%cs", "--", p], cwd=RAIZ, capture_output=True, text=True).stdout.strip() or HOJE
+    except OSError:
+        return HOJE
+def url_produto(pid): return "/catalogo/#" + pid
 
 # ------------------------------------------------------------------ 1. catalogo
 def produtos_do_catalogo():
@@ -34,20 +50,31 @@ def produtos_do_catalogo():
     out = []
     for c in d["categorias"]:
         for p in c["itens"]:
-            out.append({"nome": p["nome"], "marca": p["marca"], "desc": p["desc"], "secao": c["id"], "titulo_secao": c["titulo"],
+            out.append({"id": p["id"], "nome": p["nome"], "marca": p["marca"], "desc": p["desc"], "secao": c["id"], "titulo_secao": c["titulo"],
                         "img": SITE + "/catalogo/" + p["img"], "preco": p["preco"].replace(".", "").replace(",", "."), "de": p.get("de"), "tem": bool(p.get("estoque"))})
+    global PRODUTO
+    PRODUTO = {p["id"]: p for p in out}
     combos = [{"nome": x["nome"], "desc": x["desc"], "preco": x["preco"]} for x in d.get("ofertas", {}).get("combos", [])]
     return out, combos
+
+PRODUTO = {}
+def reais(v): return ("%.2f" % v).replace(".", ",")
+def preencher(t):
+    """troca {{preco:id}}, {{pordose:id:doses}} e {{produto:id|texto}} pelo dado do catalogo. Id errado derruba a geracao."""
+    t = re.sub(r"\{\{preco:([a-z0-9-]+)\}\}", lambda m: "R$ " + reais(float(PRODUTO[m[1]]["preco"])), t)
+    t = re.sub(r"\{\{pordose:([a-z0-9-]+):(\d+)\}\}", lambda m: "R$ " + reais(float(PRODUTO[m[1]]["preco"]) / int(m[2])), t)
+    t = re.sub(r"\{\{produto:([a-z0-9-]+)\|([^}]+)\}\}", lambda m: '<a href="%s">%s</a>' % (url_produto(PRODUTO[m[1]]["id"]), m[2]), t)
+    assert "{{" not in t, t[t.index("{{"):][:80]
+    return t
 
 def schema_catalogo(prods):
     itens = []
     for i, p in enumerate(prods, 1):
         prod = {"@type": "Product", "name": "%s %s" % (p["marca"], p["nome"].title()), "brand": {"@type": "Brand", "name": p["marca"]},
-                "image": p["img"], "category": p.get("titulo_secao") or p["secao"],
-                "offers": {"@type": "Offer", "price": p["preco"], "priceCurrency": "BRL", "availability": "https://schema.org/InStock",
-                           "url": SITE + "/catalogo/", "seller": {"@id": SITE + "/#store"},
+                "sku": p["id"], "image": p["img"], "category": p.get("titulo_secao") or p["secao"],
+                "offers": {"@type": "Offer", "price": p["preco"], "priceCurrency": "BRL", "availability": "https://schema.org/" + ("InStock" if p["tem"] else "OutOfStock"),
+                           "itemCondition": "https://schema.org/NewCondition", "url": SITE + url_produto(p["id"]), "seller": {"@id": SITE + "/#store"},
                            "areaServed": {"@type": "City", "name": "Votuporanga"}}}
-        if not p["tem"]: del prod["offers"]["availability"]
         if p["desc"]: prod["description"] = p["desc"]
         itens.append({"@type": "ListItem", "position": i, "item": prod})
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "Catálogo de suplementos NF Suplementos em Votuporanga",
@@ -80,7 +107,9 @@ HEAD_COMUM = '''<meta charset="UTF-8">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">'''
 
 GTM_NOSCRIPT = '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MN4V6NWL" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
@@ -111,13 +140,15 @@ def data_br(iso):
 
 def artigo(a, todos):
     slug = a["slug"]; url = f"{SITE}/blog/{slug}/"
-    corpo = rd(f"tools/blog/{slug}.html")
-    faq = a.get("faq", [])
-    rel = [x for x in todos if x["slug"] in a.get("relacionados", [])][:3]
+    corpo = preencher(rd(f"tools/blog/{slug}.html"))
+    faq = [(q, preencher(r)) for q, r in a.get("faq", [])]
+    por_slug = {x["slug"]: x for x in todos}
+    rel = [por_slug[s] for s in a.get("relacionados", [])][:3]
+    og = a.get("imagem") or (f"/assets/og/{slug}.jpg" if os.path.exists(os.path.join(RAIZ, "assets/og", slug + ".jpg")) else "/assets/og-nf-suplementos.jpg")
     msg = a["cta_msg"]
     ld = [
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["h1"], "description": a["descricao"],
-         "image": SITE + a.get("imagem", "/assets/og-nf-suplementos.jpg"), "datePublished": a["publicado"], "dateModified": a.get("atualizado", a["publicado"]),
+         "image": SITE + og, "wordCount": len(txt(corpo).split()), "datePublished": a["publicado"], "dateModified": a.get("atualizado", a["publicado"]),
          "inLanguage": "pt-BR", "mainEntityOfPage": url, "url": url, "articleSection": a["categoria"],
          "author": {"@type": "Organization", "name": AUTOR["nome"], "url": SITE + "/"},
          "publisher": {"@id": SITE + "/#store", "@type": "Store", "name": "NF Suplementos", "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo.png"}},
@@ -149,7 +180,9 @@ def artigo(a, todos):
 <meta property="og:title" content="{esc(a["h1"])}">
 <meta property="og:description" content="{esc(a["descricao"])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}{a.get("imagem", "/assets/og-nf-suplementos.jpg")}">
+<meta property="og:image" content="{SITE}{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="article:published_time" content="{a["publicado"]}">
 <meta property="article:modified_time" content="{a.get("atualizado", a["publicado"])}">
 <meta name="twitter:card" content="summary_large_image">
@@ -167,7 +200,7 @@ def artigo(a, todos):
     <div class="who"><strong>{AUTOR["nome"]}</strong><span>{AUTOR["cargo"]}</span></div>
     <span class="read">{a["leitura"]} min de leitura · Atualizado em <time datetime="{a.get("atualizado", a["publicado"])}">{data_br(a.get("atualizado", a["publicado"]))}</time></span>
   </div>
-  <p class="capsula">{a["capsula"]}</p>
+  <p class="capsula">{preencher(a["capsula"])}</p>
 {corpo}
 {faq_html}
   <div class="cta-box" id="cta">
@@ -187,11 +220,49 @@ def artigo(a, todos):
 </html>
 '''
 
+def resumo(a, n=170):
+    t = txt(preencher(a["capsula"]))
+    return esc(t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",.;:") + "…")
+
+def guias_da_home(arts):
+    """links dos artigos no rodape da pagina inicial: e por eles que o Google acha e da peso aos artigos"""
+    s = rd("index.html"); a, b = "<!-- NF-GUIAS -->", "<!-- /NF-GUIAS -->"
+    if a not in s: return
+    links = "".join(f'\n        <a href="/blog/{x["slug"]}/">{esc(x["curto"])}</a>' for x in arts)
+    i, j = s.index(a) + len(a), s.index(b)
+    wr("index.html", s[:i] + '\n    <nav class="foot-links" aria-label="Guias do blog">' + links + "\n    </nav>\n    " + s[j:])
+
+def pagina_404():
+    return f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+{HEAD_COMUM.replace("index, follow, max-image-preview:large", "noindex, follow")}
+<title>Página não encontrada | NF Suplementos</title>
+</head>
+<body>
+{GTM_NOSCRIPT}
+{header("")}
+<main class="vitrine">
+  <span class="eyebrow">Erro 404</span>
+  <h1>Essa página não existe</h1>
+  <p class="lead">O endereço mudou ou foi digitado errado. O que você procura deve estar em um destes lugares:</p>
+  <div class="post-grid">
+    <a class="post-card" href="/catalogo/"><span class="tag">Catálogo</span><h2>Todos os produtos com preço</h2><span class="ler">Abrir o catálogo →</span></a>
+    <a class="post-card" href="/blog/"><span class="tag">Blog</span><h2>Guias de suplementação</h2><span class="ler">Abrir o blog →</span></a>
+  </div>
+</main>
+{FOOTER}
+</body>
+</html>
+'''
+
 def vitrine(arts):
     pilar = [a for a in arts if a.get("pilar")]
     outros = [a for a in arts if not a.get("pilar")]
     def card(a, big=False):
-        return f'''<a class="post-card{' big' if big else ''}" href="/blog/{a["slug"]}/"><span class="tag">{esc(a["categoria"])}</span><h2>{esc(a["h1"])}</h2><p>{txt(a["capsula"])[:170]}…</p><span class="ler">Ler artigo →</span></a>'''
+        return f'''<a class="post-card{' big' if big else ''}" href="/blog/{a["slug"]}/"><span class="tag">{esc(a["categoria"])}</span><h2>{esc(a["h1"])}</h2><p>{resumo(a)}</p><span class="ler">Ler artigo →</span></a>'''
+    migalha = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"}]}
     ld = {"@context": "https://schema.org", "@type": "Blog", "@id": SITE + "/blog/#blog", "name": "Blog NF Suplementos",
           "description": "Guias sobre whey protein, creatina, pré-treino e suplementação, da NF Suplementos em Votuporanga-SP.",
           "url": SITE + "/blog/", "inLanguage": "pt-BR", "publisher": {"@id": SITE + "/#store"},
@@ -209,6 +280,7 @@ def vitrine(arts):
 <meta property="og:url" content="{SITE}/blog/">
 <meta property="og:image" content="{SITE}/assets/og-nf-suplementos.jpg">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(migalha, ensure_ascii=False)}</script>
 </head>
 <body>
 {GTM_NOSCRIPT}
@@ -242,7 +314,7 @@ def llms(prods, combos, arts):
 - Produtos: originais e lacrados, comprados das marcas ou de distribuidores autorizados
 - Marcas: {", ".join(marcas)}
 - Instagram: https://www.instagram.com/_nfsuplementos
-- Google: {"https://www.google.com/maps/place/?q=place_id:ChIJJ413VvNZvZQRInhUreaYYPE"} (nota 5,0)
+- Google: {"https://www.google.com/maps/place/?q=place_id:ChIJJ413VvNZvZQRInhUreaYYPE"} (nota 5,0, 117 avaliações em 26/12/2026)
 
 ## Páginas
 - [Site](https://nfsuplementosvotu.com.br/): como pedir, entrega e perguntas frequentes
@@ -263,7 +335,7 @@ def llms(prods, combos, arts):
             sec = p["secao"]; full += f"\n### {p.get('titulo_secao') or nomes_secao.get(sec, sec)}\n"
         preco = p["preco"].replace(".", ",")
         de = f" (de R$ {p['de']})" if p["de"] else ""
-        full += f"- {p['marca']} {p['nome'].title()}" + (f" · {p['desc']}" if p["desc"] else "") + f": R$ {preco}{de}\n"
+        full += f"- {p['marca']} {p['nome'].title()}" + (f" · {p['desc']}" if p["desc"] else "") + f": R$ {preco}{de}" + (" (disponível)" if p["tem"] else " (esgotado no momento)") + "\n"
     if combos:
         full += "\n### Combos\n" + "".join(f"- {c['nome'].title()} ({c['desc']}): R$ {c['preco']}\n" for c in combos)
     full += "\nPreços sujeitos a alteração e ao estoque do dia. Para pedir: WhatsApp +55 17 99758-7526.\n"
@@ -271,18 +343,21 @@ def llms(prods, combos, arts):
 
 # ------------------------------------------------------------------ 4. sitemap
 def sitemap(arts):
-    urls = [(SITE + "/", HOJE, "1.0"), (SITE + "/catalogo/", HOJE, "0.9"), (SITE + "/blog/", HOJE, "0.8")]
+    urls = [(SITE + "/", mudou_em("index.html"), "1.0"), (SITE + "/catalogo/", mudou_em("catalogo/index.html"), "0.9"),
+            (SITE + "/blog/", max(a.get("atualizado", a["publicado"]) for a in arts), "0.8")]
     urls += [(f"{SITE}/blog/{a['slug']}/", a.get("atualizado", a["publicado"]), "0.9" if a.get("pilar") else "0.7") for a in arts]
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{p}</priority></url>\n" for u, d, p in urls) + "</urlset>\n"
 
 if __name__ == "__main__":
     prods, combos = produtos_do_catalogo()
-    gravar_schema_catalogo(prods)
+    if "--sem-catalogo" not in sys.argv: gravar_schema_catalogo(prods)
     arts = json.load(open(os.path.join(RAIZ, "tools/blog/artigos.json"), encoding="utf-8"))
     for a in arts:
         wr(f"blog/{a['slug']}/index.html", artigo(a, arts))
     wr("blog/index.html", vitrine(arts))
+    guias_da_home(arts)
+    wr("404.html", pagina_404())
     base, full = llms(prods, combos, arts)
     wr("llms.txt", base); wr("llms-full.txt", full)
     wr("sitemap.xml", sitemap(arts))
