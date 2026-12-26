@@ -11,11 +11,16 @@ Gera tudo que e SEO/GEO/LLM e precisa bater com o conteudo real, para nunca fica
 
   5. 404.html e os links dos artigos no rodape da pagina inicial (entre os marcadores NF-GUIAS)
 
-ORDEM: python3 tools/gerar_catalogo.py && python3 tools/gerar_seo.py  (o gerar_catalogo reescreve a pagina e apaga o schema dos
+ORDEM: gerar_catalogo.py, gerar_seo.py, gerar_produtos.py. Na primeira vez que as paginas de produto forem criadas, rode de novo
+gerar_seo.py e gerar_produtos.py: so na segunda volta os links daqui apontam para as paginas novas.  (o gerar_catalogo reescreve a pagina e apaga o schema dos
 produtos; quem devolve o schema e este arquivo). Com --sem-catalogo ele nao toca em catalogo/index.html.
 
 Nos artigos (corpo, capsula, FAQ) use, para o preco nunca envelhecer:  {{preco:<id>}}  {{pordose:<id>:<doses>}}
-{{produto:<id>|texto}} (link para o produto no catalogo; quando cada produto tiver pagina propria, muda so a funcao url_produto).
+{{produto:<id>|texto}} (link para a pagina do produto, se ela existir, ou para o card no catalogo).
+
+Artigo com "rascunho": true no artigos.json NAO sai no site: fica fora do blog, do sitemap, do llms e dos links. Para publicar,
+apague essa linha, acerte a data em "publicado" e rode de novo. Para ver todos numa previa: --com-rascunhos. Trecho de um artigo que
+so faz sentido quando outro ja esta no ar:  {{se:<slug>}} ... {{/se}}
 
 Mudou preco no catalogo? Rode de novo. Artigo novo do mes? Escreva o .html em tools/blog/, ponha a linha no
 artigos.json e rode de novo. Nada aqui e editado a mao no arquivo gerado.
@@ -41,7 +46,9 @@ def mudou_em(p):
         return subprocess.run(["git", "log", "-1", "--format=%cs", "--", p], cwd=RAIZ, capture_output=True, text=True).stdout.strip() or HOJE
     except OSError:
         return HOJE
-def url_produto(pid): return "/catalogo/#" + pid
+def url_produto(pid):
+    """a pagina do produto (gerar_produtos.py), se ja existir; senao, o card dele no catalogo"""
+    return f"/catalogo/{pid}/" if os.path.exists(os.path.join(RAIZ, "catalogo", pid, "index.html")) else "/catalogo/#" + pid
 
 # ------------------------------------------------------------------ 1. catalogo
 def produtos_do_catalogo():
@@ -58,9 +65,11 @@ def produtos_do_catalogo():
     return out, combos
 
 PRODUTO = {}
+NO_AR = set()
 def reais(v): return ("%.2f" % v).replace(".", ",")
 def preencher(t):
     """troca {{preco:id}}, {{pordose:id:doses}} e {{produto:id|texto}} pelo dado do catalogo. Id errado derruba a geracao."""
+    t = re.sub(r"\{\{se:([a-z0-9-]+)\}\}(.*?)\{\{/se\}\}", lambda m: m[2] if m[1] in NO_AR else "", t, flags=re.S)
     t = re.sub(r"\{\{preco:([a-z0-9-]+)\}\}", lambda m: "R$ " + reais(float(PRODUTO[m[1]]["preco"])), t)
     t = re.sub(r"\{\{pordose:([a-z0-9-]+):(\d+)\}\}", lambda m: "R$ " + reais(float(PRODUTO[m[1]]["preco"]) / int(m[2])), t)
     t = re.sub(r"\{\{produto:([a-z0-9-]+)\|([^}]+)\}\}", lambda m: '<a href="%s">%s</a>' % (url_produto(PRODUTO[m[1]]["id"]), m[2]), t)
@@ -143,7 +152,8 @@ def artigo(a, todos):
     corpo = preencher(rd(f"tools/blog/{slug}.html"))
     faq = [(q, preencher(r)) for q, r in a.get("faq", [])]
     por_slug = {x["slug"]: x for x in todos}
-    rel = [por_slug[s] for s in a.get("relacionados", [])][:3]
+    rel = [por_slug[s] for s in a.get("relacionados", []) if s in por_slug]
+    rel = (rel + [x for x in todos if x not in rel and x["slug"] != slug])[:3]
     og = a.get("imagem") or (f"/assets/og/{slug}.jpg" if os.path.exists(os.path.join(RAIZ, "assets/og", slug + ".jpg")) else "/assets/og-nf-suplementos.jpg")
     msg = a["cta_msg"]
     ld = [
@@ -353,6 +363,13 @@ if __name__ == "__main__":
     prods, combos = produtos_do_catalogo()
     if "--sem-catalogo" not in sys.argv: gravar_schema_catalogo(prods)
     arts = json.load(open(os.path.join(RAIZ, "tools/blog/artigos.json"), encoding="utf-8"))
+    if "--com-rascunhos" not in sys.argv:
+        for a in [x for x in arts if x.get("rascunho")]:
+            f = os.path.join(RAIZ, "blog", a["slug"], "index.html")
+            if os.path.exists(f): os.remove(f); os.rmdir(os.path.dirname(f))
+        print("em rascunho, fora do site:", ", ".join(x["slug"] for x in arts if x.get("rascunho")) or "nenhum")
+        arts = [x for x in arts if not x.get("rascunho")]
+    NO_AR.update(x["slug"] for x in arts)
     for a in arts:
         wr(f"blog/{a['slug']}/index.html", artigo(a, arts))
     wr("blog/index.html", vitrine(arts))
