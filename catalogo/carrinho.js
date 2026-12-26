@@ -14,7 +14,7 @@
     item = {}; Object.keys(dados).forEach(function (s) { if (!prod[s]) return; prod[s].tem = dados[s].tem; prod[s].itens = dados[s].itens.map(function (i) { var k = s + "|" + (i.sabor || ""); item[k] = { k: k, id: i.id, slug: s, sabor: i.sabor || "", preco: cent(i.preco), tem: i.tem, vence: i.vence_em || "" }; return k; }); });
   }
   var cards = D.querySelectorAll(".p[data-id]");
-  cards.forEach(function (c) { var id = c.getAttribute("data-id"), im = c.querySelector("img"); if (!prod[id]) prod[id] = { nome: c.getAttribute("data-nome"), preco: +c.getAttribute("data-preco"), img: im ? im.getAttribute("src") : "", tem: false, itens: [] }; });
+  cards.forEach(function (c) { var id = c.getAttribute("data-id"), im = c.querySelector("img"); if (!prod[id]) prod[id] = { nome: c.getAttribute("data-nome"), preco: +c.getAttribute("data-preco"), de: +c.getAttribute("data-de") || 0, img: im ? im.getAttribute("src") : "", tem: false, itens: [] }; });
   carregar(L.produtos);
   function disp(s) { return prod[s].itens.filter(function (k) { return item[k].tem; }); }
   function nome(k) { var i = item[k]; return prod[i.slug].nome + (i.sabor ? " · " + i.sabor : ""); }
@@ -116,7 +116,7 @@
   var fichaDe = null, guardadas = {};
   function abrirFicha(id, href) {
     var p = prod[id], corpo = $("pop-ficha"), nd = disp(id).length, sab = p.itens.filter(function (k) { return item[k].tem && item[k].sabor; }).map(function (k) { return item[k].sabor; });
-    fichaDe = id; $("t-pop").textContent = p.nome; $("pop-img").src = p.img; $("pop-preco").textContent = brl(p.preco); $("pop-info").textContent = !nd ? "Esgotado no momento" : sab.length ? sab.join(", ") : "Pronta entrega";
+    fichaDe = id; $("t-pop").textContent = p.nome; $("pop-img").src = p.img; $("pop-preco").textContent = brl(p.preco); if (p.de) $("pop-preco").insertBefore(el("s", "", brl(p.de)), $("pop-preco").firstChild); $("pop-info").textContent = !nd ? "Esgotado no momento" : sab.length ? sab.join(", ") : "Pronta entrega";
     acaoDe(id, $("pop-acao")); corpo.textContent = "Carregando...";
     var por = function (h) { if (fichaDe !== id) return; corpo.innerHTML = h; };
     if (guardadas[id]) por(guardadas[id]);

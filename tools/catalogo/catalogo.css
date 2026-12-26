@@ -317,3 +317,4 @@ button.enviar{width:100%;border:0}.enviar.azul{background:#0024FF}.enviar{margin
 .rot-n table{width:100%;border-collapse:collapse;margin-top:6px;border-top:7px solid #0A1033;border-bottom:4px solid #0A1033;font-size:14px}.rot-n th,.rot-n td{padding:4px 0;border-bottom:1px solid #0A1033;font-weight:400;text-align:left;vertical-align:top}.rot-n tbody tr:last-child>*{border-bottom:0}
 .rot-n td+td,.rot-n th+td,.rot-n thead th{text-align:right;padding-left:10px;font-weight:400}.rot-n thead th{font-weight:800}.rot-n tbody th{font-weight:700}.rot-n .f th{font-weight:400;padding-left:14px}.rot-n .vd{font-size:12px;margin-top:5px}
 .ficha .alerg{margin-top:9px;font-size:13.5px}.ficha .fonte{margin-top:7px;font-size:12.5px;color:#4A5474}.ficha .aviso{background:#FFF9DB;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.4;margin:0 0 6px}
+#pop-preco s{font-size:15px;font-weight:500;color:#5A6485;margin-right:8px;letter-spacing:0}

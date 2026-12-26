@@ -102,7 +102,7 @@ def pagina(i):
 <div class="compra">
 <p class="p-marca">{esc(p['marca'])}</p>
 <h1>{esc(nome)}</h1>
-<p class="preco"><strong>R$ {reais(preco)}</strong> <span class="selo{'' if tem else ' selo-fim'}">{"Pronta entrega" if tem else "Esgotado"}</span></p>
+<p class="preco">{("<s>R$ " + esc(p["de"]) + "</s>") if p.get("de") else ""}<strong>R$ {reais(preco)}</strong> <span class="selo{'' if tem else ' selo-fim'}">{"Pronta entrega" if tem else "Esgotado"}</span></p>
 <div id="acao">{("<p class=sabs>Sabores: " + esc(", ".join(x["sabor"] for x in sab)) + "</p>") if sab else ""}</div>
 <p class="entrega" id="entrega">Entrega em Votuporanga, grátis a partir de R$ 50.</p>
 <a class="duvida" href="{esc(wa("Olá! Tenho uma dúvida sobre: " + nome + "."))}" target="_blank" rel="noopener" data-produto="dúvida: {esc(nome)}">{WA_SVG}Tirar dúvida no WhatsApp</a>

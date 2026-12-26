@@ -53,12 +53,13 @@ def card(p, destaque=False, sab=False, cls=""):
     sab = p.get("sabores", sab)
     c = centavos(p["preco"]); e = EST[p["id"]]; tem = e["tem"]; sabs = [i["sabor"] for i in e["itens"] if i["tem"] and i.get("sabor")]
     selo = '<span class="selo">Pronta entrega</span>' if tem else '<span class="selo selo-fim">Esgotado</span>'
-    preco = "<strong>R$ %s</strong>" % reais(c)
+    preco = ("<s>R$ %s</s>" % esc(p["de"]) if p.get("de") else "") + "<strong>R$ %s</strong>" % reais(c)
+    de = ' data-de="%d"' % centavos(p["de"]) if p.get("de") else ""
     ficha = p["id"] not in SEM_FICHA; cl = "p-img" + (" p-img2" if p.get("img2") else "")
     abre, fecha = ('<a class="%s" href="/catalogo/%s/" tabindex="-1" aria-hidden="true">' % (cl, p["id"]), "</a>") if ficha else ('<div class="%s">' % cl, "</div>")
     nome = '<a href="/catalogo/%s/">%s</a>' % (p["id"], esc(p["nome"])) if ficha else esc(p["nome"])
     ver = '<a class="p-ver" href="/catalogo/%s/" aria-label="Ver a ficha: %s">Ver ficha</a>' % (p["id"], esc(p["falado"])) if ficha else ""
-    return f'''<article class="p{' p-destaque' if destaque else ''}{(' ' + cls) if cls else ''}{'' if tem else ' esgotado'}" data-id="{esc(p['id'])}" data-nome="{esc(p['falado'])}" data-preco="{c}" data-busca="{esc((p['marca'] + ' ' + p['nome'] + ' ' + p['falado'] + ' ' + p['desc']).lower())}">
+    return f'''<article class="p{' p-destaque' if destaque else ''}{(' ' + cls) if cls else ''}{'' if tem else ' esgotado'}" data-id="{esc(p['id'])}" data-nome="{esc(p['falado'])}" data-preco="{c}"{de} data-busca="{esc((p['marca'] + ' ' + p['nome'] + ' ' + p['falado'] + ' ' + p['desc']).lower())}">
 {abre}{selo}<img src="i/{esc(p['id'])}-p.webp" alt="{esc(p['falado'])}" loading="lazy" decoding="async" width="300" height="300">{('<img src="%s" alt="" loading="lazy" decoding="async" width="300" height="300">' % esc(p['img2'])) if p.get('img2') else ''}{fecha}
 <div class="p-txt">
 <p class="p-marca">{esc(p['marca'])}</p>

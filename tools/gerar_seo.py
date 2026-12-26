@@ -11,11 +11,16 @@ Gera tudo que e SEO/GEO/LLM e precisa bater com o conteudo real, para nunca fica
 
   5. 404.html e os links dos artigos no rodape da pagina inicial (entre os marcadores NF-GUIAS)
 
-ORDEM: python3 tools/gerar_catalogo.py && python3 tools/gerar_seo.py  (o gerar_catalogo reescreve a pagina e apaga o schema dos
+ORDEM: gerar_catalogo.py, gerar_seo.py, gerar_produtos.py. Na primeira vez que as paginas de produto forem criadas, rode de novo
+gerar_seo.py e gerar_produtos.py: so na segunda volta os links daqui apontam para as paginas novas.  (o gerar_catalogo reescreve a pagina e apaga o schema dos
 produtos; quem devolve o schema e este arquivo). Com --sem-catalogo ele nao toca em catalogo/index.html.
 
 Nos artigos (corpo, capsula, FAQ) use, para o preco nunca envelhecer:  {{preco:<id>}}  {{pordose:<id>:<doses>}}
-{{produto:<id>|texto}} (link para o produto no catalogo; quando cada produto tiver pagina propria, muda so a funcao url_produto).
+{{produto:<id>|texto}} (link para a pagina do produto, se ela existir, ou para o card no catalogo).
+
+Artigo com "rascunho": true no artigos.json NAO sai no site: fica fora do blog, do sitemap, do llms e dos links. Para publicar,
+apague essa linha, acerte a data em "publicado" e rode de novo. Para ver todos numa previa: --com-rascunhos. Trecho de um artigo que
+so faz sentido quando outro ja esta no ar:  {{se:<slug>}} ... {{/se}}
 
 Mudou preco no catalogo? Rode de novo. Artigo novo do mes? Escreva o .html em tools/blog/, ponha a linha no
 artigos.json e rode de novo. Nada aqui e editado a mao no arquivo gerado.
@@ -41,7 +46,9 @@ def mudou_em(p):
         return subprocess.run(["git", "log", "-1", "--format=%cs", "--", p], cwd=RAIZ, capture_output=True, text=True).stdout.strip() or HOJE
     except OSError:
         return HOJE
-def url_produto(pid): return "/catalogo/#" + pid
+def url_produto(pid):
+    """a pagina do produto (gerar_produtos.py), se ja existir; senao, o card dele no catalogo"""
+    return f"/catalogo/{pid}/" if os.path.exists(os.path.join(RAIZ, "catalogo", pid, "index.html")) else "/catalogo/#" + pid
 
 # ------------------------------------------------------------------ 1. catalogo
 def produtos_do_catalogo():
@@ -58,9 +65,11 @@ def produtos_do_catalogo():
     return out, combos
 
 PRODUTO = {}
+NO_AR = set()
 def reais(v): return ("%.2f" % v).replace(".", ",")
 def preencher(t):
     """troca {{preco:id}}, {{pordose:id:doses}} e {{produto:id|texto}} pelo dado do catalogo. Id errado derruba a geracao."""
+    t = re.sub(r"\{\{se:([a-z0-9-]+)\}\}(.*?)\{\{/se\}\}", lambda m: m[2] if m[1] in NO_AR else "", t, flags=re.S)
     t = re.sub(r"\{\{preco:([a-z0-9-]+)\}\}", lambda m: "R$ " + reais(float(PRODUTO[m[1]]["preco"])), t)
     t = re.sub(r"\{\{pordose:([a-z0-9-]+):(\d+)\}\}", lambda m: "R$ " + reais(float(PRODUTO[m[1]]["preco"]) / int(m[2])), t)
     t = re.sub(r"\{\{produto:([a-z0-9-]+)\|([^}]+)\}\}", lambda m: '<a href="%s">%s</a>' % (url_produto(PRODUTO[m[1]]["id"]), m[2]), t)
@@ -125,7 +134,7 @@ def header(ativo="blog"):
 
 FOOTER = f'''<footer class="site-foot">
   <div class="flogo">NF SUPLEMENTOS</div>
-  <p>Loja de suplementos em Votuporanga-SP · Entrega grátis no mesmo dia na cidade (pedido até 14h)<br>
+  <p>Loja de suplementos em Votuporanga-SP · Entrega no mesmo dia na cidade (pedido até 14h), grátis a partir de R$ 50<br>
   Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a href="https://wa.me/{WA}">(17) 99758-7526</a> · <a href="https://www.instagram.com/_nfsuplementos" rel="noopener">@_nfsuplementos</a></p>
   <p class="foot-nav"><a href="/">Início</a> · <a href="/catalogo/">Catálogo e preços</a> · <a href="/blog/">Blog</a> · <a href="/#perguntas">Perguntas frequentes</a></p>
   <p class="aviso">Conteúdo educativo. Suplementos não são medicamentos e não substituem uma alimentação equilibrada. Gestantes, lactantes, crianças e pessoas com doenças ou em uso de medicamentos devem consultar médico ou nutricionista.</p>
@@ -143,7 +152,8 @@ def artigo(a, todos):
     corpo = preencher(rd(f"tools/blog/{slug}.html"))
     faq = [(q, preencher(r)) for q, r in a.get("faq", [])]
     por_slug = {x["slug"]: x for x in todos}
-    rel = [por_slug[s] for s in a.get("relacionados", [])][:3]
+    rel = [por_slug[s] for s in a.get("relacionados", []) if s in por_slug]
+    rel = (rel + [x for x in todos if x not in rel and x["slug"] != slug])[:3]
     og = a.get("imagem") or (f"/assets/og/{slug}.jpg" if os.path.exists(os.path.join(RAIZ, "assets/og", slug + ".jpg")) else "/assets/og-nf-suplementos.jpg")
     msg = a["cta_msg"]
     ld = [
@@ -272,7 +282,7 @@ def vitrine(arts):
 <head>
 {HEAD_COMUM}
 <title>Blog de Suplementação: Whey, Creatina e Pré-treino | NF Suplementos Votuporanga</title>
-<meta name="description" content="Guias diretos sobre whey protein, creatina, pré-treino e como escolher suplementos originais. Da NF Suplementos, loja com entrega grátis no mesmo dia em Votuporanga-SP.">
+<meta name="description" content="Guias diretos sobre whey protein, creatina, pré-treino e como escolher suplementos originais. Da NF Suplementos, loja com entrega no mesmo dia, grátis a partir de R$ 50 em Votuporanga-SP.">
 <link rel="canonical" href="{SITE}/blog/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Blog NF Suplementos">
@@ -302,14 +312,14 @@ def llms(prods, combos, arts):
     marcas = sorted({p["marca"] for p in prods})
     base = f'''# NF Suplementos
 
-> Loja de suplementos alimentares em Votuporanga, São Paulo, Brasil. Vende whey protein, creatina, pré-treino, termogênicos, vitaminas e mais de 200 produtos originais a pronta entrega. O pedido é feito pelo WhatsApp (17) 99758-7526 e a entrega é grátis no mesmo dia em Votuporanga para pedidos até as 14h.
+> Loja de suplementos alimentares em Votuporanga, São Paulo, Brasil. Vende whey protein, creatina, pré-treino, termogênicos, géis e vitaminas originais, com o estoque do dia no catálogo. O pedido é feito no catálogo ou pelo WhatsApp (17) 99758-7526. A entrega em Votuporanga é no mesmo dia para pedidos até as 14h, e grátis a partir de R$ 50.
 
 ## Dados da loja
 - Nome: NF Suplementos (também conhecida como NF Suplementos Votuporanga)
 - Cidade: Votuporanga, SP, Brasil. Atendimento online com entrega; o endereço do estoque é informado pelo WhatsApp para retirada.
 - WhatsApp e telefone: +55 17 99758-7526
 - Horário: segunda a sexta, 9h às 18h; sábado, 9h às 12h
-- Entrega: grátis em Votuporanga, no mesmo dia para pedidos até as 14h. Outras cidades da região: consultar pelo WhatsApp.
+- Entrega: em Votuporanga, no mesmo dia para pedidos até as 14h, grátis a partir de R$ 50. Outras cidades da região: consultar pelo WhatsApp.
 - Pagamento: Pix, link de pagamento (cartão) ou pagamento na entrega
 - Produtos: originais e lacrados, comprados das marcas ou de distribuidores autorizados
 - Marcas: {", ".join(marcas)}
@@ -353,6 +363,13 @@ if __name__ == "__main__":
     prods, combos = produtos_do_catalogo()
     if "--sem-catalogo" not in sys.argv: gravar_schema_catalogo(prods)
     arts = json.load(open(os.path.join(RAIZ, "tools/blog/artigos.json"), encoding="utf-8"))
+    if "--com-rascunhos" not in sys.argv:
+        for a in [x for x in arts if x.get("rascunho")]:
+            f = os.path.join(RAIZ, "blog", a["slug"], "index.html")
+            if os.path.exists(f): os.remove(f); os.rmdir(os.path.dirname(f))
+        print("em rascunho, fora do site:", ", ".join(x["slug"] for x in arts if x.get("rascunho")) or "nenhum")
+        arts = [x for x in arts if not x.get("rascunho")]
+    NO_AR.update(x["slug"] for x in arts)
     for a in arts:
         wr(f"blog/{a['slug']}/index.html", artigo(a, arts))
     wr("blog/index.html", vitrine(arts))
