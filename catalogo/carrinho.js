@@ -1,7 +1,8 @@
 /* NF Suplementos · loja (26/12/2026). O estoque vem do bloco #loja da página (retrato) e, com o ERP no ar, de /api/loja.
    Nunca mostra quantidade. Preço da página é só para o cliente ver: quem calcula de verdade é o servidor (nf_criar_pedido).
-   O envio é um <a> de wa.me: o /js/nf-rastreio.js põe o código do visitante e grava o clique (data-produto). A cada mudança o
-   href é refeito e o data-nf-wa é apagado. A mensagem não leva emoji: pelo wa.me ele chega quebrado. */
+   O <a> de envio leva só um texto neutro no endereço: nome, telefone e rua NÃO podem ficar no href, porque o Tag Manager lê o
+   href de todo clique e mandaria isso ao Google e ao Meta. O /js/nf-rastreio.js grava o clique (data-produto) e põe o código do
+   visitante; aí a mensagem completa é montada e aberta por aqui. Sem emoji: pelo wa.me ele chega quebrado. */
 (function () {
   "use strict";
   var D = document, W = window, NUMERO = "5517997587526", CHAVE = "nf_loja_v2", CLI = "nf_loja_cliente";
@@ -63,7 +64,7 @@
   function erros() { var e = []; if (v("nome").length < 2) e.push(["nome", "Escreva o seu nome"]); if (!tel()) e.push(["tel", "Confira o WhatsApp com DDD"]); if (v("rua").length < 3) e.push(["rua", "Escreva a rua"]); if (!v("numero")) e.push(["numero", "Falta o número"]); if (fora() && v("bairro").length < 2) e.push(["bairro", "Escreva a cidade e o bairro"]); if (!forma()) e.push(["forma", "Escolha como vai pagar"]); return e; }
   function limpo(t) { return String(t).replace(/[^\S\n]+/g, " ").replace(/[\u2190-\u2BFF\uFE0F\u200D\uD800-\uDFFF®©™]/g, "").replace(/[*_~`]/g, "").trim(); }
   function mensagem(numero) {
-    var s = contar(), f = frete(s.t), p = prox(), l = ["*Pedido pelo site" + (numero ? " nº " + numero : "") + "*", ""];
+    var s = contar(), f = frete(s.t), p = prox(), l = ["Olá! Quero fazer este pedido pelo catálogo" + (numero ? " (nº " + numero + ")" : "") + ":", ""];
     ordem.forEach(function (k) { l.push("• *" + pedido[k] + "x " + limpo(nome(k)) + "*", "  " + brl(pedido[k] * item[k].preco) + (item[k].vence ? " (validade " + mes(item[k].vence) + ")" : "")); });
     l.push("", "Produtos: " + brl(s.t), "Entrega: " + f.txt, "*Total: " + brl(s.t + f.v) + (f.comb ? " + entrega" : "") + "*", "");
     l.push("*Entrega:* " + (fora() ? "a combinar" : p ? p.texto : "a combinar"), "*Endereço:* " + limpo(v("rua")) + ", " + limpo(v("numero")) + (v("bairro") ? ", " + limpo(v("bairro")) : "") + (fora() ? "" : ", Votuporanga")); if (v("ref")) l.push("*Referência:* " + limpo(v("ref")));
@@ -76,8 +77,11 @@
     D.querySelectorAll(".erro").forEach(function (x) { x.textContent = ""; }); D.querySelectorAll(".ruim").forEach(function (x) { x.classList.remove("ruim"); });
     if (tentou) erros().forEach(function (e) { $("e-" + e[0]).textContent = e[1]; $("cx-" + e[0]).classList.add("ruim"); });
     $("cx-troco").hidden = forma() !== "dinheiro"; $("rot-bairro").textContent = fora() ? "Cidade e bairro" : "Bairro";
-    if (!ok) return; a.removeAttribute("data-nf-wa"); a.removeAttribute("data-nf-texto"); a.setAttribute("href", "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensagem())); a.setAttribute("data-produto", resumo());
+    if (ok) a.setAttribute("data-produto", resumo());
   }
+  // endereço com a mensagem inteira, montado só na hora do clique; o código invisível do rastreio vai depois da 1a palavra
+  function zap(numero) { var h = "", m = ""; try { h = decodeURIComponent($("enviar").getAttribute("href")); m = (h.match(/[\u200b\u200c\u2060]+/) || [""])[0]; } catch (e) {} return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensagem(numero).replace(/^(\S+)/, "$1" + m)); }
+  $("enviar").addEventListener("click", function (ev) { ev.preventDefault(); var u = zap(), j = W.open(u, "_blank"); if (j) { try { j.opener = null; } catch (e) {} } else W.location.href = u; });
   function pintar() {
     var s = contar(), f = frete(s.t);
     cards.forEach(function (c) {
@@ -110,7 +114,7 @@
   $("conferir").onclick = function () {
     tentou = true; pintarEnvio(); var e = erros(); if (e.length) { var c = $("cx-" + e[0][0]); c.scrollIntoView({ block: "center" }); var i = c.querySelector("input"); if (i) i.focus({ preventScroll: true }); return; }
     if (!C.api) return; var b = $("conferir"), t = b.textContent; b.disabled = true; b.textContent = "Enviando...";
-    var ir = function (n) { b.disabled = false; b.textContent = t; W.location.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensagem(n)); };
+    var ir = function (n) { b.disabled = false; b.textContent = t; W.location.href = zap(n); };
     var f = forma(), corpo = { chave: ns, canal: "site", cliente: { nome: v("nome"), telefone: tel() }, entrega: { tipo: "entrega", cidade: fora() ? "outra" : "Votuporanga", rua: v("rua"), numero: v("numero"), bairro: v("bairro"), referencia: v("ref"), previsao: (prox() || {}).dia }, pagamento: { forma: f, quando: f === "pix" || f === "link" ? "antes" : "na_entrega", troco: v("troco") }, observacao: $("obs").value, itens: ordem.map(function (k) { return { id: item[k].id, quantidade: pedido[k] }; }) };
     fetch(C.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (r) { if (r.s === 200) return ir(r.j.numero); if (r.s === 409) { b.disabled = false; b.textContent = t; $("e-geral").textContent = r.j.recado; return atualizar(); } ir(); }).catch(function () { ir(); });

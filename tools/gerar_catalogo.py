@@ -215,6 +215,7 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <label class="campo"><span>Complemento ou referência (opcional)</span><input id="f-ref" maxlength="120"></label>
 <fieldset class="campo" id="cx-forma"><legend>Como você vai pagar?</legend>{"".join('<label class="opcao"><input type="radio" name="forma" value="%s"><span>%s</span></label>' % (a, esc(b)) for a, b in LOJA["config"]["formas"])}<small class="erro" id="e-forma" role="alert"></small></fieldset>
 <label class="campo" id="cx-troco" hidden><span>Troco para quanto? (opcional)</span><input id="f-troco" inputmode="decimal" maxlength="20" placeholder="Ex.: R$ 100"></label>
+<p class="p-desc">Seus dados ficam só neste aparelho e vão direto para o WhatsApp da loja.</p>
 </div>
 </div>
 <footer class="pedido-pe" id="pedido-pe" hidden>
@@ -223,7 +224,7 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <small class="erro" id="e-geral" role="alert"></small>
 <button type="button" class="enviar azul" id="continuar">Continuar</button>
 <button type="button" class="enviar" id="conferir" hidden>{WA_SVG}Enviar pedido no WhatsApp</button>
-<a class="enviar" id="enviar" href="{oi}" target="_blank" rel="noopener" hidden>{WA_SVG}Enviar pedido no WhatsApp</a>
+<a class="enviar" id="enviar" href="{wa("Olá! Quero fazer um pedido pelo catálogo.")}" target="_blank" rel="noopener" hidden>{WA_SVG}Enviar pedido no WhatsApp</a>
 <button type="button" class="limpar" id="voltar" hidden>Voltar aos produtos</button><button type="button" class="limpar" id="limpar">Esvaziar pedido</button>
 </footer>
 </aside>

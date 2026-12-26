@@ -10,7 +10,7 @@ async function rpc(caminho, corpo) {
   return { ok: r.ok, status: r.status, j: await r.json().catch(() => null) };
 }
 const vezes = new Map(); // freio simples por endereço: 6 pedidos a cada 10 minutos (vale por instância da função)
-function passou(ip) { const t = Date.now(), v = (vezes.get(ip) || []).filter((x) => t - x < 6e5); if (vezes.size > 5000) vezes.clear(); vezes.set(ip, v); if (v.length >= 6) return true; v.push(t); return false; }
+function passou(ip) { const t = Date.now(), v = (vezes.get(ip) || []).filter((x) => t - x < 6e5); if (vezes.size > 5000) for (const [k, l] of vezes) if (!l.some((x) => t - x < 6e5)) vezes.delete(k); vezes.set(ip, v); if (v.length >= 6) return true; v.push(t); return false; }
 const txt = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, n);
 
 export default async (req, ctx) => {
@@ -20,7 +20,7 @@ export default async (req, ctx) => {
       const [c, k] = await Promise.all([rpc("rpc/nf_catalogo", { p_company: empresa }), rpc(`nf_config?company_id=eq.${encodeURIComponent(empresa)}&select=frete_gratis_acima,taxa_entrega,entregas,feriados`)]);
       if (!c.ok || !Array.isArray(c.j) || !k.ok) return resp(503, { recado: "estoque fora do ar" });
       const g = k.j?.[0] || {}, cent = (v) => (v == null ? null : Math.round(Number(v) * 100));
-      return resp(200, { produtos: Object.fromEntries(c.j.map((x) => [x.slug, { tem: x.tem, itens: x.itens }])), config: { gratisAcima: cent(g.frete_gratis_acima) ?? 5000, taxa: cent(g.taxa_entrega), entregas: g.entregas || [], feriados: g.feriados || [] } },
+      return resp(200, { produtos: Object.fromEntries(c.j.map((x) => [x.slug, { tem: !!x.tem, itens: x.itens.map(({ id, sabor, preco, tem, vence_em }) => ({ id, sabor, preco, tem: !!tem, vence_em })) }])), config: { gratisAcima: cent(g.frete_gratis_acima) ?? 5000, taxa: cent(g.taxa_entrega), entregas: g.entregas || [], feriados: g.feriados || [] } },
         { "Cache-Control": "public, max-age=0, must-revalidate", "Netlify-CDN-Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" });
     } catch { return resp(503, { recado: "estoque fora do ar" }); }
   }
@@ -39,7 +39,8 @@ export default async (req, ctx) => {
     if (r.ok) return resp(200, { numero: r.j.numero, total: r.j.total, frete: r.j.frete, frete_a_combinar: r.j.frete_a_combinar });
     const m = /^([A-Z_]+): (.+)$/.exec(r.j?.message || ""); // só repassa recado que é nosso; erro interno do banco não sai daqui
     if (!m) return resp(503, { recado: "não consegui gravar o pedido" });
-    return resp(["SEM_ESTOQUE", "INDISPONIVEL"].includes(m[1]) ? 409 : 422, { motivo: m[1], recado: m[2].charAt(0).toUpperCase() + m[2].slice(1) + "." });
+    return resp(["SEM_ESTOQUE", "INDISPONIVEL"].includes(m[1]) ? 409 : m[1] === "LIMITE" ? 429 : 422, { motivo: m[1], recado: m[2].charAt(0).toUpperCase() + m[2].slice(1) + "." });
   } catch { return resp(503, { recado: "não consegui gravar o pedido" }); }
 };
-export const config = { path: "/api/loja" };
+// freio de verdade, da borda da Netlify, por endereço; o banco ainda limita pedidos em aberto por telefone (nf_criar_pedido)
+export const config = { path: "/api/loja", rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ["ip", "domain"] } };
