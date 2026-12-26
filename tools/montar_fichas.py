@@ -40,7 +40,7 @@ for f in sorted(glob.glob(P + "/saida-*.jsonl")):
         d = re.sub(r"[^\d]", "", str(x.get("porcoes_por_embalagem") or "")) if re.fullmatch(r"(cerca de )?\d+", str(x.get("porcoes_por_embalagem") or "")) else ""
         F[x["id"]] = dict(o_que_e=limpo(x["o_que_e"]), porcao=limpo(x["porcao"]), doses=d, tabela=[[limpo(str(t[0])), limpo(str(t[1]))] + ([vd(t)] if vd(t) and (x["id"], t[0]) not in ERRO_VD else []) for t in x["tabela"]], uso=limpo(uso), diferenciais=[limpo(y) for y in x.get("diferenciais") or []], alergenicos=limpo(x.get("alergenicos")), oficial=bool(x.get("fonte_oficial")), sabor=sabor(x.get("tabela_do_sabor")), lido="26/12/2026")
 # o mesmo produto com formula diferente por sabor: a tabela fica de UM sabor, com o aviso embaixo
-F["z2-gel-z2-40g"].update(sabor="Freezing Cola (com cafeína)", uso="1 sachê com água, antes ou durante o treino longo.", nota="Cafeína e sódio mudam de um sabor para outro.",
+F["z2-gel-z2-40g"].update(sabor="Freezing Cola (com cafeína)", uso="Pelo rótulo do Freezing Cola: 1 sachê por dia, 1 hora antes da atividade física, ou conforme orientação profissional.", nota="Cafeína e sódio mudam de um sabor para outro.",
     tabela=[["Valor energético", "100 kcal"], ["Carboidratos", "25 g"], ["Açúcares totais", "13 g"], ["Açúcares adicionados", "13 g"], ["Sódio", "300 mg"], ["Taurina", "500 mg"], ["Cafeína", "200 mg"]])
 F["z2-saltz-sache-15g"].update(sabor="Saltz 500 frutas vermelhas", nota="O Saltz 1000 tem 1000 mg de sódio.", tabela=[["Valor energético", "48 kcal"], ["Carboidratos", "12 g"], ["Açúcares totais", "9,3 g"], ["Sódio", "500 mg"], ["Magnésio", "80 mg"]])
 for i in ("darkness-evora-pw-300g", "venom-labs-colageno-venom"):   # a arte do fabricante se contradiz nos outros numeros
