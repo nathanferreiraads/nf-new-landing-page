@@ -69,7 +69,7 @@ def pagina(i):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{esc(nome)}: preço e tabela nutricional | NF Suplementos</title>
+<title>{esc(nome)} em Votuporanga: preço{" e tabela" if f and f.get("tabela") else ""} | NF Suplementos</title>
 <meta name="description" content="{esc(meta)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{url}">

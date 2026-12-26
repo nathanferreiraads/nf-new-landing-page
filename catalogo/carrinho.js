@@ -18,6 +18,15 @@
   carregar(L.produtos);
   function disp(s) { return prod[s].itens.filter(function (k) { return item[k].tem; }); }
   function nome(k) { var i = item[k]; return prod[i.slug].nome + (i.sabor ? " · " + i.sabor : ""); }
+  // o preço do cartão acompanha o NF Finance: o menor entre os sabores que tem (ou entre todos, se acabou)
+  function precos() {
+    cards.forEach(function (c) {
+      var p = prod[c.getAttribute("data-id")], m = c.querySelector(".p-preco"), v = p.itens.filter(function (k) { return item[k].tem; }); if (!v.length) v = p.itens;
+      v = v.map(function (k) { return item[k].preco; }).filter(function (x) { return x > 0; }); if (!v.length || !m) return;
+      p.preco = Math.min.apply(null, v); if (p.de && p.de <= p.preco) p.de = 0; m.textContent = "";
+      if (p.de) m.appendChild(el("s", "", brl(p.de))); if (Math.max.apply(null, v) > p.preco) m.appendChild(el("small", "", "a partir de ")); m.appendChild(el("strong", "", brl(p.preco)));
+    });
+  }
   function mes(d) { return d ? d.slice(5, 7) + "/" + d.slice(0, 4) : ""; }
 
   var pedido = {}, ordem = [], passo = 1, tentou = false, ns = Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -48,7 +57,7 @@
   function pintarEntrega() {
     var p = prox(), s = contar(), h = $("tira-hora");
     if (h && p) h.textContent = p.hoje ? "Peça até as " + p.corte + " e receba hoje, " + p.janela + "." : "Próxima entrega: " + p.texto + ".";
-    $("quando").textContent = fora() ? "Fora de Votuporanga a gente combina a entrega no WhatsApp." : p ? "Você recebe " + p.texto + "." : "A gente combina a entrega no WhatsApp.";
+    $("quando").textContent = fora() ? "Fora de Votuporanga a gente combina a retirada ou a entrega no WhatsApp." : p ? "Você recebe " + p.texto + "." : "A gente combina a entrega no WhatsApp.";
     var falta = C.gratisAcima - s.t, cx = $("gratis"); cx.hidden = !s.n || fora(); cx.classList.toggle("ok", falta <= 0);
     $("gratis-t").textContent = falta <= 0 ? "Entrega grátis em Votuporanga liberada." : "Adicione mais " + brl(falta) + " e ganhe a entrega grátis em Votuporanga.";
     $("gratis-i").style.width = Math.min(100, Math.round(s.t / C.gratisAcima * 100)) + "%";
@@ -157,7 +166,7 @@
     fetch(C.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (r) { if (r.s === 200) return ir(r.j.numero); if (r.s === 409) { b.disabled = false; b.textContent = t; return Promise.resolve(atualizar()).then(function () { $("e-geral").textContent = r.j.recado + " Confira o pedido e envie de novo."; }); } ir(); }).catch(function () { ir(); });
   };
-  function atualizar() { if (!C.api) return; return fetch(C.api).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j) return; carregar(j.produtos); if (j.config) Object.keys(j.config).forEach(function (k) { C[k] = j.config[k]; }); ordem = ordem.filter(function (k) { if (item[k] && item[k].tem) return true; delete pedido[k]; return false; }); guardar(); pintar(); }).catch(function () {}); }
+  function atualizar() { if (!C.api) return; return fetch(C.api).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j) return; carregar(j.produtos); precos(); if (j.config) Object.keys(j.config).forEach(function (k) { C[k] = j.config[k]; }); ordem = ordem.filter(function (k) { if (item[k] && item[k].tem) return true; delete pedido[k]; return false; }); guardar(); pintar(); }).catch(function () {}); }
 
   // busca
   var inp = $("busca"), secs = D.querySelectorAll("main .cat"), info = $("busca-info"), vazio = $("busca-vazio");

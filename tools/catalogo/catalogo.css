@@ -71,6 +71,7 @@ main{max-width:var(--larg);margin:0 auto;padding:0 16px}
 .p-pe{padding-top:10px}
 .p-preco{margin:0 0 9px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
 .p-preco s{font-size:13px;color:#8a8a8a}
+.p-preco small{flex-basis:100%;font-size:12px;color:#5B6478}
 .p-preco strong{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .qtd{display:flex;align-items:center;height:44px;border-radius:12px;background:#0024FF;color:#fff;overflow:hidden}
 .qtd button{border:0;background:none;color:inherit;height:100%}

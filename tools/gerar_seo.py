@@ -319,7 +319,7 @@ def llms(prods, combos, arts):
 - Cidade: Votuporanga, SP, Brasil. Atendimento online com entrega; o endereço do estoque é informado pelo WhatsApp para retirada.
 - WhatsApp e telefone: +55 17 99758-7526
 - Horário: segunda a sexta, 9h às 18h; sábado, 9h às 12h
-- Entrega: em Votuporanga, no mesmo dia para pedidos até as 14h, grátis a partir de R$ 50. Outras cidades da região: consultar pelo WhatsApp.
+- Entrega: em Votuporanga, no mesmo dia para pedidos até as 14h, grátis a partir de R$ 50. Quem é de Valentim Gentil ou de outra cidade retira em Votuporanga, com horário combinado pelo WhatsApp; a entrega em casa é só em Votuporanga.
 - Pagamento: Pix, link de pagamento (cartão) ou pagamento na entrega
 - Produtos: originais e lacrados, comprados das marcas ou de distribuidores autorizados
 - Marcas: {", ".join(marcas)}

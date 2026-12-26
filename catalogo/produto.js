@@ -14,14 +14,19 @@
     if (a) a[1] = Math.min(50, a[1] + qtd); else s.itens.push([k, qtd]);
     try { W.localStorage.setItem(CHAVE, JSON.stringify(s)); } catch (e) { return false; } return true;
   }
+  // o preço acompanha o NF Finance: o do sabor escolhido ou, antes da escolha, o menor entre os que tem
+  function preco() {
+    var p = D.querySelector(".preco strong"), v = itens.filter(function (i) { return i.tem; }); if (!v.length) v = itens;
+    v = v.map(function (i) { return Number(i.preco); }).filter(function (x) { return x > 0; }); if (!p || !v.length) return;
+    var m = Math.min.apply(null, v); p.textContent = sel >= 0 && Number(itens[sel].preco) > 0 ? brl(itens[sel].preco) : (Math.max.apply(null, v) > m ? "a partir de " : "") + brl(m);
+  }
   function pintar() {
-    acao.textContent = "";
+    acao.textContent = ""; preco();
     if (!tem()) { var w = el("a", "avise", "Me avise quando chegar"); w.target = "_blank"; w.rel = "noopener"; w.href = "https://wa.me/5517997587526?text=" + encodeURIComponent("Olá! Me avisa quando chegar: " + L.nome + "?"); w.setAttribute("data-produto", "avise: " + L.nome.slice(0, 80)); acao.appendChild(w); return; }
-    var vivos = itens.filter(function (i) { return i.tem; }); if (sel < 0 && vivos.length === 1) sel = itens.indexOf(vivos[0]);
+    var vivos = itens.filter(function (i) { return i.tem; }); if (sel < 0 && vivos.length === 1) sel = itens.indexOf(vivos[0]); preco();
     if (itens.some(function (i) { return i.sabor; })) {
       acao.appendChild(el("p", "rot", sel < 0 ? "Escolha o sabor" : "Sabor: " + itens[sel].sabor)); var o = el("div", "op");
       itens.forEach(function (i, n) { var b = el("button", "", i.sabor || L.nome); b.disabled = !i.tem; b.setAttribute("aria-pressed", String(n === sel)); if (!i.tem) b.title = "Esgotado"; b.onclick = function () { sel = n; pintar(); }; o.appendChild(b); }); acao.appendChild(o);
-      if (sel >= 0) { var p = D.querySelector(".preco strong"); if (p) p.textContent = brl(itens[sel].preco); }
     }
     if (sel >= 0 && itens[sel].vence_em) acao.appendChild(el("p", "sabs", "Validade: " + itens[sel].vence_em.slice(5, 7) + "/" + itens[sel].vence_em.slice(0, 4)));
     var l = el("div", "linha-c"), q = el("div", "qtd"), m = el("button", "", "−"), n = el("span", "", qtd), a = el("button", "", "+"), b = el("button", "add", "Adicionar ao pedido");
