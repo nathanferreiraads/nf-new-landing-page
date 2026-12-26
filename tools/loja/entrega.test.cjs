@@ -1,0 +1,11 @@
+const f = require('../../catalogo/entrega.js'), a = require('node:assert'); const cfg = { entregas: [{ dias: [1, 2, 3, 4, 5], corte: '14:00', janela: 'das 14h às 15h30' }], feriados: ['2026-12-24', '2026-12-25'] };
+const em = (s, c = cfg) => f(c, new Date(s + '-03:00')); let n = 0; const t = (nome, fn) => { fn(); n++; console.log('ok   ' + nome); };
+t('segunda de manha: hoje', () => { const r = em('2026-12-28T09:00:00'); a.equal(r.texto, 'hoje, das 14h às 15h30'); a.equal(r.faltam, 300); });
+t('13h59 ainda e hoje, 14h00 ja e amanha', () => { a.equal(em('2026-12-28T13:59:00').hoje, true); a.equal(em('2026-12-28T14:00:00').texto, 'amanhã, 29/12, das 14h às 15h30'); });
+t('sexta a tarde: segunda', () => a.equal(em('2027-01-08T15:00:00').texto, 'segunda, 11/01, das 14h às 15h30'));
+t('sabado e domingo: segunda', () => { a.equal(em('2026-12-26T10:00:00').texto, 'segunda, 28/12, das 14h às 15h30'); a.equal(em('2026-12-27T10:00:00').texto, 'amanhã, 28/12, das 14h às 15h30'); });
+t('vespera de Natal pula os feriados e o fim de semana', () => a.equal(em('2026-12-23T18:00:00').dia, '2026-12-28'));
+t('23h30 em Sao Paulo nao vira o dia seguinte de Londres', () => a.equal(em('2026-12-28T23:30:00').dia, '2026-12-29'));
+t('duas entregas no dia: perdeu a primeira, pega a segunda', () => { const c = { entregas: [{ dias: [1], corte: '14:00', janela: 'A' }, { dias: [1], corte: '18:00', janela: 'B' }] }; a.equal(em('2026-12-28T15:00:00', c).janela, 'B'); });
+t('sem entrega configurada nao promete nada', () => a.equal(em('2026-12-28T15:00:00', { entregas: [] }), null));
+console.log(n + ' ok');

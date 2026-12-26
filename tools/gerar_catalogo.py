@@ -26,16 +26,18 @@ POR_ID = {i["id"]: i for c in D["categorias"] for i in c["itens"]}
 CAT_SAB = {i["id"]: i.get("sabores", c.get("sabores", False)) for c in D["categorias"] for i in c["itens"]}
 TOTAL = len(POR_ID)
 DEST = D["destaque"]
+LOJA = json.load(open(os.path.join(RAIZ, "tools/loja/estoque.json"), encoding="utf-8")); EST = LOJA["produtos"]
+assert set(EST) == set(POR_ID), set(EST) ^ set(POR_ID)
 
 FAQ = [
  ("Como funciona o pedido pelo catálogo?",
-  "Toque em Adicionar nos produtos que você quer, abra Ver pedido e toque em Enviar pedido no WhatsApp. A loja recebe a lista pronta com o total, confirma a disponibilidade e os sabores e combina a entrega e o pagamento."),
+  "Escolha os produtos e os sabores, abra Ver pedido, preencha o endereço e a forma de pagamento e toque em Enviar pedido no WhatsApp. A loja recebe tudo pronto e confirma com você."),
  ("Como escolho o sabor?",
-  "Os sabores variam conforme a disponibilidade do estoque no dia. No pedido, escreva o sabor que você prefere; a loja confirma no WhatsApp quais sabores tem antes de fechar."),
+  "Toque em Escolher sabor. Aparecem os sabores que tem na loja, e o que acabou fica marcado como esgotado."),
  ("Vocês entregam no mesmo dia em Votuporanga?",
-  "Sim. Os produtos com o selo Pronta entrega chegam no mesmo dia em Votuporanga, com entrega grátis, para pedidos feitos até as 14h. Para os demais, a gente confirma a disponibilidade e o prazo no WhatsApp."),
+  "Sim. Os produtos com o selo Pronta entrega chegam no mesmo dia em Votuporanga, para pedidos feitos até as 14h, de segunda a sexta. A entrega é grátis a partir de R$ 50. Produto esgotado: toque em Me avise quando chegar."),
  ("Quais as formas de pagamento?",
-  "Pix, link de pagamento (cartão) ou pagamento na entrega. O pagamento é combinado no WhatsApp, nada é cobrado nesta página."),
+  "Pix, link de pagamento (cartão) ou pagamento na entrega. Você escolhe ao fechar o pedido, e nada é cobrado nesta página."),
  ("Os suplementos são originais?",
   "Sim. Todos os produtos são originais e lacrados, comprados das marcas oficiais ou de distribuidores autorizados. A NF é loja parceira oficial da Byopure em Votuporanga."),
  ("Qual o horário de atendimento?",
@@ -48,23 +50,19 @@ WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path 
 
 def card(p, destaque=False, sab=False, cls=""):
     sab = p.get("sabores", sab)
-    c = centavos(p["preco"]); tem = p.get("estoque", 0)
-    selo = '<span class="selo">Pronta entrega</span>' if tem else ""
+    c = centavos(p["preco"]); e = EST[p["id"]]; tem = e["tem"]; sabs = [i["sabor"] for i in e["itens"] if i["tem"] and i.get("sabor")]
+    selo = '<span class="selo">Pronta entrega</span>' if tem else '<span class="selo selo-fim">Esgotado</span>'
     preco = "<strong>R$ %s</strong>" % reais(c)
-    return f'''<article class="p{' p-destaque' if destaque else ''}{(' ' + cls) if cls else ''}"{' data-sabor="1"' if sab else ''} data-id="{esc(p['id'])}" data-nome="{esc(p['falado'])}" data-preco="{c}"{'' if tem else ' data-consulta="1"'} data-busca="{esc((p['marca'] + ' ' + p['nome'] + ' ' + p['falado'] + ' ' + p['desc']).lower())}">
+    return f'''<article class="p{' p-destaque' if destaque else ''}{(' ' + cls) if cls else ''}{'' if tem else ' esgotado'}" data-id="{esc(p['id'])}" data-nome="{esc(p['falado'])}" data-preco="{c}" data-busca="{esc((p['marca'] + ' ' + p['nome'] + ' ' + p['falado'] + ' ' + p['desc']).lower())}">
 <div class="p-img{' p-img2' if p.get('img2') else ''}">{selo}<img src="{esc(p['img'])}" alt="{esc(p['falado'])}" loading="lazy" decoding="async" width="300" height="300">{('<img src="%s" alt="" loading="lazy" decoding="async" width="300" height="300">' % esc(p['img2'])) if p.get('img2') else ''}</div>
 <div class="p-txt">
 <p class="p-marca">{esc(p['marca'])}</p>
 <h3 class="p-nome">{esc(p['nome'])}</h3>
-<p class="p-desc">{esc(p['desc'])}</p>{'' if tem else '<p class="p-consulta">Disponibilidade no WhatsApp</p>'}{'<p class="p-sabor">Sabores conforme a disponibilidade</p>' if sab else ''}
+<p class="p-desc">{esc(p['desc'])}</p>{('<p class="p-sabor">' + esc(sabs[0] if len(sabs) == 1 else "%d sabores" % len(sabs)) + '</p>') if sabs else ''}
 </div>
 <div class="p-pe">
 <p class="p-preco">{preco}</p>
-<div class="qtd" data-qtd>
-<button type="button" class="menos" aria-label="Tirar um {esc(p['falado'])} do pedido" hidden>−</button>
-<span class="n" aria-live="polite" hidden>0</span>
-<button type="button" class="mais" aria-label="Adicionar {esc(p['falado'])} ao pedido"><span class="mais-t">Adicionar</span><span class="mais-s" aria-hidden="true">+</span></button>
-</div>
+<div class="acao" data-acao></div>
 </div>
 </article>'''
 
@@ -144,15 +142,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <a class="header-wa" href="{oi}" target="_blank" rel="noopener" data-produto="catálogo: dúvida no topo">{WA_SVG}<span>Tirar dúvida</span></a>
 </header>
 
-<p class="tira"><b>Entrega grátis em Votuporanga.</b> Pix, link de pagamento ou na entrega.</p>
+<p class="tira"><b>Entrega grátis em Votuporanga a partir de R$ 50.</b> <span id="tira-hora">Pix, link ou na entrega.</span></p>
 <section class="banners" aria-label="Destaques da loja"><div class="bn-trilho" id="bn-trilho">{banners}</div><div class="pontos" id="bn-pontos" aria-hidden="true"></div></section>
 
 <section class="abre">
 <div class="abre-in">
-<h1>Suplementos em Votuporanga <span>Monte a lista e fale com a gente no WhatsApp. O que tem o selo Pronta entrega chega hoje, pedindo até as 14h.</span></h1>
+<h1>Suplementos em Votuporanga <span>Escolha o sabor, feche o pedido aqui e receba em casa.</span></h1>
 <ol class="passos">
-<li><span><b>Adicione</b> os produtos ao pedido</span></li>
-<li><span><b>Confira</b> a lista e diga o sabor</span></li>
+<li><span><b>Escolha</b> o produto e o sabor</span></li>
+<li><span><b>Preencha</b> a entrega e o pagamento</span></li>
 <li><span><b>Envie</b> pronto no WhatsApp</span></li>
 </ol>
 <label class="busca"><span class="so-leitor">Buscar produto ou marca</span>
@@ -202,21 +200,40 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <aside class="pedido" id="pedido" role="dialog" aria-modal="true" aria-labelledby="t-pedido" hidden>
 <header class="pedido-h"><h2 id="t-pedido">Seu pedido</h2><button type="button" class="fechar" id="fechar" aria-label="Fechar o pedido">×</button></header>
 <div class="pedido-corpo">
-<p class="pedido-vazio" id="pedido-vazio">Seu pedido está vazio. Toque em Adicionar nos produtos do catálogo.</p>
-<ul class="itens" id="itens"></ul>
-<div class="acima" id="acima" hidden data-min="0"><p id="acima-t"></p><div class="acima-b"><i id="acima-i"></i></div><div class="acima-add" id="acima-add"></div></div>
-<label class="obs" id="obs-caixa" hidden><span id="obs-titulo">Observação (opcional)</span>
-<small class="obs-aviso" id="obs-aviso" hidden>Os sabores dependem do estoque do dia. Escreva o que você prefere e a loja confirma no WhatsApp o que tem.</small>
-<textarea id="obs" rows="2" maxlength="200" placeholder="Ex.: pré-treino de uva, gel de pitaya"></textarea></label>
+<p class="pedido-vazio" id="pedido-vazio">Seu pedido está vazio. Escolha os produtos no catálogo.</p>
+<div class="gratis" id="gratis" hidden><p id="gratis-t"></p><div class="gratis-b"><i id="gratis-i"></i></div><div class="gratis-add" id="gratis-add"></div></div>
+<div id="passo1"><ul class="itens" id="itens"></ul>
+<label class="campo" id="obs-caixa" hidden><span>Observação (opcional)</span><textarea id="obs" rows="2" maxlength="200" placeholder="Ex.: deixar na portaria"></textarea></label></div>
+<div id="passo2" hidden>
+<p class="quando" id="quando"></p>
+<label class="campo" id="cx-nome"><span>Nome</span><input id="f-nome" autocomplete="name" maxlength="80"><small class="erro" id="e-nome" role="alert"></small></label>
+<label class="campo" id="cx-tel"><span>WhatsApp com DDD</span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(17) 99999-9999"><small class="erro" id="e-tel" role="alert"></small></label>
+<label class="campo"><span>Onde entregar</span><select id="f-cidade"><option value="votu">Votuporanga</option><option value="outra">Outra cidade da região</option></select></label>
+<div class="dupla"><label class="campo" id="cx-rua"><span>Rua</span><input id="f-rua" autocomplete="address-line1" maxlength="120"><small class="erro" id="e-rua" role="alert"></small></label>
+<label class="campo curto" id="cx-numero"><span>Número</span><input id="f-numero" maxlength="12"><small class="erro" id="e-numero" role="alert"></small></label></div>
+<label class="campo" id="cx-bairro"><span id="rot-bairro">Bairro</span><input id="f-bairro" maxlength="80"><small class="erro" id="e-bairro" role="alert"></small></label>
+<label class="campo"><span>Complemento ou referência (opcional)</span><input id="f-ref" maxlength="120"></label>
+<fieldset class="campo" id="cx-forma"><legend>Como você vai pagar?</legend>{"".join('<label class="opcao"><input type="radio" name="forma" value="%s"><span>%s</span></label>' % (a, esc(b)) for a, b in LOJA["config"]["formas"])}<small class="erro" id="e-forma" role="alert"></small></fieldset>
+<label class="campo" id="cx-troco" hidden><span>Troco para quanto? (opcional)</span><input id="f-troco" inputmode="decimal" maxlength="20" placeholder="Ex.: R$ 100"></label>
+</div>
 </div>
 <footer class="pedido-pe" id="pedido-pe" hidden>
+<p class="linha"><span>Produtos</span><span id="lin-prod"></span></p><p class="linha"><span>Entrega</span><span id="lin-frete"></span></p>
 <p class="total"><span>Total</span><strong id="total">R$ 0,00</strong></p>
-<p class="pedido-nota">Entrega grátis em Votuporanga. O pagamento (Pix, link ou na entrega) você combina no WhatsApp.</p>
-<a class="enviar" id="enviar" href="{oi}" target="_blank" rel="noopener">{WA_SVG}Enviar pedido no WhatsApp</a>
-<button type="button" class="limpar" id="limpar">Esvaziar pedido</button>
+<small class="erro" id="e-geral" role="alert"></small>
+<button type="button" class="enviar azul" id="continuar">Continuar</button>
+<button type="button" class="enviar" id="conferir" hidden>{WA_SVG}Enviar pedido no WhatsApp</button>
+<a class="enviar" id="enviar" href="{oi}" target="_blank" rel="noopener" hidden>{WA_SVG}Enviar pedido no WhatsApp</a>
+<button type="button" class="limpar" id="voltar" hidden>Voltar aos produtos</button><button type="button" class="limpar" id="limpar">Esvaziar pedido</button>
 </footer>
 </aside>
+<aside class="pedido" id="sabores" role="dialog" aria-modal="true" aria-labelledby="t-sabores" hidden>
+<header class="pedido-h"><h2 id="t-sabores"></h2><button type="button" class="fechar" aria-label="Fechar os sabores">×</button></header>
+<div class="pedido-corpo"><img class="sab-img" id="sab-img" alt="" src="logo-nf.svg"><ul class="sab-lista" id="sab-lista"></ul></div>
+<footer class="pedido-pe"><button type="button" class="enviar azul" id="sab-ok">Pronto</button></footer></aside>
 
+<script type="application/json" id="loja">{json.dumps(dict(config={k: v for k, v in LOJA["config"].items() if k != "corte_leia"}, produtos=EST), ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>
+<script src="entrega.js" defer></script>
 <script src="carrinho.js" defer></script>
 <script src="combos.js" defer></script>
 </body>

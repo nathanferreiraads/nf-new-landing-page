@@ -1,0 +1,45 @@
+// NF Suplementos · /api/loja (26/12/2026)
+// GET: o que a loja tem (tem ou não tem; nunca quantidade nem custo). POST: grava o pedido no ERP e devolve o número.
+// A chave do ERP fica só aqui. Sem as variáveis, responde 503 e a página segue com o retrato embutido.
+const E = (n) => (globalThis.Netlify?.env?.get(n) ?? process.env[n] ?? "").trim();
+const cab = { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff" };
+const resp = (s, j, h = {}) => new Response(JSON.stringify(j), { status: s, headers: { ...cab, "Cache-Control": "no-store", ...h } });
+async function rpc(caminho, corpo) {
+  const r = await fetch(`${E("NF_ERP_URL").replace(/\/$/, "")}/rest/v1/${caminho}`, { method: corpo ? "POST" : "GET", signal: AbortSignal.timeout(8000),
+    headers: { apikey: E("NF_ERP_CHAVE"), Authorization: `Bearer ${E("NF_ERP_CHAVE")}`, "Content-Type": "application/json" }, body: corpo ? JSON.stringify(corpo) : undefined });
+  return { ok: r.ok, status: r.status, j: await r.json().catch(() => null) };
+}
+const vezes = new Map(); // freio simples por endereço: 6 pedidos a cada 10 minutos (vale por instância da função)
+function passou(ip) { const t = Date.now(), v = (vezes.get(ip) || []).filter((x) => t - x < 6e5); if (vezes.size > 5000) vezes.clear(); vezes.set(ip, v); if (v.length >= 6) return true; v.push(t); return false; }
+const txt = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, n);
+
+export default async (req, ctx) => {
+  const empresa = E("NF_ERP_EMPRESA"); if (!E("NF_ERP_URL") || !E("NF_ERP_CHAVE") || !empresa) return resp(503, { recado: "loja sem ligação com o estoque" });
+  if (req.method === "GET") {
+    try {
+      const [c, k] = await Promise.all([rpc("rpc/nf_catalogo", { p_company: empresa }), rpc(`nf_config?company_id=eq.${encodeURIComponent(empresa)}&select=frete_gratis_acima,taxa_entrega,entregas,feriados`)]);
+      if (!c.ok || !Array.isArray(c.j) || !k.ok) return resp(503, { recado: "estoque fora do ar" });
+      const g = k.j?.[0] || {}, cent = (v) => (v == null ? null : Math.round(Number(v) * 100));
+      return resp(200, { produtos: Object.fromEntries(c.j.map((x) => [x.slug, { tem: x.tem, itens: x.itens }])), config: { gratisAcima: cent(g.frete_gratis_acima) ?? 5000, taxa: cent(g.taxa_entrega), entregas: g.entregas || [], feriados: g.feriados || [] } },
+        { "Cache-Control": "public, max-age=0, must-revalidate", "Netlify-CDN-Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" });
+    } catch { return resp(503, { recado: "estoque fora do ar" }); }
+  }
+  if (req.method !== "POST") return resp(405, { recado: "método não aceito" }, { Allow: "GET, POST" });
+  const origem = req.headers.get("origin"); try { if (!origem || new URL(origem).host !== new URL(req.url).host) return resp(403, { recado: "origem não aceita" }); } catch { return resp(403, { recado: "origem não aceita" }); }
+  if (passou(ctx?.ip || "sem-ip")) return resp(429, { recado: "Muitos pedidos seguidos. Chame a gente no WhatsApp." });
+  let b; try { const t = await req.text(); if (t.length > 20000) return resp(413, { recado: "pedido grande demais" }); b = JSON.parse(t); } catch { return resp(400, { recado: "pedido ilegível" }); }
+  if (!b || typeof b !== "object") return resp(400, { recado: "pedido ilegível" });
+  const e = b.entrega || {}, g = b.pagamento || {}, formas = { pix: "pix", cartao: "credito", link: "link", dinheiro: "dinheiro" };
+  const p = { chave: txt(b.chave, 80), canal: "site", observacao: txt(b.observacao, 400), cliente: { nome: txt(b.cliente?.nome, 80), telefone: txt(b.cliente?.telefone, 20) },
+    entrega: { tipo: "entrega", cidade: e.cidade === "outra" ? "outra" : "Votuporanga", rua: txt(e.rua, 120), numero: txt(e.numero, 12), bairro: txt(e.bairro, 80), referencia: txt(e.referencia, 120), previsao: txt(e.previsao, 10) },
+    pagamento: { forma: formas[g.forma] || "", quando: g.quando === "antes" ? "antes" : "na_entrega", troco: txt(g.troco, 20) },
+    itens: (Array.isArray(b.itens) ? b.itens : []).slice(0, 41).map((i) => ({ id: txt(i?.id, 40), quantidade: Number(i?.quantidade) })) };
+  try {
+    const r = await rpc("rpc/nf_criar_pedido", { p_company: empresa, p });
+    if (r.ok) return resp(200, { numero: r.j.numero, total: r.j.total, frete: r.j.frete, frete_a_combinar: r.j.frete_a_combinar });
+    const m = /^([A-Z_]+): (.+)$/.exec(r.j?.message || ""); // só repassa recado que é nosso; erro interno do banco não sai daqui
+    if (!m) return resp(503, { recado: "não consegui gravar o pedido" });
+    return resp(["SEM_ESTOQUE", "INDISPONIVEL"].includes(m[1]) ? 409 : 422, { motivo: m[1], recado: m[2].charAt(0).toUpperCase() + m[2].slice(1) + "." });
+  } catch { return resp(503, { recado: "não consegui gravar o pedido" }); }
+};
+export const config = { path: "/api/loja" };

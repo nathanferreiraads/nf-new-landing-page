@@ -1,0 +1,896 @@
+{
+ "_leia": "Retrato do estoque (contagem do Djalma, 25/12/2026), no MESMO formato que a funcao nf_catalogo do ERP devolve. Quando o ERP estiver no ar, api passa a /api/loja e este arquivo vira so a reserva.",
+ "config": {
+  "api": null,
+  "gratisAcima": 5000,
+  "taxa": null,
+  "corte_leia": "T29: confirmar dias, corte e janela com o Djalma",
+  "entregas": [
+   {
+    "dias": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "corte": "14:00",
+    "janela": "das 14h às 15h30"
+   }
+  ],
+  "feriados": [
+   "2026-12-24",
+   "2026-12-25"
+  ],
+  "formas": [
+   [
+    "pix",
+    "Pix"
+   ],
+   [
+    "cartao",
+    "Cartão na entrega"
+   ],
+   [
+    "link",
+    "Link de pagamento"
+   ],
+   [
+    "dinheiro",
+    "Dinheiro na entrega"
+   ]
+  ]
+ },
+ "produtos": {
+  "byopure-crazyness-whey-1kg": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 109.9
+    }
+   ]
+  },
+  "byopure-whey-world-collection-900g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 179.9
+    }
+   ]
+  },
+  "byopure-whey-2w-isolado-conc": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 199.9
+    }
+   ]
+  },
+  "byopure-byobeef": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 189
+    }
+   ]
+  },
+  "byopure-byohydro-isolado-hidro": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 299.9
+    }
+   ]
+  },
+  "byopure-crazyness-whey-1-8kg": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 174
+    }
+   ]
+  },
+  "dux-nutrition-fresh-whey-900g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 319.9
+    }
+   ]
+  },
+  "dux-nutrition-whey-dux": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 249.9
+    }
+   ]
+  },
+  "nutra-gold-whey-3w-nutra-gold": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 189.9
+    }
+   ]
+  },
+  "dowmith-whey-concentrado": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 129.9
+    }
+   ]
+  },
+  "dux-nutrition-fresh-whey-450g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 199
+    }
+   ]
+  },
+  "nutra-gold-whey-3w-grego": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 219.9
+    }
+   ]
+  },
+  "dux-nutrition-body-collagen-protein": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 179
+    }
+   ]
+  },
+  "byopure-creatina-pura-345g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 79.9
+    }
+   ]
+  },
+  "byopure-creatina-pura-210g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 49.9
+    }
+   ]
+  },
+  "byopure-creatina-pura-510g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 109.9
+    }
+   ]
+  },
+  "byopure-creatina-c-sabor-315g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 85
+    }
+   ]
+  },
+  "dux-nutrition-creatina-pura-300g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 89
+    }
+   ]
+  },
+  "byopure-byo-blast-150g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 80,
+     "sabor": "Lemon Citrus"
+    }
+   ]
+  },
+  "byopure-crazyness-pre-200g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 98,
+     "sabor": "Shadow Elixir"
+    },
+    {
+     "tem": true,
+     "preco": 98,
+     "sabor": "Sweet Blood"
+    }
+   ]
+  },
+  "byopure-crazybull-pre-300g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 95,
+     "sabor": "Energético"
+    }
+   ]
+  },
+  "nutra-gold-blast-night-300g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 85
+    }
+   ]
+  },
+  "nyer-nutrition-dark-pump-pre-treino": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 89
+    }
+   ]
+  },
+  "byopure-cyclope-fury-420g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 145
+    }
+   ]
+  },
+  "byopure-magic-owl-300g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 89
+    }
+   ]
+  },
+  "byopure-testo-boost-120cps": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 65
+    }
+   ]
+  },
+  "nutra-gold-blast-day-300g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 89
+    }
+   ]
+  },
+  "darkness-evora-pw-300g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 119.9
+    }
+   ]
+  },
+  "nyer-nutrition-brutal-termogenico": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 69.9
+    }
+   ]
+  },
+  "byopure-byo-hot-60cps": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 79
+    }
+   ]
+  },
+  "byopure-byo-sek-300g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 79,
+     "sabor": "Limão com hibisco"
+    }
+   ]
+  },
+  "byopure-crazyness-lipo-z-60cps": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 89
+    }
+   ]
+  },
+  "byopure-cafeina-60cps": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 33.9
+    }
+   ]
+  },
+  "byopure-byocoffe-300g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 119.9,
+     "sabor": "Choconilha"
+    },
+    {
+     "tem": true,
+     "preco": 119.9,
+     "sabor": "Original"
+    }
+   ]
+  },
+  "caffeine-army-super-coffee-220g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 149.9,
+     "sabor": "Creme de avelã"
+    },
+    {
+     "tem": true,
+     "preco": 149.9,
+     "sabor": "Língua de gato"
+    }
+   ]
+  },
+  "caffeine-army-super-coffee-380g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 209.9,
+     "sabor": "Lajotinha"
+    }
+   ]
+  },
+  "sudract-hydramaxi-sache": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 3.5,
+     "sabor": "Limão",
+     "vence_em": "2027-01-31"
+    }
+   ]
+  },
+  "sudract-energy-pro-gel": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 5.2,
+     "sabor": "Limão",
+     "vence_em": "2027-01-31"
+    },
+    {
+     "tem": true,
+     "preco": 5.2,
+     "sabor": "Morango com maracujá"
+    }
+   ]
+  },
+  "byopure-salt-caps-60cps": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 39.2
+    }
+   ]
+  },
+  "byopure-byo-hidrat-720g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 65,
+     "sabor": "Laranja com morango"
+    },
+    {
+     "tem": true,
+     "preco": 65,
+     "sabor": "Limão"
+    }
+   ]
+  },
+  "z2-gel-z2-40g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 13,
+     "sabor": "Freezing Cola (com cafeína)"
+    },
+    {
+     "tem": true,
+     "preco": 11,
+     "sabor": "Pink Lemonade"
+    },
+    {
+     "tem": true,
+     "preco": 11,
+     "sabor": "Pitaya"
+    },
+    {
+     "tem": true,
+     "preco": 11,
+     "sabor": "Tropical Fruit"
+    }
+   ]
+  },
+  "probiotica-carb-up-gel-black": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 5.8
+    }
+   ]
+  },
+  "dobro-carbs-gel": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 9.8,
+     "sabor": "Jabuticaba"
+    },
+    {
+     "tem": true,
+     "preco": 9.8,
+     "sabor": "Maracujá"
+    },
+    {
+     "tem": true,
+     "preco": 9.8,
+     "sabor": "Neutro Fresh"
+    },
+    {
+     "tem": true,
+     "preco": 9.8,
+     "sabor": "Tropical (com cafeína)"
+    }
+   ]
+  },
+  "byopure-saches": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 7,
+     "sabor": "ByoBeef maracujá"
+    },
+    {
+     "tem": true,
+     "preco": 7,
+     "sabor": "Whey 2W chocolate branco"
+    },
+    {
+     "tem": false,
+     "preco": 7,
+     "sabor": "ByoCoffee"
+    },
+    {
+     "tem": false,
+     "preco": 7,
+     "sabor": "ByoHydro"
+    }
+   ]
+  },
+  "sudract-energy-gel-black": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 5.8
+    }
+   ]
+  },
+  "sudract-carbo-ultra-gel": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 11.9
+    }
+   ]
+  },
+  "sudract-isotonic-drink-pro": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 44
+    }
+   ]
+  },
+  "z2-saltz-sache-15g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 6.9
+    }
+   ]
+  },
+  "body-action-energel-black-30g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 3.5
+    }
+   ]
+  },
+  "dobro-bt-gel-nitrato-30g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 12
+    }
+   ]
+  },
+  "dobro-bt-gel-nitrato-30g-com-cafeina": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 13
+    }
+   ]
+  },
+  "byopure-beta-alanina-150g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 65
+    }
+   ]
+  },
+  "byopure-arginina-150g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 59
+    }
+   ]
+  },
+  "byopure-glutamina-300g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 79
+    }
+   ]
+  },
+  "byopure-magnesio-inositol": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 99,
+     "sabor": "Maracujá"
+    }
+   ]
+  },
+  "byopure-byovit-60cps": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 44.9
+    }
+   ]
+  },
+  "byopure-tetra-magnesio-60cps": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 69
+    }
+   ]
+  },
+  "byopure-vitamina-c-60cps": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 39
+    }
+   ]
+  },
+  "byopure-vitamina-d-60cps": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 39
+    }
+   ]
+  },
+  "dowmith-omega-3-concentrado": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 129
+    }
+   ]
+  },
+  "newnutrition-psyllium-216g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 59
+    }
+   ]
+  },
+  "nutra-gold-melatonina-30ml": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 45
+    }
+   ]
+  },
+  "nutrition-propolis-60cps": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 39.9
+    }
+   ]
+  },
+  "nutrition-b-complex-60cps": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 43
+    }
+   ]
+  },
+  "nutrition-nac-60cps": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 45
+    }
+   ]
+  },
+  "byopure-coenzyme-q10-60cps": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 86
+    }
+   ]
+  },
+  "byopure-collagen-type-ii-msm": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 69
+    }
+   ]
+  },
+  "dux-nutrition-omega-3-fish-oil": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 109.9
+    }
+   ]
+  },
+  "body-action-colageno-hidrolisado": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 79
+    }
+   ]
+  },
+  "venom-labs-colageno-venom": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 84.9
+    }
+   ]
+  },
+  "nutrition-k2-d3-30cps": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 35
+    }
+   ]
+  },
+  "nutrition-picolinato-de-cromo": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 39
+    }
+   ]
+  },
+  "nutrition-joints-60cps": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 65
+    }
+   ]
+  },
+  "byopure-palatinose-300g": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 69
+    }
+   ]
+  },
+  "dowmith-mammut-mass-3kg": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 114.9,
+     "sabor": "Chocolate"
+    },
+    {
+     "tem": true,
+     "preco": 114.9,
+     "sabor": "Morango"
+    }
+   ]
+  },
+  "newnutrition-maltodextrina-1kg": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 45
+    }
+   ]
+  },
+  "body-action-dextrose-1kg": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 45
+    }
+   ]
+  },
+  "dowmith-pasta-nutz-300g": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 49.9
+    }
+   ]
+  },
+  "integralmedica-protein-crisp": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 9.9
+    }
+   ]
+  },
+  "nf-suplementos-coqueteleira-nf": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 15
+    }
+   ]
+  },
+  "nf-suplementos-camiseta-dry-fit-nf": {
+   "tem": true,
+   "itens": [
+    {
+     "tem": true,
+     "preco": 29.9,
+     "sabor": "Tamanho GG"
+    },
+    {
+     "tem": true,
+     "preco": 29.9,
+     "sabor": "Tamanho M"
+    },
+    {
+     "tem": true,
+     "preco": 29.9,
+     "sabor": "Tamanho P"
+    }
+   ]
+  },
+  "integralmedica-coqueteleira": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 20
+    }
+   ]
+  },
+  "integralmedica-galao-2-2l": {
+   "tem": false,
+   "itens": [
+    {
+     "tem": false,
+     "preco": 25
+    }
+   ]
+  }
+ }
+}
