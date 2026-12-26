@@ -318,3 +318,8 @@ button.enviar{width:100%;border:0}.enviar.azul{background:#0024FF}.enviar{margin
 .rot-n td+td,.rot-n th+td,.rot-n thead th{text-align:right;padding-left:10px;font-weight:400}.rot-n thead th{font-weight:800}.rot-n tbody th{font-weight:700}.rot-n .f th{font-weight:400;padding-left:14px}.rot-n .vd{font-size:12px;margin-top:5px}
 .ficha .alerg{margin-top:9px;font-size:13.5px}.ficha .fonte{margin-top:7px;font-size:12.5px;color:#4A5474}.ficha .aviso{background:#FFF9DB;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.4;margin:0 0 6px}
 #pop-preco s{font-size:15px;font-weight:500;color:#5A6485;margin-right:8px;letter-spacing:0}
+.popup .pedido-pe{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:stretch}.popup .pedido-pe .acao{min-width:0}
+.pop-tab{min-height:52px;border:1.5px solid #0024FF;border-radius:12px;background:#fff;color:#0024FF;font-weight:700;font-size:15px;line-height:1.15;padding:6px 8px}.pop-tab[aria-pressed=true]{background:#F0F3FF}
+.popup .tab>summary{display:none}.popup .tab:not([open]){display:none}.popup .por,.popup .avise{font-weight:700;line-height:1.15}
+@media(max-width:359px){.popup .pedido-pe{grid-template-columns:1fr}}
+.ficha.so-tab section,.ficha.so-tab .aviso{display:none}.popup .rot-n{max-width:none}

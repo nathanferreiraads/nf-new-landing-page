@@ -1,7 +1,7 @@
 {
  "_leia": "Retrato do estoque (contagem do Djalma, 25/12/2026), no MESMO formato que a funcao nf_catalogo do ERP devolve. Quando o ERP estiver no ar, api passa a /api/loja e este arquivo vira so a reserva.",
  "config": {
-  "api": null,
+  "api": "/api/loja",
   "gratisAcima": 5000,
   "taxa": null,
   "corte_leia": "T29: confirmar dias, corte e janela com o Djalma",

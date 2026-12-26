@@ -13,8 +13,17 @@ const vezes = new Map(); // freio simples por endereço: 6 pedidos a cada 10 min
 function passou(ip) { const t = Date.now(), v = (vezes.get(ip) || []).filter((x) => t - x < 6e5); if (vezes.size > 5000) for (const [k, l] of vezes) if (!l.some((x) => t - x < 6e5)) vezes.delete(k); vezes.set(ip, v); if (v.length >= 6) return true; v.push(t); return false; }
 const txt = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, n);
 
+// a empresa nasce quando o dono cria a conta no NF Finance; ate la o site segue com o retrato. Depois de achada, fica guardada.
+let achada = "";
+async function qualEmpresa() {
+  if (E("NF_ERP_EMPRESA")) return E("NF_ERP_EMPRESA"); if (achada) return achada;
+  try { const r = await rpc("nf_config?select=company_id&order=atualizado_em.asc&limit=2"); if (r.ok && Array.isArray(r.j) && r.j.length === 1) achada = String(r.j[0].company_id); } catch { /* sem empresa ainda */ }
+  return achada;
+}
+
 export default async (req, ctx) => {
-  const empresa = E("NF_ERP_EMPRESA"); if (!E("NF_ERP_URL") || !E("NF_ERP_CHAVE") || !empresa) return resp(503, { recado: "loja sem ligação com o estoque" });
+  if (!E("NF_ERP_URL") || !E("NF_ERP_CHAVE")) return resp(503, { recado: "loja sem ligação com o estoque" });
+  const empresa = await qualEmpresa(); if (!empresa) return resp(503, { recado: "loja sem ligação com o estoque" });
   if (req.method === "GET") {
     try {
       const [c, k] = await Promise.all([rpc("rpc/nf_catalogo", { p_company: empresa }), rpc(`nf_config?company_id=eq.${encodeURIComponent(empresa)}&select=frete_gratis_acima,taxa_entrega,entregas,feriados`)]);

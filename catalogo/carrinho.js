@@ -88,9 +88,10 @@
     var ids = []; ordem.forEach(function (k) { if (ids.indexOf(item[k].slug) < 0) ids.push(item[k].slug); });
     W.NF.checkout({ valor: s.t / 100, itens: s.n, ids: ids, nome: resumo() }, { nome: v("nome"), telefone: tel(), cidade: fora() ? "" : "Votuporanga" });
   }
+  var nPedido = "";   // o numero que o NF Finance devolveu para este pedido
   // endereço com a mensagem inteira, montado só na hora do clique; o código invisível do rastreio vai depois da 1a palavra
   function zap(numero) { var h = "", m = ""; try { h = decodeURIComponent($("enviar").getAttribute("href")); m = (h.match(/[\u200b\u200c\u2060]+/) || [""])[0]; } catch (e) {} return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensagem(numero).replace(/^(\S+)/, "$1" + m)); }
-  $("enviar").addEventListener("click", function (ev) { ev.preventDefault(); iniciou(); var u = zap(), j = W.open(u, "_blank"); if (j) { try { j.opener = null; } catch (e) {} } else W.location.href = u; });
+  $("enviar").addEventListener("click", function (ev) { ev.preventDefault(); iniciou(); var u = zap(nPedido), j = W.open(u, "_blank"); if (j) { try { j.opener = null; } catch (e) {} } else W.location.href = u; });
   // o botao de comprar, igual no cartao e no pop-up da ficha
   function acaoDe(id, pe) {
       var d = disp(id), n = prod[id].itens.reduce(function (t, k) { return t + (pedido[k] || 0); }, 0); pe.textContent = "";
@@ -118,13 +119,18 @@
     var p = prod[id], corpo = $("pop-ficha"), nd = disp(id).length, sab = p.itens.filter(function (k) { return item[k].tem && item[k].sabor; }).map(function (k) { return item[k].sabor; });
     fichaDe = id; $("t-pop").textContent = p.nome; $("pop-img").src = p.img; $("pop-preco").textContent = brl(p.preco); if (p.de) $("pop-preco").insertBefore(el("s", "", brl(p.de)), $("pop-preco").firstChild); $("pop-info").textContent = !nd ? "Esgotado no momento" : sab.length ? sab.join(", ") : "Pronta entrega";
     acaoDe(id, $("pop-acao")); corpo.textContent = "Carregando...";
-    var por = function (h) { if (fichaDe !== id) return; corpo.innerHTML = h; };
+    var por = function (h) { if (fichaDe !== id) return; corpo.innerHTML = h; rotTab(false); };
     if (guardadas[id]) por(guardadas[id]);
     else fetch(href).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { var f = new DOMParser().parseFromString(t, "text/html").getElementById("ficha-texto"); if (!f) throw 0; f.removeAttribute("id"); guardadas[id] = f.outerHTML; por(guardadas[id]); }).catch(function () { W.location.href = href; });
     abrirDlg("pop"); $("pop").querySelector(".pedido-corpo").scrollTop = 0;
     try { W.history.pushState({ nfFicha: 1 }, ""); } catch (e) {}
     if (W.NF && W.NF.evento) W.NF.evento("ViewContent", "view_item", { content_name: p.nome, content_type: "product", content_ids: [id], value: p.preco / 100 });
   }
+  // a tabela fica a um toque: botao fixo no pe do pop-up, do lado do adicionar. Toca de novo e volta para os beneficios.
+  function rotTab(vendo) { $("pop-tab").textContent = vendo ? "Ver benefícios" : "Ver tabela nutricional"; $("pop-tab").setAttribute("aria-pressed", String(vendo)); }
+  $("pop-tab").onclick = function () {
+    var d = $("pop-ficha").querySelector(".tab"), caixa = $("pop").querySelector(".pedido-corpo"); if (!d) return; d.open = !d.open; rotTab(d.open); d.parentNode.classList.toggle("so-tab", d.open); caixa.scrollTop = 0;
+  };
   D.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest(".p a[href^='/catalogo/']"); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
     ev.preventDefault(); abrirFicha(a.closest(".p").getAttribute("data-id"), a.getAttribute("href"));
@@ -145,10 +151,11 @@
   $("conferir").onclick = function () {
     tentou = true; pintarEnvio(); var e = erros(); if (e.length) { var c = $("cx-" + e[0][0]); c.scrollIntoView({ block: "center" }); var i = c.querySelector("input"); if (i) i.focus({ preventScroll: true }); return; }
     iniciou(); if (!C.api) return; var b = $("conferir"), t = b.textContent; b.disabled = true; b.textContent = "Enviando...";
-    var ir = function (n) { b.disabled = false; b.textContent = t; W.location.href = zap(n); };
+    // pelo mesmo link de sempre: assim o clique no WhatsApp continua sendo contado e o lead nasce com a origem
+    var ir = function (n) { b.disabled = false; b.textContent = t; nPedido = n || ""; $("enviar").setAttribute("data-produto", resumo()); $("enviar").click(); };
     var f = forma(), corpo = { chave: ns, canal: "site", cliente: { nome: v("nome"), telefone: tel() }, entrega: { tipo: "entrega", cidade: fora() ? "outra" : "Votuporanga", rua: v("rua"), numero: v("numero"), bairro: v("bairro"), referencia: v("ref"), previsao: (prox() || {}).dia }, pagamento: { forma: f, quando: f === "pix" || f === "link" ? "antes" : "na_entrega", troco: v("troco") }, observacao: $("obs").value, itens: ordem.map(function (k) { return { id: item[k].id, quantidade: pedido[k] }; }) };
     fetch(C.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
-      .then(function (r) { if (r.s === 200) return ir(r.j.numero); if (r.s === 409) { b.disabled = false; b.textContent = t; $("e-geral").textContent = r.j.recado; return atualizar(); } ir(); }).catch(function () { ir(); });
+      .then(function (r) { if (r.s === 200) return ir(r.j.numero); if (r.s === 409) { b.disabled = false; b.textContent = t; return Promise.resolve(atualizar()).then(function () { $("e-geral").textContent = r.j.recado + " Confira o pedido e envie de novo."; }); } ir(); }).catch(function () { ir(); });
   };
   function atualizar() { if (!C.api) return; return fetch(C.api).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j) return; carregar(j.produtos); if (j.config) Object.keys(j.config).forEach(function (k) { C[k] = j.config[k]; }); ordem = ordem.filter(function (k) { if (item[k] && item[k].tem) return true; delete pedido[k]; return false; }); guardar(); pintar(); }).catch(function () {}); }
 

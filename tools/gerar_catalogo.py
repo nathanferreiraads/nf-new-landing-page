@@ -58,7 +58,7 @@ def card(p, destaque=False, sab=False, cls=""):
     ficha = p["id"] not in SEM_FICHA; cl = "p-img" + (" p-img2" if p.get("img2") else "")
     abre, fecha = ('<a class="%s" href="/catalogo/%s/" tabindex="-1" aria-hidden="true">' % (cl, p["id"]), "</a>") if ficha else ('<div class="%s">' % cl, "</div>")
     nome = '<a href="/catalogo/%s/">%s</a>' % (p["id"], esc(p["nome"])) if ficha else esc(p["nome"])
-    ver = '<a class="p-ver" href="/catalogo/%s/" aria-label="Ver a ficha: %s">Ver ficha</a>' % (p["id"], esc(p["falado"])) if ficha else ""
+    ver = '<a class="p-ver" href="/catalogo/%s/" aria-label="Tabela e benefícios: %s">Tabela e benefícios</a>' % (p["id"], esc(p["falado"])) if ficha else ""
     return f'''<article class="p{' p-destaque' if destaque else ''}{(' ' + cls) if cls else ''}{'' if tem else ' esgotado'}" data-id="{esc(p['id'])}" data-nome="{esc(p['falado'])}" data-preco="{c}"{de} data-busca="{esc((p['marca'] + ' ' + p['nome'] + ' ' + p['falado'] + ' ' + p['desc']).lower())}">
 {abre}{selo}<img src="i/{esc(p['id'])}-p.webp" alt="{esc(p['falado'])}" loading="lazy" decoding="async" width="300" height="300">{('<img src="%s" alt="" loading="lazy" decoding="async" width="300" height="300">' % esc(p['img2'])) if p.get('img2') else ''}{fecha}
 <div class="p-txt">
@@ -241,7 +241,7 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <aside class="pedido popup" id="pop" role="dialog" aria-modal="true" aria-labelledby="t-pop" hidden>
 <header class="pedido-h"><h2 id="t-pop"></h2><button type="button" class="fechar" aria-label="Fechar a ficha">×</button></header>
 <div class="pedido-corpo"><div class="pop-topo"><span class="pop-img"><img id="pop-img" alt="" width="92" height="92" src="logo-nf.svg"></span><div><strong id="pop-preco"></strong><p id="pop-info"></p></div></div><div id="pop-ficha" aria-live="polite"></div></div>
-<footer class="pedido-pe"><div class="acao" id="pop-acao"></div></footer></aside>
+<footer class="pedido-pe"><button type="button" class="pop-tab" id="pop-tab">Ver tabela nutricional</button><div class="acao" id="pop-acao"></div></footer></aside>
 
 <script type="application/json" id="loja">{json.dumps(dict(config={k: v for k, v in LOJA["config"].items() if k != "corte_leia"}, produtos=EST), ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>
 <script src="entrega.js" defer></script>
