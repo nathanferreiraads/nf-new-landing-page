@@ -13,11 +13,12 @@ const vezes = new Map(); // freio simples por endereço: 6 pedidos a cada 10 min
 function passou(ip) { const t = Date.now(), v = (vezes.get(ip) || []).filter((x) => t - x < 6e5); if (vezes.size > 5000) for (const [k, l] of vezes) if (!l.some((x) => t - x < 6e5)) vezes.delete(k); vezes.set(ip, v); if (v.length >= 6) return true; v.push(t); return false; }
 const txt = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, n);
 
-// a empresa nasce quando o dono cria a conta no NF Finance; ate la o site segue com o retrato. Depois de achada, fica guardada.
+// a loja do site e a primeira empresa, gravada pelo gatilho do banco (nf_abertura, que usuario nenhum le nem escreve).
+// Enquanto ela nao existe, 503 e o site segue com o retrato.
 let achada = "";
 async function qualEmpresa() {
   if (E("NF_ERP_EMPRESA")) return E("NF_ERP_EMPRESA"); if (achada) return achada;
-  try { const r = await rpc("nf_config?select=company_id&order=atualizado_em.asc&limit=2"); if (r.ok && Array.isArray(r.j) && r.j.length === 1) achada = String(r.j[0].company_id); } catch { /* sem empresa ainda */ }
+  try { const r = await rpc("nf_abertura?select=company_id&limit=1"); if (r.ok && Array.isArray(r.j) && r.j[0]?.company_id) achada = String(r.j[0].company_id); } catch { /* sem empresa ainda */ }
   return achada;
 }
 
