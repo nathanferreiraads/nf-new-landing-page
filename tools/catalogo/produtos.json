@@ -33,7 +33,7 @@
      "falado": "Whey 2W Isolado+Conc. Byopure",
      "desc": "Pote 900g · C/ Enzima Lactase p/ Intolerantes",
      "preco": "199,90",
-     "de": "229,90",
+     "de": null,
      "img": "mockups/whey-2w-byopure.png"
     },
     {
@@ -397,7 +397,7 @@
      "marca": "Caffeine Army",
      "nome": "SUPER COFFEE 220G",
      "falado": "SuperCoffee 220g Caffeine Army",
-     "desc": "Pote 220g · Chocolate",
+     "desc": "Pote 220g · Creme de avelã ou língua de gato",
      "preco": "149,90",
      "de": null,
      "img": "mockups/supercoffe-220g.png",
@@ -632,10 +632,10 @@
    "itens": [
     {
      "id": "byopure-magnesio-inositol",
-     "marca": "Byopure",
+     "marca": "Body Action",
      "nome": "MAGNÉSIO INOSITOL",
-     "falado": "Magnésio Inositol Byopure",
-     "desc": "Em pó · sabor no WhatsApp",
+     "falado": "Magnésio Inositol Body Action",
+     "desc": "Em pó · 44 doses",
      "preco": "99,00",
      "de": null,
      "img": "mockups/magnesio-inositol-bodyaction.jpg",
@@ -968,49 +968,55 @@
   "texto": "O que está na loja agora. Pediu até as 14h, chega hoje em Votuporanga. Entrega grátis a partir de R$ 50.",
   "banners": [
    {
-    "img": "mockups/az-pre.jpg",
+    "img": "mockups/b-pre",
     "selo": "Pronta entrega",
     "t": "Energia para treinar",
     "p": "80,00",
     "sub": "Crazybull, Crazyness e Byo Blast.",
     "href": "#pre-treino",
-    "cta": "Ver pré-treinos"
+    "cta": "Ver pré-treinos",
+    "alt": "Potes de Crazyness, Crazybull e Byo Blast sobre anilhas azul e amarela"
    },
    {
-    "img": "mockups/az-massa.jpg",
+    "img": "mockups/b-massa",
     "selo": "Pronta entrega",
     "t": "Força e ganho de massa",
     "p": "79,90",
     "sub": "Creatina Byopure 345 g e Mammut 3 kg.",
     "href": "#creatina",
-    "cta": "Ver creatinas"
+    "cta": "Ver creatinas",
+    "alt": "Mammut 3 kg e Creatina Byopure 345 g sobre blocos de concreto, com parede azul ao sol"
    },
    {
-    "img": "mockups/az-cafe.jpg",
+    "img": "mockups/b-cafe",
     "selo": "Pronta entrega",
     "t": "Café que dá energia",
     "p": "119,90",
     "sub": "ByoCoffee e Super Coffee.",
     "href": "#cafe",
-    "cta": "Ver cafés"
+    "cta": "Ver cafés",
+    "alt": "ByoCoffee e Super Coffee na bancada da cozinha, com uma caneca azul de café",
+    "claro": true
    },
    {
-    "img": "mockups/az-termo.jpg",
+    "img": "mockups/b-termo",
     "selo": "Pronta entrega",
     "t": "Termogênicos",
     "p": "79,00",
     "sub": "Byo Hot e Lipo Z, 60 cápsulas.",
     "href": "#termogenicos",
-    "cta": "Ver termogênicos"
+    "cta": "Ver termogênicos",
+    "alt": "Lipo Z e Byo Hot num armário azul de vestiário, com toalhas e corda amarela"
    },
    {
-    "img": "mockups/az-geis.jpg",
+    "img": "mockups/b-geis",
     "selo": "Pronta entrega",
     "t": "Géis para treino e prova",
     "p": "9,80",
     "sub": "Carbs Gel Dobro e Gel Z2.",
     "href": "#endurance",
-    "cta": "Ver géis"
+    "cta": "Ver géis",
+    "alt": "Géis Z2 e caixa de Carbs Dobro numa pista de corrida azul"
    }
   ],
   "produtos": [

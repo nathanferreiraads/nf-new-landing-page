@@ -65,7 +65,7 @@ def card(p, destaque=False, sab=False, cls=""):
 <div class="p-txt">
 <p class="p-marca">{esc(p['marca'])}</p>
 <h3 class="p-nome">{nome}</h3>
-<p class="p-desc">{esc(p['desc'])}</p>{('<p class="p-sabor">' + esc(sabs[0] if len(sabs) == 1 else "%d sabores" % len(sabs)) + '</p>') if sabs else ''}
+<p class="p-desc">{esc(p['desc'])}</p>{('<p class="p-sabor">' + esc(sabs[0] if len(sabs) == 1 else "%d %s" % (len(sabs), "tamanhos" if all(x.startswith("Tamanho") for x in sabs) else "sabores")) + '</p>') if sabs else ''}
 </div>
 <div class="p-pe">
 <p class="p-preco">{preco}</p>
@@ -78,8 +78,12 @@ def pagina():
         '<a href="#%s" class="chip">%s</a>' % (c["id"], esc(c["titulo"])) for c in D["categorias"])
     def ban(i, b):
         r, ct = b["p"].split(",")
-        return f'''<a class="bn" href="{esc(b['href'])}"><img src="{esc(b['img'])}" alt="" width="1000" height="1000"{'' if i == 0 else ' loading="lazy"'} decoding="async">
-<span class="bn-t"><span class="bn-selo">{esc(b['selo'])}</span><span class="bn-h">{esc(b['t'])}</span><span class="bn-s">{b['sub']}</span><span class="bn-p"><em>a partir de</em> R$ {r},{ct}</span><span class="bn-cta">{esc(b['cta'])}</span></span></a>'''
+        # a foto e inteira no celular e recortada no computador; o titulo entra por cima dela (a cena ja vem com o terco de cima vazio)
+        f = esc(b["img"]); prim = i == 0
+        return f'''<a class="bn{' bn-claro' if b.get('claro') else ''}" href="{esc(b['href'])}">
+<picture><source media="(min-width:760px)" srcset="{f}-pc.webp" width="1120" height="933"><img src="{f}-m.webp" srcset="{f}-m.webp 720w, {f}.webp 1080w" sizes="94vw" width="1080" height="1350" alt="{esc(b['alt'])}"{' fetchpriority="high"' if prim else ' loading="lazy"'} decoding="async"></picture>
+<span class="bn-t"><span class="bn-selo">{esc(b['selo'])}</span><span class="bn-h">{esc(b['t'])}</span><span class="bn-s">{b['sub']}</span></span>
+<span class="bn-pe"><span class="bn-p"><em>a partir de</em> R$ {r},{ct}</span><span class="bn-cta">{esc(b['cta'])}</span></span></a>'''
     banners = "".join(ban(i, b) for i, b in enumerate(DEST["banners"]))
     dest_html = "".join(card(POR_ID[i], False, CAT_SAB[i]) for i in DEST["produtos"])
     secoes = ""

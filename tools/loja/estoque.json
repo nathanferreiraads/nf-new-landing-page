@@ -469,7 +469,8 @@
    "itens": [
     {
      "tem": true,
-     "preco": 5.8
+     "preco": 5.8,
+     "sabor": "Guaraná com açaí"
     }
    ]
   },

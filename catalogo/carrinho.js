@@ -101,12 +101,14 @@
   // endereço com a mensagem inteira, montado só na hora do clique; o código invisível do rastreio vai depois da 1a palavra
   function zap(numero) { var h = "", m = ""; try { h = decodeURIComponent($("enviar").getAttribute("href")); m = (h.match(/[\u200b\u200c\u2060]+/) || [""])[0]; } catch (e) {} return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensagem(numero).replace(/^(\S+)/, "$1" + m)); }
   $("enviar").addEventListener("click", function (ev) { ev.preventDefault(); iniciou(); var u = zap(nPedido), j = W.open(u, "_blank"); if (j) { try { j.opener = null; } catch (e) {} } else W.location.href = u; });
+  // camiseta tem tamanho, o resto tem sabor
+  function tipo(id) { return prod[id].itens.every(function (k) { return /^Tamanho/.test(item[k].sabor || ""); }) ? "tamanho" : "sabor"; }
   // o botao de comprar, igual no cartao e no pop-up da ficha
   function acaoDe(id, pe) {
       var d = disp(id), n = prod[id].itens.reduce(function (t, k) { return t + (pedido[k] || 0); }, 0); pe.textContent = "";
       if (!d.length) { var w = el("a", "avise", "Me avise quando chegar"); w.target = "_blank"; w.rel = "noopener"; w.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent("Olá! Me avisa quando chegar: " + prod[id].nome + "?"); w.setAttribute("data-produto", "avise: " + prod[id].nome.slice(0, 80)); pe.appendChild(w); }
       else if (d.length === 1 && n) pe.appendChild(botoes(d[0]));
-      else { var b = el("button", "por" + (n ? " tem" : ""), d.length === 1 ? "Adicionar" : n ? n + " no pedido · sabores" : "Escolher sabor"); b.type = "button"; b.setAttribute("aria-label", b.textContent + ": " + prod[id].nome); b.onclick = d.length === 1 ? function () { mudar(d[0], 1); } : function () { abrirSabores(id); }; pe.appendChild(b); }
+      else { var b = el("button", "por" + (n ? " tem" : ""), d.length === 1 ? "Adicionar" : n ? n + " no pedido · " + tipo(id) + (tipo(id) === "sabor" ? "es" : "s") : "Escolher " + tipo(id)); b.type = "button"; b.setAttribute("aria-label", b.textContent + ": " + prod[id].nome); b.onclick = d.length === 1 ? function () { mudar(d[0], 1); } : function () { abrirSabores(id); }; pe.appendChild(b); }
   }
   function pintar() {
     var s = contar(), f = frete(s.t);
@@ -121,7 +123,8 @@
 
   // ---- sabores ----
   var saborDe = null, antes = null;
-  function listarSabores() { var p = prod[saborDe], ul = $("sab-lista"); $("t-sabores").textContent = p.nome; $("sab-img").src = p.img; ul.textContent = ""; p.itens.forEach(function (k) { var i = item[k], li = el("li", i.tem ? "" : "sem"), t = el("span", "sab-n", i.sabor || p.nome); li.appendChild(t); li.appendChild(el("span", "sab-p", i.tem ? brl(i.preco) + (i.vence ? " · vale até " + mes(i.vence) : "") : "Esgotado")); if (i.tem) li.appendChild(botoes(k)); ul.appendChild(li); }); }
+  var TAM = ["PP", "P", "M", "G", "GG", "XG"];
+  function listarSabores() { var p = prod[saborDe], ul = $("sab-lista"), t0 = function (k) { return TAM.indexOf((item[k].sabor || "").replace("Tamanho ", "")); }; if (tipo(saborDe) === "tamanho") p.itens.sort(function (a, b) { return t0(a) - t0(b); }); $("t-sabores").textContent = p.nome; $("sab-img").src = p.img; ul.textContent = ""; p.itens.forEach(function (k) { var i = item[k], li = el("li", i.tem ? "" : "sem"), t = el("span", "sab-n", i.sabor || p.nome); li.appendChild(t); li.appendChild(el("span", "sab-p", i.tem ? brl(i.preco) + (i.vence ? " · vale até " + mes(i.vence) : "") : "Esgotado")); if (i.tem) li.appendChild(botoes(k)); ul.appendChild(li); }); }
   // ---- pop-up da ficha: o texto mora na pagina do produto; o catalogo so busca quando a pessoa abre, e guarda ----
   var fichaDe = null, guardadas = {};
   function abrirFicha(id, href) {
