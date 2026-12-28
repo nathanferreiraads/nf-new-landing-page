@@ -272,7 +272,7 @@ body.buscando .ofertas{display:none}
 .topo{background:rgba(255,255,255,.96);color:var(--preto);border-bottom:1px solid #E0E5F5}
 .marca img{height:46px;background:#0024FF;border-radius:10px;padding:5px 8px}
 .marca span{color:#3D4768;border-color:#D5DCF3}
-.header-wa{border-color:#0024FF;color:#0024FF}.header-wa:hover{background:#0024FF;color:#fff}
+.header-wa{border-color:var(--verde);background:var(--verde);color:#fff}.header-wa:hover{background:#0E7A40;color:#fff}
 .tira{color:var(--preto)}
 .abre{background:#F5F7FE;color:var(--preto);border-top:1px solid #E0E5F5}
 .abre h1{color:var(--preto)}.abre h1 span,.abre-p,.passos li{color:#3D4768}
@@ -308,6 +308,10 @@ body.buscando .ofertas{display:none}
 .opcao:has(input:checked){border-color:#0024FF;background:#F5F7FE}
 .erro{display:block;color:#B42318;font-size:13px;font-weight:600}
 .erro:not(:empty){margin-top:4px}
+.dica{display:block;margin:5px 0 0;color:#5A6485;font-size:13px;line-height:1.35}.dica.end{margin:4px 0 8px}.dica.end b{color:var(--preto)}
+.duvida{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#0E7A40;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}.duvida svg{width:19px;height:19px;flex:none}
+#pop-duvida{margin:3px 0 -9px}#duvida-pedido{text-align:center}
+.feito{margin:6px 0 0;font:800 21px/1.2 var(--texto);letter-spacing:-.01em;text-wrap:balance}#passo3 .p-desc{margin:10px 0 14px;font-size:15px;line-height:1.45}
 .ruim input:not([type=radio]),.ruim .opcao{border-color:#B42318}
 .quando{margin:0 0 14px;background:#F5F7FE;border-left:4px solid #0024FF;border-radius:0 10px 10px 0;padding:10px 12px;font-weight:600;font-size:15px}
 .gratis{background:#F5F7FE;border-radius:12px;padding:11px 12px;margin:4px 0 12px}
@@ -1599,7 +1603,7 @@ body.buscando .ofertas{display:none}
 <p>Loja de suplementos em Votuporanga-SP. Entrega na cidade, grátis a partir de R$ 50.<br>
 Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href="https://wa.me/5517997587526" target="_blank" rel="noopener">(17) 99758-7526</a> · <a href="https://www.instagram.com/_nfsuplementos" target="_blank" rel="noopener">@_nfsuplementos</a></p>
 <p class="rodape-nav"><a href="/">Início</a><a href="/blog/">Blog</a><a href="/#perguntas">Perguntas frequentes</a></p>
-<p class="rodape-obs">Preços atualizados em 27 de dezembro de 2026, sujeitos à disponibilidade. Suplementos não são medicamentos e não substituem uma alimentação equilibrada.</p>
+<p class="rodape-obs">Preços atualizados em 28 de dezembro de 2026, sujeitos à disponibilidade. Suplementos não são medicamentos e não substituem uma alimentação equilibrada.</p>
 <p class="rodape-feito">Site desenvolvido por <a href="https://nfperformance.com.br/" target="_blank" rel="noopener">NF Performance</a>, agência de tráfego pago.</p>
 </footer>
 
@@ -1620,29 +1624,33 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <div id="passo2" hidden>
 <p class="quando" id="quando"></p>
 <label class="campo" id="cx-nome"><span>Nome</span><input id="f-nome" autocomplete="name" maxlength="80"><small class="erro" id="e-nome" role="alert"></small></label>
-<label class="campo" id="cx-tel"><span>WhatsApp com DDD</span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(17) 99999-9999"><small class="erro" id="e-tel" role="alert"></small></label>
+<label class="campo" id="cx-tel"><span>WhatsApp com DDD</span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(17) 99999-9999" aria-describedby="d-tel"><small class="erro" id="e-tel" role="alert"></small><small class="dica" id="d-tel">Se você parar no meio, a gente pode te chamar por aqui para ajudar.</small></label>
 <label class="campo"><span>Onde entregar</span><select id="f-cidade"><option value="votu">Votuporanga</option><option value="outra">Outra cidade da região</option></select></label>
-<div class="dupla"><label class="campo" id="cx-rua"><span>Rua</span><input id="f-rua" autocomplete="address-line1" maxlength="120"><small class="erro" id="e-rua" role="alert"></small></label>
-<label class="campo curto" id="cx-numero"><span>Número</span><input id="f-numero" maxlength="12"><small class="erro" id="e-numero" role="alert"></small></label></div>
-<label class="campo" id="cx-bairro"><span id="rot-bairro">Bairro</span><input id="f-bairro" maxlength="80"><small class="erro" id="e-bairro" role="alert"></small></label>
-<label class="campo"><span>Complemento ou referência (opcional)</span><input id="f-ref" maxlength="120"></label>
+<div role="group" aria-labelledby="r-end"><p class="dica end" id="r-end"><b>Endereço</b> (opcional: se preferir, passe no WhatsApp)</p>
+<div class="dupla"><label class="campo"><span>Rua</span><input id="f-rua" autocomplete="address-line1" maxlength="120"></label>
+<label class="campo"><span>Número</span><input id="f-numero" maxlength="12"></label></div>
+<label class="campo"><span id="rot-bairro">Bairro</span><input id="f-bairro" maxlength="80"></label>
+<label class="campo"><span>Complemento ou referência</span><input id="f-ref" maxlength="120"></label></div>
 <fieldset class="campo" id="cx-forma"><legend>Como você vai pagar?</legend><label class="opcao"><input type="radio" name="forma" value="pix"><span>Pix</span></label><label class="opcao"><input type="radio" name="forma" value="cartao"><span>Cartão na entrega</span></label><label class="opcao"><input type="radio" name="forma" value="link"><span>Link de pagamento</span></label><label class="opcao"><input type="radio" name="forma" value="dinheiro"><span>Dinheiro na entrega</span></label><small class="erro" id="e-forma" role="alert"></small></fieldset>
 <label class="campo" id="cx-troco" hidden><span>Troco para quanto? (opcional)</span><input id="f-troco" inputmode="decimal" maxlength="20" placeholder="Ex.: R$ 100"></label>
-<p class="p-desc">Usamos seus dados para montar o pedido e, de forma codificada, para medir os nossos anúncios.</p>
+<p class="p-desc">Usamos seus dados para montar o pedido, falar com você sobre ele e, de forma codificada, medir os nossos anúncios.</p>
 </div>
+<div id="passo3" hidden><p class="feito">Agora é só enviar a mensagem que abriu no WhatsApp.</p><p class="p-desc">Quando ela chegar, a gente confirma com você o pedido e a entrega. Não abriu ou fechou sem enviar? Toque no botão verde aqui embaixo.</p></div>
+<div id="duvida-pedido"></div>
 </div>
 <footer class="pedido-pe" id="pedido-pe" hidden>
 <small class="erro" id="e-geral" role="alert"></small>
 <div class="pe-linha"><p class="total"><span id="lin-frete"></span><strong id="total">R$ 0,00</strong></p>
 <button type="button" class="enviar azul" id="continuar">Continuar</button>
 <button type="button" class="enviar" id="conferir" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg><span>Enviar no WhatsApp</span></button>
-<a class="enviar" id="enviar" href="https://wa.me/5517997587526?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido%20pelo%20cat%C3%A1logo." target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg><span>Enviar no WhatsApp</span></a></div>
+<a class="enviar" id="enviar" href="https://wa.me/5517997587526?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido%20pelo%20cat%C3%A1logo." target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg><span>Enviar no WhatsApp</span></a>
+<button type="button" class="enviar" id="de-novo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg><span>Abrir o WhatsApp de novo</span></button></div>
 </footer>
 </aside>
 <aside class="pedido popup" id="pop" role="dialog" aria-modal="true" aria-labelledby="t-pop" hidden>
 <i class="alca" aria-hidden="true"></i><button type="button" class="fechar" aria-label="Fechar o produto">×</button>
 <div class="pedido-corpo"><div class="pop-foto"><img id="pop-img" alt="" width="440" height="440" src="logo-nf.svg"></div>
-<div class="pop-cab"><h2 id="t-pop"></h2><p class="pop-desc" id="pop-desc"></p><p class="pop-val"><span id="pop-preco"></span><span id="pop-info"></span></p></div>
+<div class="pop-cab"><h2 id="t-pop"></h2><p class="pop-desc" id="pop-desc"></p><p class="pop-val"><span id="pop-preco"></span><span id="pop-info"></span></p><div id="pop-duvida"></div></div>
 <div class="pop-sab" id="pop-sab" hidden><h3 id="t-sab">Escolha o sabor</h3><ul class="sab-lista" id="sab-lista"></ul></div>
 <div class="abas" id="abas"><button type="button" id="aba-b" aria-pressed="true">Benefícios</button><button type="button" id="aba-t" aria-pressed="false">Tabela nutricional</button></div>
 <div id="pop-ficha"></div></div>

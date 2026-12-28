@@ -33,7 +33,8 @@
   function precos() { cards.forEach(function (c) { porPreco(prod[c.getAttribute("data-id")], c.querySelector(".p-preco")); }); }
   function mes(d) { return d ? d.slice(5, 7) + "/" + d.slice(0, 4) : ""; }
 
-  var pedido = {}, ordem = [], passo = 1, tentou = false, ns = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  function chave() { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+  var pedido = {}, ordem = [], passo = 1, tentou = false, ns = chave();   // ns: a chave deste pedido. Enviou, o próximo é outro
   try { var sv = JSON.parse(W.localStorage.getItem(CHAVE) || "null"); if (sv && sv.itens) sv.itens.forEach(function (x) { if (item[x[0]] && item[x[0]].tem && x[1] > 0) { pedido[x[0]] = Math.min(50, x[1] | 0); ordem.push(x[0]); } }); if (sv && sv.obs) $("obs").value = String(sv.obs).slice(0, 200); } catch (e) {}
   var campos = ["nome", "tel", "cidade", "rua", "numero", "bairro", "ref", "troco"];
   try { var cl = JSON.parse(W.localStorage.getItem(CLI) || "null"); if (cl) campos.forEach(function (c) { if (cl[c] && c !== "troco") $("f-" + c).value = cl[c]; }); } catch (e) {}
@@ -80,19 +81,24 @@
   function v(c) { return $("f-" + c).value.replace(/\s+/g, " ").trim(); }
   function forma() { var r = D.querySelector("input[name=forma]:checked"); return r ? r.value : ""; }
   function tel() { var d = v("tel").replace(/\D/g, ""); if (d.length > 11 && d.indexOf("55") === 0) d = d.slice(2); return /^[1-9]\d9\d{8}$/.test(d) || /^[1-9]\d[2-9]\d{7}$/.test(d) ? d : ""; }
-  function erros() { var e = []; if (v("nome").length < 2) e.push(["nome", "Escreva o seu nome"]); if (!tel()) e.push(["tel", "Confira o WhatsApp com DDD"]); if (v("rua").length < 3) e.push(["rua", "Escreva a rua"]); if (!v("numero")) e.push(["numero", "Falta o número"]); if (fora() && v("bairro").length < 2) e.push(["bairro", "Escreva a cidade e o bairro"]); if (!forma()) e.push(["forma", "Escolha como vai pagar"]); return e; }
+  function erros() { var e = []; if (v("nome").length < 2) e.push(["nome", "Escreva o seu nome"]); if (!tel()) e.push(["tel", "Confira o WhatsApp com DDD"]); if (!forma()) e.push(["forma", "Escolha como vai pagar"]); return e; }
   function limpo(t) { return String(t).replace(/[^\S\n]+/g, " ").replace(/[\u2190-\u2BFF\uFE0F\u200D\uD800-\uDFFF®©™]/g, "").replace(/[*_~`]/g, "").trim(); }
-  function mensagem(numero) {
-    var s = contar(), f = frete(s.t), p = prox(), l = ["Olá! Quero fazer este pedido pelo catálogo" + (numero ? " (nº " + numero + ")" : "") + ":", ""];
+  // o endereço é opcional: sem a rua, a loja combina na conversa
+  function endereco() {
+    var rua = limpo(v("rua")), lugar = [limpo(v("bairro")), fora() ? (v("bairro") ? "" : "outra cidade da região") : "Votuporanga"].filter(Boolean).join(", ");
+    return rua.length < 3 ? "a combinar no WhatsApp (" + lugar + ")" : rua + ", " + (limpo(v("numero")) || "número a confirmar") + ", " + lugar;
+  }
+  function mensagem() {
+    var s = contar(), f = frete(s.t), p = prox(), l = ["Olá! Quero fazer este pedido pelo catálogo:", ""];
     ordem.forEach(function (k) { l.push("• *" + pedido[k] + "x " + limpo(nome(k)) + "*", "  " + brl(pedido[k] * item[k].preco) + (item[k].vence ? " (validade " + mes(item[k].vence) + ")" : "")); });
     l.push("", "Produtos: " + brl(s.t), "Entrega: " + f.txt, "*Total: " + brl(s.t + f.v) + (f.comb ? " + entrega" : "") + "*", "");
-    l.push("*Entrega:* " + (fora() ? "a combinar" : p ? p.texto : "a combinar"), "*Endereço:* " + limpo(v("rua")) + ", " + limpo(v("numero")) + (v("bairro") ? ", " + limpo(v("bairro")) : "") + (fora() ? "" : ", Votuporanga")); if (v("ref")) l.push("*Referência:* " + limpo(v("ref")));
+    l.push("*Entrega:* " + (fora() ? "a combinar" : p ? p.texto : "a combinar"), "*Endereço:* " + endereco()); if (v("ref")) l.push("*Referência:* " + limpo(v("ref")));
     var fm = C.formas.filter(function (x) { return x[0] === forma(); })[0]; l.push("*Pagamento:* " + (fm ? fm[1] : "") + (forma() === "dinheiro" && v("troco") ? ", troco para " + limpo(v("troco")) : ""));
     l.push("*Nome:* " + limpo(v("nome")), "*WhatsApp:* " + tel().replace(/^(\d\d)(\d{4,5})(\d{4})$/, "($1) $2-$3")); var o = limpo($("obs").value).trim(); if (o) l.push("*Observação:* " + o); return l.join("\n");
   }
   function resumo() { return ("pedido: " + ordem.map(function (k) { return pedido[k] + "x " + nome(k); }).join(" + ")).slice(0, 88); }
   function pintarEnvio() {
-    var a = $("enviar"), ok = passo === 2 && !erros().length && !C.api; a.hidden = !ok; $("conferir").hidden = passo !== 2 || ok; $("continuar").hidden = passo !== 1;
+    var a = $("enviar"), ok = passo === 2 && !erros().length && !C.api; a.hidden = !ok; $("conferir").hidden = passo !== 2 || ok; $("continuar").hidden = passo !== 1; $("de-novo").hidden = passo !== 3;
     D.querySelectorAll(".erro").forEach(function (x) { x.textContent = ""; }); D.querySelectorAll(".ruim").forEach(function (x) { x.classList.remove("ruim"); });
     if (tentou) erros().forEach(function (e) { $("e-" + e[0]).textContent = e[1]; $("cx-" + e[0]).classList.add("ruim"); });
     $("cx-troco").hidden = forma() !== "dinheiro"; $("rot-bairro").textContent = fora() ? "Cidade e bairro" : "Bairro";
@@ -107,10 +113,29 @@
     var ids = []; ordem.forEach(function (k) { if (ids.indexOf(item[k].slug) < 0) ids.push(item[k].slug); });
     W.NF.checkout({ valor: s.t / 100, itens: s.n, ids: ids, nome: resumo() }, { nome: v("nome"), telefone: tel(), cidade: fora() ? "" : "Votuporanga" });
   }
-  var nPedido = "";   // o numero que o NF Finance devolveu para este pedido
+  // pôs nome e WhatsApp: a loja fica sabendo se a pessoa parar no meio (o formulário avisa). Espera 3 s sem mexer; saiu da página, manda na hora
+  var relogio = 0, foi = "";
+  function itensDele() { return ordem.map(function (k) { return { id: item[k].id, quantidade: pedido[k] }; }); }
+  function salvarCarrinho() {
+    W.clearTimeout(relogio); relogio = 0; var m = [v("nome"), tel(), JSON.stringify(itensDele())].join("|");
+    if (!C.api || !ordem.length || v("nome").length < 2 || !tel() || m === foi || (passo !== 2 && !foi)) return; foi = m;
+    try { fetch(C.api, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ acao: "carrinho", chave: ns, cliente: { nome: v("nome"), telefone: tel() }, itens: itensDele() }) }).catch(function () {}); } catch (e) {}
+  }
+  function esperarCarrinho() { W.clearTimeout(relogio); relogio = W.setTimeout(salvarCarrinho, 3000); }
+  D.addEventListener("visibilitychange", function () { if (D.visibilityState === "hidden" && relogio) salvarCarrinho(); });
+  // dúvida: link novo a cada vez, porque o rastreio marca o link com o texto que ele tinha
+  function duvida(cx, sobre, marca) {
+    cx.textContent = ""; var a = el("a", "duvida"); a.target = "_blank"; a.rel = "noopener"; a.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent("Olá! " + sobre); a.setAttribute("data-produto", "dúvida: " + marca.slice(0, 80));
+    a.appendChild(D.querySelector(".header-wa svg").cloneNode(true)); a.appendChild(el("span", "", "Tirar dúvida no WhatsApp")); cx.appendChild(a);
+  }
+  // enviou: o pedido desta página acabou. O próximo começa vazio e com outra chave (antes, mudar o pedido e enviar de novo não entrava no NF Finance)
+  var ENVIADO = "nf_enviado", link = "";
+  function enviou(u) { link = u; pedido = {}; ordem = []; $("obs").value = ""; ns = chave(); foi = ""; W.clearTimeout(relogio); relogio = 0; guardar(); try { W.sessionStorage.setItem(ENVIADO, u); } catch (e) {} irPasso(3); }
+  $("de-novo").onclick = function () { abrirZap(link); };
+  function abrirZap(u) { var j = W.open(u, "_blank"); if (j) { try { j.opener = null; } catch (e) {} } else W.location.href = u; }
   // endereço com a mensagem inteira, montado só na hora do clique; o código invisível do rastreio vai depois da 1a palavra
-  function zap(numero) { var h = "", m = ""; try { h = decodeURIComponent($("enviar").getAttribute("href")); m = (h.match(/[\u200b\u200c\u2060]+/) || [""])[0]; } catch (e) {} return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensagem(numero).replace(/^(\S+)/, "$1" + m)); }
-  $("enviar").addEventListener("click", function (ev) { ev.preventDefault(); iniciou(); var u = zap(nPedido), j = W.open(u, "_blank"); if (j) { try { j.opener = null; } catch (e) {} } else W.location.href = u; });
+  function zap() { var h = "", m = ""; try { h = decodeURIComponent($("enviar").getAttribute("href")); m = (h.match(/[\u200b\u200c\u2060]+/) || [""])[0]; } catch (e) {} return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensagem().replace(/^(\S+)/, "$1" + m)); }
+  $("enviar").addEventListener("click", function (ev) { ev.preventDefault(); iniciou(); var u = zap(); abrirZap(u); W.setTimeout(function () { enviou(u); }, 0); });
   // camiseta tem tamanho, o resto tem sabor
   function tipo(id) { return prod[id].itens.every(function (k) { return /^Tamanho/.test(item[k].sabor || ""); }) ? "tamanho" : "sabor"; }
   // o botao de comprar, igual no cartao e na janela do produto
@@ -134,8 +159,9 @@
     if (fichaDe) pintarProduto();
     $("barra").hidden = !s.n; $("barra-n").textContent = s.n; $("barra-v").textContent = brl(s.t);
     refazer($("itens"), function (ul) { ordem.forEach(function (k) { var li = el("li"), m = el("span", "mini"), im = el("img"); im.alt = ""; im.src = prod[item[k].slug].img; m.appendChild(im); li.appendChild(m); li.appendChild(el("span", "nm", nome(k))); li.appendChild(el("span", "vl", brl(pedido[k] * item[k].preco))); li.appendChild(el("span", "un", brl(item[k].preco) + " cada" + (item[k].vence ? " · vale até " + mes(item[k].vence) : ""))); li.appendChild(botoes(k)); ul.appendChild(li); }); });
-    if (!s.n) passo = 1; $("pedido-vazio").hidden = !!s.n; $("passo1").hidden = passo !== 1; $("passo2").hidden = passo !== 2; $("obs-caixa").hidden = $("limpar").hidden = $("pedido-pe").hidden = !s.n; $("voltar").hidden = passo !== 2; $("t-pedido").textContent = passo === 1 ? "Seu pedido" : "Entrega e pagamento"; $("mais-prod").textContent = s.n ? "+ Adicionar mais produtos" : "Escolher produtos";
-    pintarTotal(s, f); pintarEntrega(); pintarEnvio();
+    if (!s.n && passo !== 3) passo = 1; $("pedido-vazio").hidden = !!s.n || passo === 3; [1, 2, 3].forEach(function (n) { $("passo" + n).hidden = passo !== n; }); $("obs-caixa").hidden = $("limpar").hidden = !s.n; $("duvida-pedido").hidden = passo === 3; $("pedido-pe").hidden = !s.n && passo !== 3; $("total").parentNode.hidden = passo === 3; $("voltar").hidden = passo !== 2; $("t-pedido").textContent = ["Seu pedido", "Entrega e pagamento", "Pedido pronto"][passo - 1]; $("mais-prod").textContent = s.n ? "+ Adicionar mais produtos" : "Escolher produtos";
+    duvida($("duvida-pedido"), s.n ? "Estou montando um pedido no site e tenho uma dúvida: " + ordem.map(function (k) { return pedido[k] + "x " + nome(k); }).join(", ") + "." : "Tenho uma dúvida.", s.n ? resumo() : "pedido");
+    pintarTotal(s, f); pintarEntrega(); pintarEnvio(); esperarCarrinho();
   }
   function pintarTotal(s, f) { $("lin-frete").textContent = s.n + (s.n === 1 ? " item" : " itens") + ", entrega " + f.txt; $("total").textContent = brl(s.t + f.v); }
 
@@ -168,7 +194,7 @@
     var p = prod[id], im = $("pop-img"), g = new Image(), tx = $("pop-ficha"); fichaDe = id; $("t-pop").textContent = p.nome; $("pop-desc").textContent = p.desc;
     im.src = p.img; g.onload = function () { if (fichaDe === id) im.src = g.src; }; g.src = p.img.replace("-p.webp", "-g.webp");
     $("abas").hidden = tx.hidden = !p.href; tx.innerHTML = ESPERA; aba(false); if (p.href) lerFicha(id, function (h) { if (fichaDe === id) { tx.innerHTML = h; aba(naTabela); } });
-    pintarProduto(); abrir("pop"); $("pop").querySelector(".pedido-corpo").scrollTop = 0;
+    duvida($("pop-duvida"), "Tenho uma dúvida sobre este produto: " + p.nome + ".", p.nome); pintarProduto(); abrir("pop"); $("pop").querySelector(".pedido-corpo").scrollTop = 0;
     if (W.NF && W.NF.evento) W.NF.evento("ViewContent", "view_item", { content_name: p.nome, content_type: "product", content_ids: [id], value: p.preco / 100 });
   }
   D.addEventListener("click", function (ev) {
@@ -191,11 +217,11 @@
     // o relógio é a garantia: com a aba escondida a animação para no meio, e a janela não pode ficar presa na tela
     function fim() { if (j.sai !== a) return; j.sai = null; j.classList.remove("saindo"); j.style.transform = ""; if (aberta !== j.id) j.hidden = true; } j.classList.add("saindo"); a.onfinish = a.oncancel = fim; W.setTimeout(fim, 260);
   }
-  function esconder(de) { var j = $(aberta); if (!j) return; aberta = ""; fichaDe = null; $("fundo").hidden = true; D.documentElement.classList.remove("aberto"); resto(false); sumir(j, de); if (antes && antes.isConnected && antes.focus) antes.focus({ preventScroll: true }); }
+  function esconder(de) { var j = $(aberta); if (!j) return; aberta = ""; fichaDe = null; if (passo === 3) passo = 1; $("fundo").hidden = true; D.documentElement.classList.remove("aberto"); resto(false); sumir(j, de); if (antes && antes.isConnected && antes.focus) antes.focus({ preventScroll: true }); }
   function fechar(de) { if (!aberta) return; var n = fundas; fundas = 0; esconder(de); if (n) { pular = true; W.history.go(-n); } }
   W.addEventListener("popstate", function () {
     if (pular) { pular = false; return; } if (!aberta) return; fundas = Math.max(0, fundas - 1);
-    if (aberta === "pedido" && passo === 2 && fundas) irPasso(1); else { fundas = 0; esconder(); }
+    if (aberta === "pedido" && passo === 2 && fundas) irPasso(1); else fechar();
   });
   function irPasso(n) { passo = n; pintar(); $("pedido").querySelector(".pedido-corpo").scrollTop = 0; }
   function verPedido() { tentou = false; irPasso(1); abrir("pedido"); $("pedido").querySelector(".pedido-corpo").scrollTop = 0; }
@@ -211,22 +237,22 @@
     function solta(e) { if (y === null) return; y = null; if (d > 110 || (d > 30 && d / Math.max(1, e.timeStamp - t) > 0.5)) fechar(d); else j.style.transform = ""; }
     a.addEventListener("pointerup", solta); a.addEventListener("pointercancel", solta);
   });
-  D.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("#pedido")) { guardar(); guardarCliente(); pintarEntrega(); var s = contar(); pintarTotal(s, frete(s.t)); pintarEnvio(); } });
+  D.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("#pedido")) { guardar(); guardarCliente(); pintarEntrega(); var s = contar(); pintarTotal(s, frete(s.t)); pintarEnvio(); esperarCarrinho(); } });
   var certeza = 0;
   $("limpar").onclick = function () {
     var b = $("limpar"), volta = function () { W.clearTimeout(certeza); certeza = 0; b.textContent = "Esvaziar pedido"; };
     if (!certeza) { b.textContent = "Toque de novo para esvaziar"; certeza = W.setTimeout(volta, 4000); return; }
     volta(); pedido = {}; ordem = []; $("obs").value = ""; guardar(); pintar();
   };
-  // com o ERP no ar o pedido é gravado antes de abrir o WhatsApp; se a loja não responder, segue como mensagem, sem número
+  // com o ERP no ar o pedido é gravado antes de abrir o WhatsApp; se a loja não responder, segue como mensagem
   $("conferir").onclick = function () {
     tentou = true; pintarEnvio(); var e = erros(); if (e.length) { var c = $("cx-" + e[0][0]); c.scrollIntoView({ block: "center" }); var i = c.querySelector("input"); if (i) i.focus({ preventScroll: true }); return; }
-    iniciou(); if (!C.api) return; var b = $("conferir"), r0 = b.querySelector("span"), t = r0.textContent; b.disabled = true; r0.textContent = "Enviando...";
+    iniciou(); if (!C.api) return; W.clearTimeout(relogio); relogio = 0; var b = $("conferir"), r0 = b.querySelector("span"), t = r0.textContent; b.disabled = true; r0.textContent = "Enviando...";
     // pelo mesmo link de sempre: assim o clique no WhatsApp continua sendo contado e o lead nasce com a origem
-    var ir = function (n) { b.disabled = false; r0.textContent = t; nPedido = n || ""; $("enviar").setAttribute("data-produto", resumo()); $("enviar").click(); };
-    var f = forma(), corpo = { chave: ns, canal: "site", cliente: { nome: v("nome"), telefone: tel() }, entrega: { tipo: "entrega", cidade: fora() ? "outra" : "Votuporanga", rua: v("rua"), numero: v("numero"), bairro: v("bairro"), referencia: v("ref"), previsao: (prox() || {}).dia }, pagamento: { forma: f, quando: f === "pix" || f === "link" ? "antes" : "na_entrega", troco: v("troco") }, observacao: $("obs").value, itens: ordem.map(function (k) { return { id: item[k].id, quantidade: pedido[k] }; }) };
+    var ir = function () { b.disabled = false; r0.textContent = t; $("enviar").setAttribute("data-produto", resumo()); $("enviar").click(); };
+    var f = forma(), corpo = { chave: ns, canal: "site", cliente: { nome: v("nome"), telefone: tel() }, entrega: { tipo: "entrega", cidade: fora() ? "outra" : "Votuporanga", rua: v("rua"), numero: v("numero"), bairro: v("bairro"), referencia: v("ref"), previsao: (prox() || {}).dia }, pagamento: { forma: f, quando: f === "pix" || f === "link" ? "antes" : "na_entrega", troco: v("troco") }, observacao: $("obs").value, itens: itensDele() };
     fetch(C.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
-      .then(function (r) { if (r.s === 200) return ir(r.j.numero); if (r.s === 409) { b.disabled = false; r0.textContent = t; return Promise.resolve(atualizar()).then(function () { $("e-geral").textContent = r.j.recado + " Confira o pedido e envie de novo."; }); } ir(); }).catch(function () { ir(); });
+      .then(function (r) { if (r.s === 200) return ir(); if (r.s === 409) { b.disabled = false; r0.textContent = t; return Promise.resolve(atualizar()).then(function () { $("e-geral").textContent = r.j.recado + " Confira o pedido e envie de novo."; }); } ir(); }).catch(function () { ir(); });
   };
   function atualizar() { if (!C.api) return; return fetch(C.api).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j) return; carregar(j.produtos); precos(); if (j.config) Object.keys(j.config).forEach(function (k) { C[k] = j.config[k]; }); ordem = ordem.filter(function (k) { if (item[k] && item[k].tem) return true; delete pedido[k]; return false; }); guardar(); pintar(); }).catch(function () {}); }
 
@@ -259,6 +285,10 @@
     });
   }, { passive: true });
 
+  // rascunho (link de conferir antes de publicar): sem a chave do NF Finance, o pedido só vai para o WhatsApp. Avisar evita teste que "não chegou"
+  if (/--nfsuplementos\.netlify\.app$/.test(location.hostname)) { var av = el("p", "tira rascunho", "Rascunho para conferir. Pedido feito aqui não entra no NF Finance: para testar o pedido, use o site oficial."); D.body.insertBefore(av, D.body.firstChild); }
   pintar(); atualizar(); W.setInterval(pintarEntrega, 60000);
+  // o WhatsApp abriu no lugar da página e a pessoa voltou: mostra o caminho para enviar, em vez de um pedido vazio
+  try { var nv = W.performance.getEntriesByType("navigation")[0], ja = W.sessionStorage.getItem(ENVIADO); if (ja && !ordem.length && nv && nv.type === "back_forward") { link = ja; irPasso(3); abrir("pedido"); } W.sessionStorage.removeItem(ENVIADO); } catch (e) {}
   if (/[?&]pedido=1/.test(location.search)) { try { W.history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} if (ordem.length) verPedido(); }
 })();

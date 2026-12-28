@@ -234,7 +234,7 @@ body.buscando .ofertas{display:none}
 .topo{background:rgba(255,255,255,.96);color:var(--preto);border-bottom:1px solid #E0E5F5}
 .marca img{height:46px;background:#0024FF;border-radius:10px;padding:5px 8px}
 .marca span{color:#3D4768;border-color:#D5DCF3}
-.header-wa{border-color:#0024FF;color:#0024FF}.header-wa:hover{background:#0024FF;color:#fff}
+.header-wa{border-color:var(--verde);background:var(--verde);color:#fff}.header-wa:hover{background:#0E7A40;color:#fff}
 .tira{color:var(--preto)}
 .abre{background:#F5F7FE;color:var(--preto);border-top:1px solid #E0E5F5}
 .abre h1{color:var(--preto)}.abre h1 span,.abre-p,.passos li{color:#3D4768}
@@ -270,6 +270,10 @@ body.buscando .ofertas{display:none}
 .opcao:has(input:checked){border-color:#0024FF;background:#F5F7FE}
 .erro{display:block;color:#B42318;font-size:13px;font-weight:600}
 .erro:not(:empty){margin-top:4px}
+.dica{display:block;margin:5px 0 0;color:#5A6485;font-size:13px;line-height:1.35}.dica.end{margin:4px 0 8px}.dica.end b{color:var(--preto)}
+.duvida{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#0E7A40;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}.duvida svg{width:19px;height:19px;flex:none}
+#pop-duvida{margin:3px 0 -9px}#duvida-pedido{text-align:center}
+.feito{margin:6px 0 0;font:800 21px/1.2 var(--texto);letter-spacing:-.01em;text-wrap:balance}#passo3 .p-desc{margin:10px 0 14px;font-size:15px;line-height:1.45}
 .ruim input:not([type=radio]),.ruim .opcao{border-color:#B42318}
 .quando{margin:0 0 14px;background:#F5F7FE;border-left:4px solid #0024FF;border-radius:0 10px 10px 0;padding:10px 12px;font-weight:600;font-size:15px}
 .gratis{background:#F5F7FE;border-radius:12px;padding:11px 12px;margin:4px 0 12px}

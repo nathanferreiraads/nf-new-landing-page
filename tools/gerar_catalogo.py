@@ -220,29 +220,33 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <div id="passo2" hidden>
 <p class="quando" id="quando"></p>
 <label class="campo" id="cx-nome"><span>Nome</span><input id="f-nome" autocomplete="name" maxlength="80"><small class="erro" id="e-nome" role="alert"></small></label>
-<label class="campo" id="cx-tel"><span>WhatsApp com DDD</span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(17) 99999-9999"><small class="erro" id="e-tel" role="alert"></small></label>
+<label class="campo" id="cx-tel"><span>WhatsApp com DDD</span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(17) 99999-9999" aria-describedby="d-tel"><small class="erro" id="e-tel" role="alert"></small><small class="dica" id="d-tel">Se você parar no meio, a gente pode te chamar por aqui para ajudar.</small></label>
 <label class="campo"><span>Onde entregar</span><select id="f-cidade"><option value="votu">Votuporanga</option><option value="outra">Outra cidade da região</option></select></label>
-<div class="dupla"><label class="campo" id="cx-rua"><span>Rua</span><input id="f-rua" autocomplete="address-line1" maxlength="120"><small class="erro" id="e-rua" role="alert"></small></label>
-<label class="campo curto" id="cx-numero"><span>Número</span><input id="f-numero" maxlength="12"><small class="erro" id="e-numero" role="alert"></small></label></div>
-<label class="campo" id="cx-bairro"><span id="rot-bairro">Bairro</span><input id="f-bairro" maxlength="80"><small class="erro" id="e-bairro" role="alert"></small></label>
-<label class="campo"><span>Complemento ou referência (opcional)</span><input id="f-ref" maxlength="120"></label>
+<div role="group" aria-labelledby="r-end"><p class="dica end" id="r-end"><b>Endereço</b> (opcional: se preferir, passe no WhatsApp)</p>
+<div class="dupla"><label class="campo"><span>Rua</span><input id="f-rua" autocomplete="address-line1" maxlength="120"></label>
+<label class="campo"><span>Número</span><input id="f-numero" maxlength="12"></label></div>
+<label class="campo"><span id="rot-bairro">Bairro</span><input id="f-bairro" maxlength="80"></label>
+<label class="campo"><span>Complemento ou referência</span><input id="f-ref" maxlength="120"></label></div>
 <fieldset class="campo" id="cx-forma"><legend>Como você vai pagar?</legend>{"".join('<label class="opcao"><input type="radio" name="forma" value="%s"><span>%s</span></label>' % (a, esc(b)) for a, b in LOJA["config"]["formas"])}<small class="erro" id="e-forma" role="alert"></small></fieldset>
 <label class="campo" id="cx-troco" hidden><span>Troco para quanto? (opcional)</span><input id="f-troco" inputmode="decimal" maxlength="20" placeholder="Ex.: R$ 100"></label>
-<p class="p-desc">Usamos seus dados para montar o pedido e, de forma codificada, para medir os nossos anúncios.</p>
+<p class="p-desc">Usamos seus dados para montar o pedido, falar com você sobre ele e, de forma codificada, medir os nossos anúncios.</p>
 </div>
+<div id="passo3" hidden><p class="feito">Agora é só enviar a mensagem que abriu no WhatsApp.</p><p class="p-desc">Quando ela chegar, a gente confirma com você o pedido e a entrega. Não abriu ou fechou sem enviar? Toque no botão verde aqui embaixo.</p></div>
+<div id="duvida-pedido"></div>
 </div>
 <footer class="pedido-pe" id="pedido-pe" hidden>
 <small class="erro" id="e-geral" role="alert"></small>
 <div class="pe-linha"><p class="total"><span id="lin-frete"></span><strong id="total">R$ 0,00</strong></p>
 <button type="button" class="enviar azul" id="continuar">Continuar</button>
 <button type="button" class="enviar" id="conferir" hidden>{WA_SVG}<span>Enviar no WhatsApp</span></button>
-<a class="enviar" id="enviar" href="{wa("Olá! Quero fazer um pedido pelo catálogo.")}" target="_blank" rel="noopener" hidden>{WA_SVG}<span>Enviar no WhatsApp</span></a></div>
+<a class="enviar" id="enviar" href="{wa("Olá! Quero fazer um pedido pelo catálogo.")}" target="_blank" rel="noopener" hidden>{WA_SVG}<span>Enviar no WhatsApp</span></a>
+<button type="button" class="enviar" id="de-novo" hidden>{WA_SVG}<span>Abrir o WhatsApp de novo</span></button></div>
 </footer>
 </aside>
 <aside class="pedido popup" id="pop" role="dialog" aria-modal="true" aria-labelledby="t-pop" hidden>
 <i class="alca" aria-hidden="true"></i><button type="button" class="fechar" aria-label="Fechar o produto">×</button>
 <div class="pedido-corpo"><div class="pop-foto"><img id="pop-img" alt="" width="440" height="440" src="logo-nf.svg"></div>
-<div class="pop-cab"><h2 id="t-pop"></h2><p class="pop-desc" id="pop-desc"></p><p class="pop-val"><span id="pop-preco"></span><span id="pop-info"></span></p></div>
+<div class="pop-cab"><h2 id="t-pop"></h2><p class="pop-desc" id="pop-desc"></p><p class="pop-val"><span id="pop-preco"></span><span id="pop-info"></span></p><div id="pop-duvida"></div></div>
 <div class="pop-sab" id="pop-sab" hidden><h3 id="t-sab">Escolha o sabor</h3><ul class="sab-lista" id="sab-lista"></ul></div>
 <div class="abas" id="abas"><button type="button" id="aba-b" aria-pressed="true">Benefícios</button><button type="button" id="aba-t" aria-pressed="false">Tabela nutricional</button></div>
 <div id="pop-ficha"></div></div>
