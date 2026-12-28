@@ -1,36 +1,33 @@
-// NF Suplementos · /api/loja (26/12/2026)
+// NF Suplementos · /api/loja, o que a página lê, e /api/catalogo, o que a Lia lê (26 e 28/12/2026)
 // O que a loja tem (tem ou não tem; nunca quantidade nem custo), o preço e as regras de entrega. SÓ LEITURA desde 28/12/2026: o pedido do site vai
 // para o WhatsApp e não entra no NF Finance (Nathan). Lá entra a venda, lançada no Caixa depois de entregue, com o valor cobrado.
 // A chave do ERP fica só aqui. Sem as variáveis, responde 503 e a página segue com o retrato embutido.
-const E = (n) => (globalThis.Netlify?.env?.get(n) ?? process.env[n] ?? "").trim();
-const cab = { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff" };
-const resp = (s, j, h = {}) => new Response(JSON.stringify(j), { status: s, headers: { ...cab, "Cache-Control": "no-store", ...h } });
-async function rpc(caminho, corpo) {
-  const r = await fetch(`${E("NF_ERP_URL").replace(/\/$/, "")}/rest/v1/${caminho}`, { method: corpo ? "POST" : "GET", signal: AbortSignal.timeout(8000),
-    headers: { apikey: E("NF_ERP_CHAVE"), Authorization: `Bearer ${E("NF_ERP_CHAVE")}`, "Content-Type": "application/json" }, body: corpo ? JSON.stringify(corpo) : undefined });
-  return { ok: r.ok, status: r.status, j: await r.json().catch(() => null) };
-}
+import { crm, nomeDoItem, qualEmpresa, resp, rpc } from "../lib/estoque.mjs";
 
-// a loja do site e a primeira empresa, gravada pelo gatilho do banco (nf_abertura, que usuario nenhum le nem escreve).
-// Enquanto ela nao existe, 503 e o site segue com o retrato.
-let achada = "";
-async function qualEmpresa() {
-  if (E("NF_ERP_EMPRESA")) return E("NF_ERP_EMPRESA"); if (achada) return achada;
-  try { const r = await rpc("nf_abertura?select=company_id&limit=1"); if (r.ok && Array.isArray(r.j) && r.j[0]?.company_id) achada = String(r.j[0].company_id); } catch { /* sem empresa ainda */ }
-  return achada;
+// /api/catalogo: o contrato do NF CRM (nf-skills, nf-crm-nf/references/ligacao-loja.md, 4.2). Um item por sabor; o código é o que se digita no
+// Caixa. Nunca leva custo nem quantidade: a Lia sabe só se tem ou não tem. A foto é JPG, porque o WhatsApp não mostra webp
+function paraLia(grupos, site) {
+  const usados = new Set();
+  return { versao: 1, produtos: grupos.flatMap((x) => x.itens.map((i) => {
+    const codigo = i.codigo && !usados.has(i.codigo) ? i.codigo : "ID-" + String(i.id).slice(0, 8); usados.add(codigo);
+    return { codigo, nome: nomeDoItem(x, i), marca: x.marca || undefined, unidade: "un", preco: i.preco, disponivel: !!i.tem,
+      foto: x.foto ? `${site}/catalogo/i/${x.slug}-w.jpg` : undefined, aviso: i.vence_em ? "Validade: " + i.vence_em.split("-").reverse().join("/") : undefined };
+  })) };
 }
+const NA_BORDA = { "Cache-Control": "public, max-age=0, must-revalidate", "Netlify-CDN-Cache-Control": "public, s-maxage=20, stale-while-revalidate=40" };
 
 export default async (req) => {
   if (req.method !== "GET") return resp(405, { recado: "método não aceito" }, { Allow: "GET" });
-  if (!E("NF_ERP_URL") || !E("NF_ERP_CHAVE")) return resp(503, { recado: "loja sem ligação com o estoque" });
   const empresa = await qualEmpresa(); if (!empresa) return resp(503, { recado: "loja sem ligação com o estoque" });
   try {
+    const url = new URL(req.url);
+    if (url.pathname === "/api/catalogo") { const c = await rpc("rpc/nf_catalogo", { p_company: empresa }); return c.ok && Array.isArray(c.j) ? resp(200, paraLia(c.j, url.origin), { ...NA_BORDA, "X-Robots-Tag": "noindex" }) : resp(503, { recado: "estoque fora do ar" }); }
     const [c, k] = await Promise.all([rpc("rpc/nf_catalogo", { p_company: empresa }), rpc(`nf_config?company_id=eq.${encodeURIComponent(empresa)}&select=frete_gratis_acima,taxa_entrega,entregas,feriados`)]);
     if (!c.ok || !Array.isArray(c.j) || !k.ok) return resp(503, { recado: "estoque fora do ar" });
     const g = k.j?.[0] || {}, cent = (v) => (v == null ? null : Math.round(Number(v) * 100));
-    return resp(200, { produtos: Object.fromEntries(c.j.map((x) => [x.slug, { tem: !!x.tem, itens: x.itens.map(({ id, sabor, preco, tem, vence_em }) => ({ id, sabor, preco, tem: !!tem, vence_em })) }])), config: { gratisAcima: cent(g.frete_gratis_acima) ?? 5000, taxa: cent(g.taxa_entrega), entregas: g.entregas || [], feriados: g.feriados || [] } },
-      { "Cache-Control": "public, max-age=0, must-revalidate", "Netlify-CDN-Cache-Control": "public, s-maxage=20, stale-while-revalidate=40" });
+    return resp(200, { produtos: Object.fromEntries(c.j.map((x) => [x.slug, { tem: !!x.tem, itens: x.itens.map(({ id, sabor, preco, tem, vence_em }) => ({ id, sabor, preco, tem: !!tem, vence_em })) }])), config: { gratisAcima: cent(g.frete_gratis_acima) ?? 5000, taxa: cent(g.taxa_entrega), entregas: g.entregas || [], feriados: g.feriados || [], ...(crm() ? { avisa: true } : {}) } },
+      NA_BORDA);
   } catch { return resp(503, { recado: "estoque fora do ar" }); }
 };
 // freio da borda da Netlify, por endereço
-export const config = { path: "/api/loja", rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ["ip", "domain"] } };
+export const config = { path: ["/api/loja", "/api/catalogo"], rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ["ip", "domain"] } };

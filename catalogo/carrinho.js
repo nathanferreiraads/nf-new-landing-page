@@ -1,6 +1,7 @@
 /* NF Suplementos · loja (26/12/2026). O estoque vem do bloco #loja da página (retrato) e, com o ERP no ar, de /api/loja.
    Nunca mostra quantidade. O pedido vai SÓ para o WhatsApp (Nathan, 28/12/2026): no NF Finance entra a venda, lançada no Caixa
    depois de entregue, com o valor cobrado. Nada do que a pessoa escreve aqui é mandado para lá.
+   Com o NF CRM ligado no servidor (config.avisa), quem pôs nome e WhatsApp e parou no meio é avisado à loja, e o formulário diz isso.
    O <a> de envio leva só um texto neutro no endereço: nome, telefone e rua NÃO podem ficar no href, porque o Tag Manager lê o
    href de todo clique e mandaria isso ao Google e ao Meta. O /js/nf-rastreio.js grava o clique (data-produto) e põe o código do
    visitante; aí a mensagem completa é montada e aberta por aqui. Sem emoji: pelo wa.me ele chega quebrado.
@@ -34,11 +35,11 @@
   function precos() { cards.forEach(function (c) { porPreco(prod[c.getAttribute("data-id")], c.querySelector(".p-preco")); }); }
   function mes(d) { return d ? d.slice(5, 7) + "/" + d.slice(0, 4) : ""; }
 
-  var pedido = {}, ordem = [], passo = 1, tentou = false;
-  try { var sv = JSON.parse(W.localStorage.getItem(CHAVE) || "null"); if (sv && sv.itens) sv.itens.forEach(function (x) { if (item[x[0]] && item[x[0]].tem && x[1] > 0) { pedido[x[0]] = Math.min(50, x[1] | 0); ordem.push(x[0]); } }); if (sv && sv.obs) $("obs").value = String(sv.obs).slice(0, 200); } catch (e) {}
+  var pedido = {}, ordem = [], passo = 1, tentou = false, qual = "";   // qual: o código deste pedido, para o CRM. Enviou, o próximo é outro
+  try { var sv = JSON.parse(W.localStorage.getItem(CHAVE) || "null"); if (sv && sv.itens) sv.itens.forEach(function (x) { if (item[x[0]] && item[x[0]].tem && x[1] > 0) { pedido[x[0]] = Math.min(50, x[1] | 0); ordem.push(x[0]); } }); if (sv && sv.obs) $("obs").value = String(sv.obs).slice(0, 200); if (sv && sv.qual) qual = String(sv.qual); } catch (e) {}
   var campos = ["nome", "tel", "cidade", "rua", "numero", "bairro", "ref", "troco"];
   try { var cl = JSON.parse(W.localStorage.getItem(CLI) || "null"); if (cl) campos.forEach(function (c) { if (cl[c] && c !== "troco") $("f-" + c).value = cl[c]; }); } catch (e) {}
-  function guardar() { try { W.localStorage.setItem(CHAVE, JSON.stringify({ itens: ordem.map(function (k) { return [k, pedido[k]]; }), obs: $("obs").value })); } catch (e) {} }
+  function guardar() { try { W.localStorage.setItem(CHAVE, JSON.stringify({ itens: ordem.map(function (k) { return [k, pedido[k]]; }), obs: $("obs").value, qual: qual })); } catch (e) {} }
   function guardarCliente() { var o = {}; campos.forEach(function (c) { o[c] = $("f-" + c).value; }); try { W.localStorage.setItem(CLI, JSON.stringify(o)); } catch (e) {} }
   function contar() { var n = 0, t = 0; ordem.forEach(function (k) { n += pedido[k]; t += pedido[k] * item[k].preco; }); return { n: n, t: t }; }
   function mudar(k, delta) {
@@ -114,6 +115,17 @@
     var ids = []; ordem.forEach(function (k) { if (ids.indexOf(item[k].slug) < 0) ids.push(item[k].slug); });
     W.NF.checkout({ valor: s.t / 100, itens: s.n, ids: ids, nome: resumo() }, { nome: v("nome"), telefone: tel(), cidade: fora() ? "" : "Votuporanga" });
   }
+  // pôs nome e WhatsApp: a loja fica sabendo se a pessoa parar no meio. Espera 3 s sem mexer; saiu da página ou abriu o WhatsApp, vai na hora
+  var relogio = 0, foi = "";
+  function codigo() { return W.crypto && W.crypto.randomUUID ? W.crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, function () { return Math.floor(Math.random() * 16).toString(16); }); }
+  function avisar(abriu) {
+    W.clearTimeout(relogio); relogio = 0; if (!C.avisa || !ordem.length || v("nome").length < 2 || !tel() || (passo !== 2 && !foi)) return;
+    var b = { nome: v("nome"), telefone: tel(), itens: ordem.map(function (k) { return { id: item[k].id, quantidade: pedido[k] }; }), abriu_whatsapp: abriu === true }, m = JSON.stringify(b);
+    if (m === foi) return; foi = m; if (!qual) { qual = codigo(); guardar(); } b.id = qual;
+    try { fetch("/api/pedido", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).catch(function () {}); } catch (e) {}
+  }
+  function esperarAviso() { W.clearTimeout(relogio); relogio = C.avisa ? W.setTimeout(avisar, 3000) : 0; }
+  D.addEventListener("visibilitychange", function () { if (D.visibilityState === "hidden" && relogio) avisar(); });
   // dúvida: link novo a cada vez, porque o rastreio marca o link com o texto que ele tinha
   function duvida(cx, sobre, marca) {
     cx.textContent = ""; var a = el("a", "duvida"); a.target = "_blank"; a.rel = "noopener"; a.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent("Olá! " + sobre); a.setAttribute("data-produto", "dúvida: " + marca.slice(0, 80));
@@ -121,12 +133,12 @@
   }
   // enviou: o pedido desta página acabou, e o próximo começa vazio
   var ENVIADO = "nf_enviado", link = "";
-  function enviou(u) { link = u; pedido = {}; ordem = []; $("obs").value = ""; guardar(); try { W.sessionStorage.setItem(ENVIADO, u); } catch (e) {} irPasso(3); }
+  function enviou(u) { link = u; pedido = {}; ordem = []; $("obs").value = ""; qual = foi = ""; guardar(); try { W.sessionStorage.setItem(ENVIADO, u); } catch (e) {} irPasso(3); }
   $("de-novo").onclick = function () { abrirZap(link); };
   function abrirZap(u) { var j = W.open(u, "_blank"); if (j) { try { j.opener = null; } catch (e) {} } else W.location.href = u; }
   // endereço com a mensagem inteira, montado só na hora do clique; o código invisível do rastreio vai depois da 1a palavra
   function zap() { var h = "", m = ""; try { h = decodeURIComponent($("enviar").getAttribute("href")); m = (h.match(/[\u200b\u200c\u2060]+/) || [""])[0]; } catch (e) {} return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensagem().replace(/^(\S+)/, "$1" + m)); }
-  $("enviar").addEventListener("click", function (ev) { ev.preventDefault(); iniciou(); var u = zap(); abrirZap(u); W.setTimeout(function () { enviou(u); }, 0); });
+  $("enviar").addEventListener("click", function (ev) { ev.preventDefault(); iniciou(); avisar(true); var u = zap(); abrirZap(u); W.setTimeout(function () { enviou(u); }, 0); });
   // camiseta tem tamanho, o resto tem sabor
   function tipo(id) { return prod[id].itens.every(function (k) { return /^Tamanho/.test(item[k].sabor || ""); }) ? "tamanho" : "sabor"; }
   // o botao de comprar, igual no cartao e na janela do produto
@@ -152,7 +164,7 @@
     refazer($("itens"), function (ul) { ordem.forEach(function (k) { var li = el("li"), m = el("span", "mini"), im = el("img"); im.alt = ""; im.src = prod[item[k].slug].img; m.appendChild(im); li.appendChild(m); li.appendChild(el("span", "nm", nome(k))); li.appendChild(el("span", "vl", brl(pedido[k] * item[k].preco))); li.appendChild(el("span", "un", brl(item[k].preco) + " cada" + (item[k].vence ? " · vale até " + mes(item[k].vence) : ""))); li.appendChild(botoes(k)); ul.appendChild(li); }); });
     if (!s.n && passo !== 3) passo = 1; $("pedido-vazio").hidden = !!s.n || passo === 3; if (s.n) $("acabou").textContent = ""; [1, 2, 3].forEach(function (n) { $("passo" + n).hidden = passo !== n; }); $("obs-caixa").hidden = $("limpar").hidden = !s.n; $("duvida-pedido").hidden = passo === 3; $("pedido-pe").hidden = !s.n && passo !== 3; $("total").parentNode.hidden = passo === 3; $("voltar").hidden = passo !== 2; $("t-pedido").textContent = ["Seu pedido", "Entrega e pagamento", "Pedido pronto"][passo - 1]; $("mais-prod").textContent = s.n ? "+ Adicionar mais produtos" : "Escolher produtos";
     duvida($("duvida-pedido"), s.n ? "Estou montando um pedido no site e tenho uma dúvida: " + ordem.map(function (k) { return pedido[k] + "x " + nome(k); }).join(", ") + "." : "Tenho uma dúvida.", s.n ? resumo() : "pedido");
-    pintarTotal(s, f); pintarEntrega(); pintarEnvio();
+    $("d-tel").hidden = !C.avisa; pintarTotal(s, f); pintarEntrega(); pintarEnvio(); esperarAviso();
   }
   function pintarTotal(s, f) { $("lin-frete").textContent = s.n + (s.n === 1 ? " item" : " itens") + ", entrega " + f.txt; $("total").textContent = brl(s.t + f.v); }
 
@@ -228,7 +240,7 @@
     function solta(e) { if (y === null) return; y = null; if (d > 110 || (d > 30 && d / Math.max(1, e.timeStamp - t) > 0.5)) fechar(d); else j.style.transform = ""; }
     a.addEventListener("pointerup", solta); a.addEventListener("pointercancel", solta);
   });
-  D.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("#pedido")) { guardar(); guardarCliente(); pintarEntrega(); var s = contar(); pintarTotal(s, frete(s.t)); pintarEnvio(); } });
+  D.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("#pedido")) { guardar(); guardarCliente(); pintarEntrega(); var s = contar(); pintarTotal(s, frete(s.t)); pintarEnvio(); esperarAviso(); } });
   var certeza = 0;
   $("limpar").onclick = function () {
     var b = $("limpar"), volta = function () { W.clearTimeout(certeza); certeza = 0; b.textContent = "Esvaziar pedido"; };
