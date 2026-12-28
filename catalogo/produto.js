@@ -44,7 +44,7 @@
   }
   function entrega() {
     var p = W.nfProximaEntrega && W.nfProximaEntrega(C, new Date()); if (!p || !tem()) return;
-    $("entrega").textContent = (p.hoje ? "Peça até as " + p.corte + " e receba hoje, " + p.janela : "Próxima entrega em Votuporanga: " + p.texto) + ". Grátis a partir de R$ " + (C.gratisAcima / 100) + ".";
+    $("entrega").textContent = (p.hoje ? "Peça até as " + p.corte + " e receba hoje, " + p.janela : "Próxima entrega em Votuporanga: " + p.texto) + (C.gratisAcima ? ". Grátis a partir de R$ " + (C.gratisAcima / 100) + "." : ". Entrega grátis.");
   }
   pintar(); entrega(); W.setInterval(entrega, 60000);
   if (C.api) fetch(C.api).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j || !j.produtos[L.id]) return; itens = j.produtos[L.id].itens; if (j.config) Object.keys(j.config).forEach(function (k) { C[k] = j.config[k]; }); sel = -1; pintar(); entrega(); }).catch(function () {});
