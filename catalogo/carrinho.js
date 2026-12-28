@@ -35,11 +35,11 @@
   function precos() { cards.forEach(function (c) { porPreco(prod[c.getAttribute("data-id")], c.querySelector(".p-preco")); }); }
   function mes(d) { return d ? d.slice(5, 7) + "/" + d.slice(0, 4) : ""; }
 
-  var pedido = {}, ordem = [], passo = 1, tentou = false, qual = "";   // qual: o código deste pedido, para o CRM. Enviou, o próximo é outro
-  try { var sv = JSON.parse(W.localStorage.getItem(CHAVE) || "null"); if (sv && sv.itens) sv.itens.forEach(function (x) { if (item[x[0]] && item[x[0]].tem && x[1] > 0) { pedido[x[0]] = Math.min(50, x[1] | 0); ordem.push(x[0]); } }); if (sv && sv.obs) $("obs").value = String(sv.obs).slice(0, 200); if (sv && sv.qual) qual = String(sv.qual); } catch (e) {}
+  var pedido = {}, ordem = [], passo = 1, tentou = false, qual = "", desde = 0;   // qual: o código deste pedido, para o CRM. Enviou, ou passou de 2 horas, o próximo é outro
+  try { var sv = JSON.parse(W.localStorage.getItem(CHAVE) || "null"); if (sv && sv.itens) sv.itens.forEach(function (x) { if (item[x[0]] && item[x[0]].tem && x[1] > 0) { pedido[x[0]] = Math.min(50, x[1] | 0); ordem.push(x[0]); } }); if (sv && sv.obs) $("obs").value = String(sv.obs).slice(0, 200); if (sv && sv.qual) { qual = String(sv.qual); desde = +sv.desde || 0; } } catch (e) {}
   var campos = ["nome", "tel", "cidade", "rua", "numero", "bairro", "ref", "troco"];
   try { var cl = JSON.parse(W.localStorage.getItem(CLI) || "null"); if (cl) campos.forEach(function (c) { if (cl[c] && c !== "troco") $("f-" + c).value = cl[c]; }); } catch (e) {}
-  function guardar() { try { W.localStorage.setItem(CHAVE, JSON.stringify({ itens: ordem.map(function (k) { return [k, pedido[k]]; }), obs: $("obs").value, qual: qual })); } catch (e) {} }
+  function guardar() { try { W.localStorage.setItem(CHAVE, JSON.stringify({ itens: ordem.map(function (k) { return [k, pedido[k]]; }), obs: $("obs").value, qual: qual, desde: desde })); } catch (e) {} }
   function guardarCliente() { var o = {}; campos.forEach(function (c) { o[c] = $("f-" + c).value; }); try { W.localStorage.setItem(CLI, JSON.stringify(o)); } catch (e) {} }
   function contar() { var n = 0, t = 0; ordem.forEach(function (k) { n += pedido[k]; t += pedido[k] * item[k].preco; }); return { n: n, t: t }; }
   function mudar(k, delta) {
@@ -121,7 +121,7 @@
   function avisar(abriu) {
     W.clearTimeout(relogio); relogio = 0; if (!C.avisa || !ordem.length || v("nome").length < 2 || !tel() || (passo !== 2 && !foi)) return;
     var b = { nome: v("nome"), telefone: tel(), itens: ordem.map(function (k) { return { id: item[k].id, quantidade: pedido[k] }; }), abriu_whatsapp: abriu === true }, m = JSON.stringify(b);
-    if (m === foi) return; foi = m; if (!qual) { qual = codigo(); guardar(); } b.id = qual;
+    if (m === foi) return; foi = m; if (!qual || Date.now() - desde > 72e5) { qual = codigo(); desde = Date.now(); guardar(); } b.id = qual;
     try { fetch("/api/pedido", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).catch(function () {}); } catch (e) {}
   }
   function esperarAviso() { W.clearTimeout(relogio); relogio = C.avisa ? W.setTimeout(avisar, 3000) : 0; }
