@@ -212,7 +212,7 @@
      "falado": "Byo Blast 150g Byopure",
      "desc": "Pré-Treino · Pump & Foco",
      "preco": "80,00",
-     "de": null,
+     "de": "80,00",
      "img": "mockups/byoblast-pre-treino.png",
      "estoque": 9
     },
@@ -223,7 +223,7 @@
      "falado": "Crazyness Pré 200g Byopure",
      "desc": "400mg de Cafeína · Alta Performance",
      "preco": "98,00",
-     "de": null,
+     "de": "98,00",
      "img": "mockups/crazyness-pre-treino.png",
      "estoque": 8
     },
@@ -234,7 +234,7 @@
      "falado": "Crazybull Pré 300g Byopure",
      "desc": "Pré-Treino Forte",
      "preco": "95,00",
-     "de": null,
+     "de": "95,00",
      "img": "mockups/crazybull-pre-treino.png",
      "estoque": 9
     },
@@ -474,7 +474,7 @@
      "falado": "Gel Z2 40g",
      "desc": "Sem cafeína · com cafeína R$ 13,00",
      "preco": "11,00",
-     "de": null,
+     "de": "11,00",
      "img": "mockups/gel-z2.png",
      "estoque": 57
     },
@@ -496,7 +496,7 @@
      "falado": "Carbs Gel Dobro",
      "desc": "S/ ou C/ Cafeína · Unidade",
      "preco": "9,80",
-     "de": null,
+     "de": "9,80",
      "img": "mockups/carbs-neutro-fresh.png",
      "estoque": 31
     },

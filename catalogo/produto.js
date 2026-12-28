@@ -18,7 +18,9 @@
   function preco() {
     var p = D.querySelector(".preco strong"), v = itens.filter(function (i) { return i.tem; }); if (!v.length) v = itens;
     v = v.map(function (i) { return Number(i.preco); }).filter(function (x) { return x > 0; }); if (!p || !v.length) return;
-    var m = Math.min.apply(null, v); p.textContent = sel >= 0 && Number(itens[sel].preco) > 0 ? brl(itens[sel].preco) : (Math.max.apply(null, v) > m ? "a partir de " : "") + brl(m);
+    var m = Math.min.apply(null, v), cx = p.parentNode, de = Number(cx.getAttribute("data-de")) || 0, s = cx.querySelector("s"), agora = sel >= 0 && Number(itens[sel].preco) > 0 ? Number(itens[sel].preco) : m;
+    if (de > agora) { if (!s) { s = el("s"); cx.insertBefore(s, p); } s.textContent = brl(de); } else if (s) cx.removeChild(s);   // preço normal riscado, só quando está menor
+    p.textContent = sel >= 0 && Number(itens[sel].preco) > 0 ? brl(itens[sel].preco) : (Math.max.apply(null, v) > m ? "a partir de " : "") + brl(m);
   }
   function pintar() {
     acao.textContent = ""; preco();

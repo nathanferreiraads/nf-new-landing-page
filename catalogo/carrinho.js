@@ -27,8 +27,8 @@
   function porPreco(p, m) {
     var v = p.itens.filter(function (k) { return item[k].tem; }); if (!v.length) v = p.itens;
     v = v.map(function (k) { return item[k].preco; }).filter(function (x) { return x > 0; }); if (!v.length || !m) return;
-    p.preco = Math.min.apply(null, v); if (p.de && p.de <= p.preco) p.de = 0; m.textContent = "";
-    if (p.de) m.appendChild(el("s", "", brl(p.de))); if (Math.max.apply(null, v) > p.preco) m.appendChild(el("small", "", "a partir de ")); m.appendChild(el("strong", "", brl(p.preco)));
+    p.preco = Math.min.apply(null, v); m.textContent = "";
+    if (p.de > p.preco) m.appendChild(el("s", "", brl(p.de))); if (Math.max.apply(null, v) > p.preco) m.appendChild(el("small", "", "a partir de ")); m.appendChild(el("strong", "", brl(p.preco)));
   }
   function precos() { cards.forEach(function (c) { porPreco(prod[c.getAttribute("data-id")], c.querySelector(".p-preco")); }); }
   function mes(d) { return d ? d.slice(5, 7) + "/" + d.slice(0, 4) : ""; }

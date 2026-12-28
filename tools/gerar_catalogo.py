@@ -54,7 +54,8 @@ def card(p, destaque=False, sab=False, cls=""):
     c = centavos(p["preco"]); e = EST[p["id"]]; tem = e["tem"]; sabs = [i["sabor"] for i in e["itens"] if i["tem"] and i.get("sabor")]
     selo = '<span class="selo">Pronta entrega</span>' if tem else '<span class="selo selo-fim">Esgotado</span>'
     pv = [i["preco"] for i in e["itens"] if i["tem"]] or [i["preco"] for i in e["itens"]]  # sabores com preco diferente: "a partir de"
-    preco = ("<s>R$ %s</s>" % esc(p["de"]) if p.get("de") else "") + ("<small>a partir de </small>" if pv and max(pv) > min(pv) else "") + "<strong>R$ %s</strong>" % reais(c)
+    # "de" e o preco normal: so aparece quando o preco de agora esta menor (o carrinho.js refaz a conta com o preco ao vivo)
+    preco = ("<s>R$ %s</s>" % esc(p["de"]) if p.get("de") and centavos(p["de"]) > c else "") + ("<small>a partir de </small>" if pv and max(pv) > min(pv) else "") + "<strong>R$ %s</strong>" % reais(c)
     de = ' data-de="%d"' % centavos(p["de"]) if p.get("de") else ""
     ficha = p["id"] not in SEM_FICHA; cl = "p-img" + (" p-img2" if p.get("img2") else "")
     abre, fecha = ('<a class="%s" href="/catalogo/%s/" tabindex="-1" aria-hidden="true">' % (cl, p["id"]), "</a>") if ficha else ('<div class="%s">' % cl, "</div>")

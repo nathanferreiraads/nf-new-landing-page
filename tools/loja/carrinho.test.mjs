@@ -16,8 +16,8 @@ const UM = 'byopure-creatina-pura-345g', VARIOS = 'dobro-carbs-gel', CAMISETA = 
 // a porta do NF Finance de mentira: guarda o que o site manda e responde como a de verdade
 const retrato = JSON.parse((await (await fetch(U + '/catalogo/')).text()).match(/<script type="application\/json" id="loja">(.*?)<\/script>/s)[1]); let nId = 0;
 for (const x of Object.values(retrato.produtos)) x.itens = x.itens.map(i => ({ ...i, id: `00000000-0000-4000-8000-${String(++nId).padStart(12, '0')}` }));
-async function comPorta() {
-  const envios = [], p = await pagina(390, 844, true, x => x.route('**/api/loja', r => { const j = (o) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o) }); if (r.request().method() !== 'POST') return j({ produtos: retrato.produtos, config: {} }); envios.push(JSON.parse(r.request().postData())); return j({ ok: true, total: 79.9 }); }));
+async function comPorta(produtos = retrato.produtos) {
+  const envios = [], p = await pagina(390, 844, true, x => x.route('**/api/loja', r => { const j = (o) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o) }); if (r.request().method() !== 'POST') return j({ produtos, config: {} }); envios.push(JSON.parse(r.request().postData())); return j({ ok: true, total: 79.9 }); }));
   await p.evaluate(() => { window.__u = ''; window.open = u => { window.__u = u; return {}; }; }); return { p, envios };
 }
 const ateOsDados = async p => { await toca(p, cartao(p, UM).locator('[data-acao] button').first()); await p.locator('#barra').click(); await p.waitForTimeout(300); await p.locator('#continuar').click(); await p.waitForTimeout(250); };
@@ -88,6 +88,11 @@ const casos = {
     await p.locator('#barra').click(); await p.waitForTimeout(350); const a = await topo(p, '#pedido'); await puxa('#pedido', 45); assert.equal(await topo(p, '#pedido'), a, 'voltou para o lugar'); await puxa('#pedido', 200); assert.ok(!(await p.locator('#pedido').isVisible()), 'fechou'); assert.match(p.url(), /\/catalogo\/$/); return p; },
   'faltou dado: leva a pessoa até o campo': async () => {
     const p = await pagina(); await toca(p, cartao(p, UM).locator('[data-acao] button').first()); await p.locator('#barra').click(); await p.waitForTimeout(250); await p.locator('#continuar').click(); await p.waitForTimeout(200); await p.locator('#conferir').click(); await p.waitForTimeout(200); assert.match(await p.locator('#e-nome').innerText(), /nome/); assert.equal(await p.evaluate(() => document.activeElement.id), 'f-nome'); return p; },
+  'preço baixou no NF Finance: mostra o normal riscado no cartão, na janela e na página do produto; sem desconto não mostra nada': async () => {
+    const G = 'z2-gel-z2-40g', menos = JSON.parse(JSON.stringify(retrato.produtos)); menos[G].itens.forEach(i => { i.preco = Math.floor(i.preco * 95 + 1e-6) / 100; }); const l = t => t.replace(/\s+/g, ' ').trim(), { p } = await comPorta(menos); await p.waitForTimeout(400);
+    assert.equal(l(await cartao(p, G).locator('.p-preco').innerText()), 'R$ 11,00 a partir de R$ 10,45'); assert.equal(await cartao(p, 'byopure-crazybull-pre-300g').locator('.p-preco s').count(), 0); await toca(p, cartao(p, G).locator('a.p-ver')); await p.waitForTimeout(400); assert.equal(l(await p.locator('#pop-preco').innerText()), 'R$ 11,00 a partir de R$ 10,45');
+    await p.locator('#sab-lista .mais').first().click(); assert.match(l(await p.locator('#pop-ver').innerText()), /R\$ (10,45|12,35)/); await p.goto(U + '/catalogo/' + G + '/', { waitUntil: 'load' }); await p.waitForTimeout(700); assert.match(l(await p.locator('.preco').innerText()), /^R\$ 11,00 ?a partir de R\$ 10,45/);
+    await p.goto(U + '/catalogo/byopure-crazybull-pre-300g/', { waitUntil: 'load' }); await p.waitForTimeout(600); assert.equal(await p.locator('.preco s').count(), 0); return p; },
   'computador: foto grande ao lado do texto, e a tecla Esc fecha': async () => {
     const p = await pagina(1366, 768, false); await p.waitForTimeout(900); await toca(p, cartao(p, UM).locator('a.p-ver')); await p.waitForTimeout(400); const f = await p.locator('.pop-foto').boundingBox(), t = await p.locator('#t-pop').boundingBox(); assert.ok(f.width >= 300 && t.x > f.x + f.width - 1, 'lado a lado'); await p.keyboard.press('Escape'); await p.waitForTimeout(350); assert.ok(!(await p.locator('#pop').isVisible())); return p; },
 };

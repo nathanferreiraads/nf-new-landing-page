@@ -344,7 +344,7 @@ def llms(prods, combos, arts):
         if p["secao"] != sec:
             sec = p["secao"]; full += f"\n### {p.get('titulo_secao') or nomes_secao.get(sec, sec)}\n"
         preco = p["preco"].replace(".", ",")
-        de = f" (de R$ {p['de']})" if p["de"] else ""
+        de = f" (de R$ {p['de']})" if p["de"] and float(p["de"].replace(".", "").replace(",", ".")) > float(p["preco"]) else ""
         full += f"- {p['marca']} {p['nome'].title()}" + (f" · {p['desc']}" if p["desc"] else "") + f": R$ {preco}{de}" + (" (disponível)" if p["tem"] else " (esgotado no momento)") + "\n"
     if combos:
         full += "\n### Combos\n" + "".join(f"- {c['nome'].title()} ({c['desc']}): R$ {c['preco']}\n" for c in combos)
