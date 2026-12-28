@@ -1,5 +1,5 @@
 /* NF Suplementos · página de um produto (26/12/2026). Escolhe sabor e quantidade e põe no MESMO pedido do catálogo (nf_loja_v2);
-   o fechamento é lá (/catalogo/?pedido=1). Preço e estoque: retrato da página e, com o ERP no ar, /api/loja. */
+   o fechamento é lá (/?pedido=1). Preço e estoque: retrato da página e, com o ERP no ar, /api/loja. */
 (function () {
   "use strict";
   var D = document, W = window, CHAVE = "nf_loja_v2", $ = function (i) { return D.getElementById(i); };
@@ -36,8 +36,8 @@
     m.setAttribute("aria-label", "Tirar um"); a.setAttribute("aria-label", "Mais um"); m.onclick = function () { qtd = Math.max(1, qtd - 1); n.textContent = qtd; }; a.onclick = function () { qtd = Math.min(50, qtd + 1); n.textContent = qtd; };
     b.onclick = function () {
       if (sel < 0) { var r = acao.querySelector(".rot"); r.textContent = "Escolha um sabor para continuar"; r.style.color = "#B42318"; acao.querySelector(".op button:not(:disabled)").focus(); return; }
-      if (!por()) { W.location.href = "/catalogo/#pronta-entrega"; return; }
-      pintar(); var ok = el("p", "ok", "No pedido: " + qtd + "x " + L.nome + (itens[sel].sabor ? " · " + itens[sel].sabor : "") + ". "), f = el("a", "", "Fechar pedido"), v = el("a", "", "Continuar comprando"); f.href = "/catalogo/?pedido=1"; v.href = "/catalogo/";
+      if (!por()) { W.location.href = "/#pronta-entrega"; return; }
+      pintar(); var ok = el("p", "ok", "No pedido: " + qtd + "x " + L.nome + (itens[sel].sabor ? " · " + itens[sel].sabor : "") + ". "), f = el("a", "", "Fechar pedido"), v = el("a", "", "Continuar comprando"); f.href = "/?pedido=1"; v.href = "/";
       ok.setAttribute("role", "status"); ok.appendChild(f); ok.appendChild(D.createTextNode(" ou ")); ok.appendChild(v); acao.appendChild(ok); qtd = 1; acao.querySelector(".qtd span").textContent = 1; f.focus({ preventScroll: true });
     };
     q.appendChild(m); q.appendChild(n); q.appendChild(a); l.appendChild(q); l.appendChild(b); acao.appendChild(l);

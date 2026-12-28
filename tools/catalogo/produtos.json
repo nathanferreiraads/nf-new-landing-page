@@ -153,7 +153,7 @@
      "preco": "79,90",
      "de": null,
      "img": "mockups/creatina-345g-byopure.png",
-     "estoque": 5
+     "estoque": true
     },
     {
      "id": "byopure-creatina-pura-210g",
@@ -164,7 +164,7 @@
      "preco": "49,90",
      "de": null,
      "img": "mockups/creatina-210g-byopure.png",
-     "estoque": 1
+     "estoque": true
     },
     {
      "id": "byopure-creatina-pura-510g",
@@ -214,7 +214,7 @@
      "preco": "80,00",
      "de": "80,00",
      "img": "mockups/byoblast-pre-treino.png",
-     "estoque": 9
+     "estoque": true
     },
     {
      "id": "byopure-crazyness-pre-200g",
@@ -225,7 +225,7 @@
      "preco": "98,00",
      "de": "98,00",
      "img": "mockups/crazyness-pre-treino.png",
-     "estoque": 8
+     "estoque": true
     },
     {
      "id": "byopure-crazybull-pre-300g",
@@ -236,7 +236,7 @@
      "preco": "95,00",
      "de": "95,00",
      "img": "mockups/crazybull-pre-treino.png",
-     "estoque": 9
+     "estoque": true
     },
     {
      "id": "nutra-gold-blast-night-300g",
@@ -326,7 +326,7 @@
      "preco": "69,90",
      "de": null,
      "img": "nyer-brutal.jpg",
-     "estoque": 2
+     "estoque": true
     },
     {
      "id": "byopure-byo-hot-60cps",
@@ -337,7 +337,7 @@
      "preco": "79,00",
      "de": null,
      "img": "mockups/byohot.png",
-     "estoque": 4
+     "estoque": true
     },
     {
      "id": "byopure-byo-sek-300g",
@@ -349,7 +349,7 @@
      "de": null,
      "img": "mockups/byosek.png",
      "sabores": true,
-     "estoque": 1
+     "estoque": true
     },
     {
      "id": "byopure-crazyness-lipo-z-60cps",
@@ -360,7 +360,7 @@
      "preco": "89,00",
      "de": null,
      "img": "mockups/lipo-z.png",
-     "estoque": 11
+     "estoque": true
     },
     {
      "id": "byopure-cafeina-60cps",
@@ -371,7 +371,7 @@
      "preco": "33,90",
      "de": null,
      "img": "mockups/caffeina-byopure.png",
-     "estoque": 10
+     "estoque": true
     }
    ],
    "sabores": false
@@ -390,7 +390,7 @@
      "preco": "119,90",
      "de": null,
      "img": "mockups/byocoffe-byopure.png",
-     "estoque": 5
+     "estoque": true
     },
     {
      "id": "caffeine-army-super-coffee-220g",
@@ -401,7 +401,7 @@
      "preco": "149,90",
      "de": null,
      "img": "mockups/supercoffe-220g.png",
-     "estoque": 3
+     "estoque": true
     },
     {
      "id": "caffeine-army-super-coffee-380g",
@@ -412,7 +412,7 @@
      "preco": "209,90",
      "de": null,
      "img": "mockups/supercoffe-380g.png",
-     "estoque": 1
+     "estoque": true
     }
    ],
    "sabores": true
@@ -431,7 +431,7 @@
      "preco": "3,50",
      "de": null,
      "img": "sudract-hydramaxi.jpg",
-     "estoque": 16
+     "estoque": true
     },
     {
      "id": "sudract-energy-pro-gel",
@@ -442,7 +442,7 @@
      "preco": "5,20",
      "de": null,
      "img": "sudract-energy-gel.jpg",
-     "estoque": 7
+     "estoque": true
     },
     {
      "id": "byopure-salt-caps-60cps",
@@ -454,7 +454,7 @@
      "de": null,
      "img": "mockups/salt-caps.png",
      "sabores": false,
-     "estoque": 1
+     "estoque": true
     },
     {
      "id": "byopure-byo-hidrat-720g",
@@ -465,7 +465,7 @@
      "preco": "65,00",
      "de": null,
      "img": "mockups/byohidrat.png",
-     "estoque": 5
+     "estoque": true
     },
     {
      "id": "z2-gel-z2-40g",
@@ -476,7 +476,7 @@
      "preco": "11,00",
      "de": "11,00",
      "img": "mockups/gel-z2.png",
-     "estoque": 57
+     "estoque": true
     },
     {
      "id": "probiotica-carb-up-gel-black",
@@ -487,7 +487,7 @@
      "preco": "5,80",
      "de": null,
      "img": "mockups/carbup.png",
-     "estoque": 14
+     "estoque": true
     },
     {
      "id": "dobro-carbs-gel",
@@ -498,7 +498,7 @@
      "preco": "9,80",
      "de": "9,80",
      "img": "mockups/carbs-neutro-fresh.png",
-     "estoque": 31
+     "estoque": true
     },
     {
      "id": "byopure-saches",
@@ -510,7 +510,7 @@
      "preco": "7,00",
      "img": "mockups/saches-byopure.png",
      "sabores": true,
-     "estoque": 17
+     "estoque": true
     },
     {
      "id": "sudract-energy-gel-black",
@@ -599,7 +599,7 @@
      "preco": "65,00",
      "de": null,
      "img": "mockups/beta-alanina.png",
-     "estoque": 2
+     "estoque": true
     },
     {
      "id": "byopure-arginina-150g",
@@ -610,7 +610,7 @@
      "preco": "59,00",
      "de": null,
      "img": "mockups/arginina.png",
-     "estoque": 1
+     "estoque": true
     },
     {
      "id": "byopure-glutamina-300g",
@@ -639,7 +639,7 @@
      "preco": "99,00",
      "de": null,
      "img": "mockups/magnesio-inositol-bodyaction.jpg",
-     "estoque": 2
+     "estoque": true
     },
     {
      "id": "byopure-byovit-60cps",
@@ -650,7 +650,7 @@
      "preco": "44,90",
      "de": null,
      "img": "mockups/byovit.png",
-     "estoque": 5
+     "estoque": true
     },
     {
      "id": "byopure-tetra-magnesio-60cps",
@@ -661,7 +661,7 @@
      "preco": "69,00",
      "de": null,
      "img": "mockups/tetra-magnesio-byopure.png",
-     "estoque": 2
+     "estoque": true
     },
     {
      "id": "byopure-vitamina-c-60cps",
@@ -672,7 +672,7 @@
      "preco": "39,00",
      "de": null,
      "img": "mockups/vitamina-c-byopure.png",
-     "estoque": 1
+     "estoque": true
     },
     {
      "id": "byopure-vitamina-d-60cps",
@@ -683,7 +683,7 @@
      "preco": "39,00",
      "de": null,
      "img": "mockups/vitamina-d-byopure.png",
-     "estoque": 4
+     "estoque": true
     },
     {
      "id": "dowmith-omega-3-concentrado",
@@ -704,7 +704,7 @@
      "preco": "59,00",
      "de": null,
      "img": "mockups/psyllium.png",
-     "estoque": 3
+     "estoque": true
     },
     {
      "id": "nutra-gold-melatonina-30ml",
@@ -715,7 +715,7 @@
      "preco": "45,00",
      "de": null,
      "img": "mockups/melatonina-nutragold.png",
-     "estoque": 3
+     "estoque": true
     },
     {
      "id": "nutrition-propolis-60cps",
@@ -726,7 +726,7 @@
      "preco": "39,90",
      "de": null,
      "img": "mockups/propolis.png",
-     "estoque": 3
+     "estoque": true
     },
     {
      "id": "nutrition-b-complex-60cps",
@@ -737,7 +737,7 @@
      "preco": "43,00",
      "de": null,
      "img": "mockups/b-complex.png",
-     "estoque": 1
+     "estoque": true
     },
     {
      "id": "nutrition-nac-60cps",
@@ -847,7 +847,7 @@
      "de": null,
      "img": "mockups/palatinose.png",
      "sabores": false,
-     "estoque": 2
+     "estoque": true
     },
     {
      "id": "dowmith-mammut-mass-3kg",
@@ -858,7 +858,7 @@
      "preco": "114,90",
      "de": null,
      "img": "mockups/mammut.png",
-     "estoque": 7
+     "estoque": true
     },
     {
      "id": "newnutrition-maltodextrina-1kg",
@@ -926,7 +926,7 @@
      "preco": "15,00",
      "de": null,
      "img": "mockups/coqueteleira-nf.png",
-     "estoque": 5
+     "estoque": true
     },
     {
      "id": "nf-suplementos-camiseta-dry-fit-nf",
@@ -937,7 +937,7 @@
      "preco": "29,90",
      "de": null,
      "img": "mockups/camiseta-nf.png",
-     "estoque": 13
+     "estoque": true
     },
     {
      "id": "integralmedica-coqueteleira",
@@ -965,7 +965,7 @@
  ],
  "destaque": {
   "titulo": "Pronta entrega",
-  "texto": "O que está na loja agora. Pediu até as 14h, chega hoje em Votuporanga. Entrega grátis a partir de R$ 50.",
+  "texto": "O que está na loja agora. De segunda a sexta, pediu até as 14h, chega hoje em Votuporanga. Entrega grátis.",
   "banners": [
    {
     "img": "mockups/b-pre",

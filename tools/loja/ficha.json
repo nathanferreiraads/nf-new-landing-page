@@ -1,0 +1,102 @@
+{
+ "_leia": "Ficha da loja para o Google e as IAs (schema.org). Usada na página inicial pelo tools/gerar_catalogo.py. O que está aqui tem que ser igual ao Perfil do Google e ao Instagram.",
+ "store": {
+  "@context": "https://schema.org",
+  "@type": [
+   "Store",
+   "HealthAndBeautyBusiness"
+  ],
+  "@id": "https://nfsuplementosvotu.com.br/#store",
+  "name": "NF Suplementos",
+  "alternateName": [
+   "NF Suplementos Votuporanga",
+   "NF Suplementos Votu"
+  ],
+  "description": "Loja de suplementos alimentares em Votuporanga-SP, com catálogo e preços no site, atendimento pelo WhatsApp e entrega grátis no mesmo dia na cidade. Whey protein, creatina, pré-treino, termogênicos, géis e vitaminas originais, das marcas Byopure, Dux, Nutra Gold, Caffeine Army, Dowmith, Sudract, Z2 e outras.",
+  "slogan": "Peça hoje, receba hoje.",
+  "url": "https://nfsuplementosvotu.com.br/",
+  "image": [
+   "https://nfsuplementosvotu.com.br/assets/og-nf-suplementos.jpg",
+   "https://nfsuplementosvotu.com.br/assets/loja1.webp"
+  ],
+  "logo": "https://nfsuplementosvotu.com.br/assets/logo.png",
+  "telephone": "+55-17-99758-7526",
+  "priceRange": "R$ 3 a R$ 320",
+  "currenciesAccepted": "BRL",
+  "paymentAccepted": "Pix, cartão, link de pagamento, dinheiro na entrega",
+  "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJJ413VvNZvZQRInhUreaYYPE",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Votuporanga",
+   "addressRegion": "SP",
+   "addressCountry": "BR"
+  },
+  "areaServed": {
+   "@type": "City",
+   "name": "Votuporanga",
+   "sameAs": "https://pt.wikipedia.org/wiki/Votuporanga",
+   "containedInPlace": {
+    "@type": "State",
+    "name": "São Paulo"
+   }
+  },
+  "openingHoursSpecification": [
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday"
+    ],
+    "opens": "09:00",
+    "closes": "18:00"
+   },
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": "Saturday",
+    "opens": "09:00",
+    "closes": "12:00"
+   }
+  ],
+  "knowsAbout": [
+   "whey protein",
+   "creatina",
+   "pré-treino",
+   "termogênico",
+   "suplementação esportiva",
+   "vitaminas e minerais",
+   "hipercalórico",
+   "colágeno"
+  ],
+  "hasOfferCatalog": {
+   "@type": "OfferCatalog",
+   "name": "Catálogo NF Suplementos",
+   "url": "https://nfsuplementosvotu.com.br/"
+  },
+  "sameAs": [
+   "https://www.instagram.com/_nfsuplementos",
+   "https://www.google.com/maps/place/?q=place_id:ChIJJ413VvNZvZQRInhUreaYYPE"
+  ],
+  "contactPoint": {
+   "@type": "ContactPoint",
+   "telephone": "+55-17-99758-7526",
+   "contactType": "sales",
+   "contactOption": "WhatsApp",
+   "availableLanguage": "Portuguese",
+   "areaServed": "Votuporanga"
+  }
+ },
+ "website": {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://nfsuplementosvotu.com.br/#website",
+  "url": "https://nfsuplementosvotu.com.br/",
+  "name": "NF Suplementos",
+  "inLanguage": "pt-BR",
+  "publisher": {
+   "@id": "https://nfsuplementosvotu.com.br/#store"
+  }
+ }
+}

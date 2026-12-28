@@ -3,11 +3,11 @@
 NF Suplementos · gerar_catalogo.py (24/11/2026)
 Rodar da raiz do repositorio:  python3 tools/gerar_catalogo.py && python3 tools/gerar_seo.py
 
-Monta catalogo/index.html a partir de tools/catalogo/produtos.json (a fonte unica: nome, preco, estoque).
+Monta a PÁGINA INICIAL (index.html: o site é o catálogo desde 28/12/2026, pedido do Nathan) a partir de tools/catalogo/produtos.json (a fonte unica: nome, preco, estoque).
 O preco de cada produto mora em UM lugar so. O carrinho (catalogo/carrinho.js) le o preco do proprio card.
 Depois, o gerar_seo.py preenche o JSON-LD dos produtos, o llms-full.txt e o sitemap.
 """
-import json, os, html, datetime
+import json, os, re, html, datetime
 from urllib.parse import quote
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,22 +30,10 @@ DEST = D["destaque"]
 LOJA = json.load(open(os.path.join(RAIZ, "tools/loja/estoque.json"), encoding="utf-8")); EST = LOJA["produtos"]
 assert set(EST) == set(POR_ID), set(EST) ^ set(POR_ID)
 
-FAQ = [
- ("Como funciona o pedido pelo catálogo?",
-  "Escolha os produtos e os sabores, abra Ver pedido, preencha o endereço e a forma de pagamento e toque em Enviar no WhatsApp. A loja recebe tudo pronto e confirma com você."),
- ("Como escolho o sabor?",
-  "Toque em Escolher sabor. Aparecem os sabores que tem na loja, e o que acabou fica marcado como esgotado."),
- ("Vocês entregam no mesmo dia em Votuporanga?",
-  "Sim. Os produtos com o selo Pronta entrega chegam no mesmo dia em Votuporanga, para pedidos feitos até as 14h, de segunda a sexta. A entrega é grátis a partir de R$ 50. Produto esgotado: toque em Me avise quando chegar."),
- ("Quais as formas de pagamento?",
-  "Pix, link de pagamento (cartão) ou pagamento na entrega. Você escolhe ao fechar o pedido, e nada é cobrado nesta página."),
- ("Os suplementos são originais?",
-  "Sim. Todos os produtos são originais e lacrados, comprados das marcas oficiais ou de distribuidores autorizados. A NF é loja parceira oficial da Byopure em Votuporanga."),
- ("Qual o horário de atendimento?",
-  "Segunda a sexta, das 9h às 18h, e sábado, das 9h às 12h."),
- ("Quem é de Valentim Gentil ou de outra cidade consegue comprar?",
-  "Sim, com retirada em Votuporanga. Monte o pedido aqui e combine o horário pelo WhatsApp. A entrega em casa é só em Votuporanga."),
-]
+OPCOES = sum(len(v["itens"]) for v in EST.values()); OPCOES10 = OPCOES // 10 * 10   # "mais de 120 opções": sempre o número real, arredondado para baixo
+# as mesmas perguntas na página inicial, na landing page e no llms.txt (tools/loja/duvidas.json)
+FAQ = [(q, a.replace("{{produtos}}", str(TOTAL)).replace("{{opcoes}}", str(OPCOES10))) for q, a in json.load(open(os.path.join(RAIZ, "tools/loja/duvidas.json"), encoding="utf-8"))]
+FICHA = json.load(open(os.path.join(RAIZ, "tools/loja/ficha.json"), encoding="utf-8"))
 
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>'
 
@@ -91,7 +79,7 @@ def pagina():
     for c in D["categorias"]:
         extra = ""
         if c["id"] == "creatina":
-            extra = ' <a href="/blog/byopure-em-votuporanga/">A NF é loja parceira oficial da Byopure em Votuporanga: veja qual escolher.</a>'
+            extra = ' <a href="/blog/byopure-em-votuporanga/">A NF é loja parceira da Byopure em Votuporanga: veja qual escolher.</a>'
         secoes += f'''<section class="cat" id="{c['id']}" aria-labelledby="t-{c['id']}">
 <header class="cat-h"><h2 id="t-{c['id']}">{esc(c['titulo'])}</h2><p>{esc(c['texto'])}{extra}</p></header>
 <div class="grade">
@@ -111,24 +99,26 @@ def pagina():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catálogo de suplementos em Votuporanga com preços | NF Suplementos</title>
-<meta name="description" content="Catálogo com preço da NF Suplementos: whey, creatina, pré-treino, termogênicos, vitaminas e géis originais. Monte seu pedido e fale com a gente no WhatsApp. Entrega em Votuporanga, grátis a partir de R$ 50.">
+<title>Loja de Suplementos em Votuporanga com Preços | NF Suplementos</title>
+<meta name="description" content="NF Suplementos, em Votuporanga-SP: whey, creatina, pré-treino, géis e vitaminas originais, com preço e sabor. Peça pelo site até as 14h e receba no mesmo dia. Entrega grátis na cidade.">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="{SITE}/catalogo/">
+<link rel="canonical" href="{SITE}/">
 <meta name="geo.region" content="BR-SP">
 <meta name="geo.placename" content="Votuporanga, São Paulo, Brasil">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NF Suplementos">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Catálogo NF Suplementos Votuporanga">
-<meta property="og:description" content="{TOTAL} produtos originais com preço. Monte seu pedido e fale com a gente no WhatsApp.">
-<meta property="og:url" content="{SITE}/catalogo/">
+<meta property="og:title" content="NF Suplementos: loja de suplementos em Votuporanga">
+<meta property="og:description" content="{TOTAL} produtos originais com preço e sabor. Entrega grátis em Votuporanga.">
+<meta property="og:url" content="{SITE}/">
 <meta property="og:image" content="{SITE}/assets/og-nf-suplementos.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="logo-nf.png">
 <link rel="alternate" type="text/plain" href="{SITE}/llms-full.txt" title="Catálogo em texto">
 <!-- NF-SCHEMA-CATALOGO (gerado por tools/gerar_seo.py a partir do produtos.json; nao editar a mao) -->
 <!-- /NF-SCHEMA-CATALOGO -->
+<script type="application/ld+json">{json.dumps(FICHA["store"], ensure_ascii=False, separators=(",", ":"))}</script>
+<script type="application/ld+json">{json.dumps(FICHA["website"], ensure_ascii=False, separators=(",", ":"))}</script>
 <script type="application/ld+json">{faq_ld}</script>
 <meta name="theme-color" content="#FFFFFF">
 <!-- rastreio da NF: ANTES do GTM -->
@@ -154,7 +144,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <a class="header-wa" href="{oi}" target="_blank" rel="noopener" data-produto="catálogo: dúvida no topo">{WA_SVG}<span>Tirar dúvida</span></a>
 </header>
 
-<p class="tira"><b>Entrega grátis em Votuporanga a partir de R$ 50.</b> <span id="tira-hora">Pix, link ou na entrega.</span></p>
+<p class="tira"><b>Entrega grátis em Votuporanga.</b> <span id="tira-hora">Pix, link ou na entrega.</span></p>
 <section class="banners" aria-label="Destaques da loja"><div class="bn-trilho" id="bn-trilho">{banners}</div><div class="pontos" id="bn-pontos" aria-hidden="true"></div></section>
 
 <section class="abre">
@@ -189,17 +179,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 {secoes}</main>
 
-<section class="faq" id="duvidas" aria-labelledby="t-faq">
-<h2 id="t-faq">Dúvidas sobre o pedido</h2>
+<section class="faq" id="perguntas" aria-labelledby="t-faq">
+<h2 id="t-faq">Perguntas frequentes</h2>
 {faq_html}
 <p class="faq-mais">Quer entender o que tomar? Leia o <a href="/blog/">blog da NF Suplementos</a>.</p>
 </section>
 
 <footer class="rodape">
 <p class="rodape-nf">NF Suplementos</p>
-<p>Loja de suplementos em Votuporanga-SP. Entrega na cidade, grátis a partir de R$ 50.<br>
+<p>Loja de suplementos em Votuporanga-SP. Entrega grátis na cidade.<br>
 Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href="https://wa.me/{WA}" target="_blank" rel="noopener">(17) 99758-7526</a> · <a href="https://www.instagram.com/_nfsuplementos" target="_blank" rel="noopener">@_nfsuplementos</a></p>
-<p class="rodape-nav"><a href="/">Início</a><a href="/blog/">Blog</a><a href="/#perguntas">Perguntas frequentes</a></p>
+<p class="rodape-nav"><a href="/landing-page/">Conheça a loja</a><a href="/blog/">Blog</a><a href="#perguntas">Perguntas frequentes</a></p>
 <p class="rodape-obs">Preços atualizados em {atual}, sujeitos à disponibilidade. Suplementos não são medicamentos e não substituem uma alimentação equilibrada.</p>
 <p class="rodape-feito">Site desenvolvido por <a href="https://nfperformance.com.br/" target="_blank" rel="noopener">NF Performance</a>, agência de tráfego pago.</p>
 </footer>
@@ -263,5 +253,7 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 '''
 
 if __name__ == "__main__":
-    open(os.path.join(RAIZ, "catalogo/index.html"), "w", encoding="utf-8").write(pagina())
-    print("ok: catalogo/index.html com %d produtos" % len(POR_ID))
+    # as fotos e os arquivos moram em /catalogo/, e a página agora mora na raiz: todo endereço relativo ganha o caminho inteiro
+    h = re.sub(r'\b(src|href|srcset)="((?!https?:|/|#|data:|mailto:|tel:)[^"]+)"', lambda m: '%s="%s"' % (m[1], ", ".join("/catalogo/" + x.strip() for x in m[2].split(",")) if m[1] == "srcset" else "/catalogo/" + m[2]), pagina())
+    open(os.path.join(RAIZ, "index.html"), "w", encoding="utf-8").write(h)
+    print("ok: index.html (página inicial) com %d produtos e %d opções" % (TOTAL, OPCOES))

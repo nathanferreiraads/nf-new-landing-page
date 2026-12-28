@@ -48,7 +48,8 @@
     });
     return o;
   }
-  function pagina() { var p = location.pathname || "/"; return /^\/catalogo/.test(p) ? "catalogo" : /^\/bio/.test(p) ? "bio" : /^\/blog/.test(p) ? "blog" : "lp"; }
+  // 28/12/2026: o site é o catálogo, na raiz. A landing page mudou para /landing-page/
+  function pagina() { var p = location.pathname || "/"; return p === "/" || p === "/index.html" || /^\/catalogo/.test(p) ? "catalogo" : /^\/bio/.test(p) ? "bio" : /^\/blog/.test(p) ? "blog" : "lp"; }
   function limpo(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "").slice(0, 90); }
 
   // ---------- 1) o visitante ----------

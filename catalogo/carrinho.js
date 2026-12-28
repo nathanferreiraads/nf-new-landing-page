@@ -68,10 +68,11 @@
     var p = prox(), s = contar(), h = $("tira-hora");
     if (h && p) h.textContent = p.hoje ? "Peça até as " + p.corte + " e receba hoje, " + p.janela + "." : "Próxima entrega: " + p.texto + ".";
     $("quando").textContent = fora() ? "Fora de Votuporanga a gente combina a retirada ou a entrega no WhatsApp." : p ? "Você recebe " + p.texto + "." : "A gente combina a entrega no WhatsApp.";
-    var falta = C.gratisAcima - s.t, livre = falta <= 0, vale = !!s.n && !fora(), larg = Math.min(100, Math.round(s.t / C.gratisAcima * 100)) + "%", curto = livre ? "Entrega grátis liberada" : "Faltam " + brl(falta) + " para a entrega grátis";
-    $("gratis").hidden = !vale; $("gratis").classList.toggle("ok", livre); $("gratis-i").style.width = larg;
+    // gratisAcima 0 = grátis em qualquer valor (28/12/2026): sem régua. Se a regra dos R$ 50 voltar no NF Finance, a régua volta sozinha
+    var sempre = !C.gratisAcima, falta = C.gratisAcima - s.t, livre = falta <= 0, vale = !!s.n && !fora(), larg = Math.min(100, Math.round(s.t / C.gratisAcima * 100)) + "%", curto = livre ? "Entrega grátis liberada" : "Faltam " + brl(falta) + " para a entrega grátis";
+    $("gratis").hidden = !vale || sempre; $("gratis").classList.toggle("ok", livre); $("gratis-i").style.width = larg;
     $("gratis-t").textContent = livre ? "Entrega grátis em Votuporanga liberada." : "Adicione mais " + brl(falta) + " e ganhe a entrega grátis em Votuporanga.";
-    $("barra-g").textContent = vale ? curto : ""; $("pop-gratis").hidden = !vale; $("pop-gratis").classList.toggle("ok", livre); $("pop-gratis-i").style.width = larg; if ($("pop-gratis-t").textContent !== curto) $("pop-gratis-t").textContent = curto;
+    $("barra-g").textContent = vale ? (sempre ? "Entrega grátis" : curto) : ""; $("pop-gratis").hidden = !vale || sempre; $("pop-gratis").classList.toggle("ok", livre); $("pop-gratis-i").style.width = larg; if ($("pop-gratis-t").textContent !== curto) $("pop-gratis-t").textContent = curto;
     var add = $("gratis-add"); add.textContent = "";
     if (falta > 0 && passo === 1) Object.keys(item).filter(function (k) { return item[k].tem && !pedido[k] && item[k].preco >= falta && item[k].slug.indexOf("nf-suplementos-") !== 0; }).sort(function (a, b) { return item[a].preco - item[b].preco; })
       .filter(function (k, i, v) { return v.findIndex(function (x) { return item[x].slug === item[k].slug; }) === i; }).slice(0, 2).forEach(function (k) { var b = el("button", "", "+ " + nome(k) + " · " + brl(item[k].preco)); b.type = "button"; b.onclick = function () { mudar(k, 1); }; add.appendChild(b); });

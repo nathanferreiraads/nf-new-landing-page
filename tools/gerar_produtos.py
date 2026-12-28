@@ -55,10 +55,10 @@ def pagina(i):
     desc = (f["o_que_e"] if f else tx["serve"]); meta = f"{nome} por R$ {reais(preco)} em Votuporanga. {desc}"; meta = meta if len(meta) <= 158 else meta[:155].rsplit(" ", 1)[0].rstrip(",.;") + "..."
     faq = list(tx["faq"])
     if f and f["alergenicos"]: faq.insert(0, ["Tem glúten ou lactose?", "O rótulo informa: " + f["alergenicos"].rstrip(".") .capitalize() + ". Confira sempre a embalagem."])
-    faq.append(["Entrega hoje em Votuporanga?", "Pedido até as 14h, de segunda a sexta, sai no mesmo dia, se o produto estiver a pronta entrega. A entrega é grátis a partir de R$ 50."])
+    faq.append(["Entrega hoje em Votuporanga?", "Pedido até as 14h, de segunda a sexta, sai no mesmo dia, se o produto estiver a pronta entrega. A entrega é grátis em Votuporanga, em qualquer valor."])
     ld = [{"@context": "https://schema.org", "@type": "Product", "@id": url + "#produto", "name": nome, "sku": i, "brand": {"@type": "Brand", "name": p["marca"]}, "category": c["titulo"], "image": SITE + "/catalogo/" + p["img"], "description": desc,
            "offers": {"@type": "Offer", "url": url, "price": "%.2f" % (preco / 100), "priceCurrency": "BRL", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/" + ("InStock" if tem else "OutOfStock"), "seller": {"@id": SITE + "/#store"}, "areaServed": {"@type": "City", "name": "Votuporanga"}}},
-          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n, "name": a, "item": b} for n, (a, b) in enumerate([("Início", SITE + "/"), ("Catálogo", SITE + "/catalogo/"), (c["titulo"], SITE + "/catalogo/#" + c["id"]), (nome, url)], 1)]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n, "name": a, "item": b} for n, (a, b) in enumerate([("Início", SITE + "/"), (c["titulo"], SITE + "/#" + c["id"]), (nome, url)], 1)]},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
     if f: ld[0]["additionalProperty"] = [{"@type": "PropertyValue", "name": a + " por porção", "value": x[1]} for a, *x in [(t[0], *t) for t in f["tabela"][:12]]]
     dados = json.dumps({"id": i, "nome": nome, "itens": e["itens"], "config": {k: v for k, v in LOJA["config"].items() if k != "corte_leia"}}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -95,8 +95,8 @@ def pagina(i):
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MN4V6NWL" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<header class="topo"><a class="marca" href="/" aria-label="NF Suplementos, página inicial"><img src="/catalogo/logo-nf.svg" alt="NF Suplementos" width="200" height="236"></a><a class="volta" href="/catalogo/#{c['id']}">Ver catálogo</a></header>
-<nav class="trilha" aria-label="Você está em"><a href="/catalogo/">Catálogo</a> › <a href="/catalogo/#{c['id']}">{esc(c['titulo'])}</a></nav>
+<header class="topo"><a class="marca" href="/" aria-label="NF Suplementos, página inicial"><img src="/catalogo/logo-nf.svg" alt="NF Suplementos" width="200" height="236"></a><a class="volta" href="/#{c['id']}">Ver catálogo</a></header>
+<nav class="trilha" aria-label="Você está em"><a href="/">Catálogo</a> › <a href="/#{c['id']}">{esc(c['titulo'])}</a></nav>
 <main>
 <div class="foto{' sem' if not tem else ''}"><img src="/catalogo/i/{i}-g.webp" alt="{esc(nome)}" width="900" height="900" fetchpriority="high"></div>
 <div class="compra">
@@ -104,7 +104,7 @@ def pagina(i):
 <h1>{esc(nome)}</h1>
 <p class="preco"{(' data-de="%s"' % p["de"].replace(".", "").replace(",", ".")) if p.get("de") else ""}>{("<s>R$ " + esc(p["de"]) + "</s>") if p.get("de") and float(p["de"].replace(".", "").replace(",", ".")) * 100 > preco + .5 else ""}<strong>R$ {reais(preco)}</strong> <span class="selo{'' if tem else ' selo-fim'}">{"Pronta entrega" if tem else "Esgotado"}</span></p>
 <div id="acao">{("<p class=sabs>Sabores: " + esc(", ".join(x["sabor"] for x in sab)) + "</p>") if sab else ""}</div>
-<p class="entrega" id="entrega">Entrega em Votuporanga, grátis a partir de R$ 50.</p>
+<p class="entrega" id="entrega">Entrega grátis em Votuporanga.</p>
 <a class="duvida" href="{esc(wa("Olá! Tenho uma dúvida sobre: " + nome + "."))}" target="_blank" rel="noopener" data-produto="dúvida: {esc(nome)}">{WA_SVG}Tirar dúvida no WhatsApp</a>
 </div>
 <div class="texto">
@@ -113,7 +113,7 @@ def pagina(i):
 </div>
 </main>
 <section class="mais"><h2>{"Veja também" if tem else "Parecidos na loja"}</h2><div class="minis">{"".join(mini(x) for x in parecidos(i))}</div></section>
-<footer class="rodape"><p><b>NF Suplementos</b> · Votuporanga-SP · Seg a sex 9h às 18h · Sáb 9h às 12h</p><p>Suplementos não são medicamentos e não substituem uma alimentação equilibrada. <a href="/catalogo/">Catálogo</a> · <a href="/blog/">Blog</a></p></footer>
+<footer class="rodape"><p><b>NF Suplementos</b> · Votuporanga-SP · Seg a sex 9h às 18h · Sáb 9h às 12h</p><p>Suplementos não são medicamentos e não substituem uma alimentação equilibrada. <a href="/">Catálogo</a> · <a href="/blog/">Blog</a></p></footer>
 <script type="application/json" id="loja">{dados}</script>
 <script src="/catalogo/entrega.js" defer></script>
 <script src="/catalogo/produto.js" defer></script>
@@ -127,7 +127,7 @@ if __name__ == "__main__":
     tam = 0
     for i in LISTA:
         os.makedirs(os.path.join(RAIZ, "catalogo", i), exist_ok=True); s = pagina(i); tam += len(s.encode()); open(os.path.join(RAIZ, "catalogo", i, "index.html"), "w", encoding="utf-8").write(s)
-    sm = re.sub(r"  <url><loc>[^<]*/catalogo/[a-z0-9-]+/</loc>.*?</url>\n", "", rd("sitemap.xml")); dia = re.search(r"/catalogo/</loc><lastmod>([\d-]+)", sm)[1]
+    sm = re.sub(r"  <url><loc>[^<]*/catalogo/[a-z0-9-]+/</loc>.*?</url>\n", "", rd("sitemap.xml")); dia = re.search(r"nfsuplementosvotu\.com\.br/</loc><lastmod>([\d-]+)", sm)[1]
     sm = sm.replace("</urlset>", "".join(f"  <url><loc>{SITE}/catalogo/{i}/</loc><lastmod>{dia}</lastmod><priority>{'0.8' if EST[i]['tem'] else '0.6'}</priority></url>\n" for i in LISTA) + "</urlset>")
     open(os.path.join(RAIZ, "sitemap.xml"), "w", encoding="utf-8").write(sm)
     ll = rd("llms-full.txt").split("\n## Ficha de cada produto")[0].rstrip("\n") + "\n\n## Ficha de cada produto (pagina propria)\n"

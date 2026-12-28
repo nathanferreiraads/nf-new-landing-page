@@ -4,7 +4,7 @@ NF Suplementos · gerar_seo.py (09/10/2026)
 Rodar da raiz do repositorio:  python3 tools/gerar_seo.py
 
 Gera tudo que e SEO/GEO/LLM e precisa bater com o conteudo real, para nunca ficar desatualizado:
-  1. catalogo/index.html  -> bloco JSON-LD com cada produto e preco (lido dos proprios cards)
+  1. index.html (o site é o catálogo)  -> bloco JSON-LD com cada produto e preco (lido dos proprios cards)
   2. blog/<slug>/index.html e blog/index.html  -> a partir de tools/blog/artigos.json + tools/blog/<slug>.html
   3. llms.txt e llms-full.txt  -> o resumo para as IAs (ChatGPT, Gemini, Claude, Perplexity) e o catalogo em texto
   4. sitemap.xml
@@ -13,7 +13,7 @@ Gera tudo que e SEO/GEO/LLM e precisa bater com o conteudo real, para nunca fica
 
 ORDEM: gerar_catalogo.py, gerar_seo.py, gerar_produtos.py. Na primeira vez que as paginas de produto forem criadas, rode de novo
 gerar_seo.py e gerar_produtos.py: so na segunda volta os links daqui apontam para as paginas novas.  (o gerar_catalogo reescreve a pagina e apaga o schema dos
-produtos; quem devolve o schema e este arquivo). Com --sem-catalogo ele nao toca em catalogo/index.html.
+produtos; quem devolve o schema e este arquivo). Com --sem-catalogo ele nao toca na página inicial.
 
 Nos artigos (corpo, capsula, FAQ) use, para o preco nunca envelhecer:  {{preco:<id>}}  {{pordose:<id>:<doses>}}
 {{produto:<id>|texto}} (link para a pagina do produto, se ela existir, ou para o card no catalogo).
@@ -48,7 +48,7 @@ def mudou_em(p):
         return HOJE
 def url_produto(pid):
     """a pagina do produto (gerar_produtos.py), se ja existir; senao, o card dele no catalogo"""
-    return f"/catalogo/{pid}/" if os.path.exists(os.path.join(RAIZ, "catalogo", pid, "index.html")) else "/catalogo/#" + pid
+    return f"/catalogo/{pid}/" if os.path.exists(os.path.join(RAIZ, "catalogo", pid, "index.html")) else "/#" + pid
 
 # ------------------------------------------------------------------ 1. catalogo
 def produtos_do_catalogo():
@@ -58,12 +58,14 @@ def produtos_do_catalogo():
     for c in d["categorias"]:
         for p in c["itens"]:
             out.append({"id": p["id"], "nome": p["nome"], "marca": p["marca"], "desc": p["desc"], "secao": c["id"], "titulo_secao": c["titulo"],
-                        "img": SITE + "/catalogo/" + p["img"], "preco": p["preco"].replace(".", "").replace(",", "."), "de": p.get("de"), "tem": bool(p.get("estoque"))})
+                        "img": SITE + "/catalogo/" + p["img"], "preco": p["preco"].replace(".", "").replace(",", "."), "de": p.get("de"), "tem": EST[p["id"]]["tem"]})
     global PRODUTO
     PRODUTO = {p["id"]: p for p in out}
     combos = [{"nome": x["nome"], "desc": x["desc"], "preco": x["preco"]} for x in d.get("ofertas", {}).get("combos", [])]
     return out, combos
 
+EST = json.loads(rd("tools/loja/estoque.json"))["produtos"]
+DUVIDAS = json.loads(rd("tools/loja/duvidas.json"))
 PRODUTO = {}
 NO_AR = set()
 def reais(v): return ("%.2f" % v).replace(".", ",")
@@ -87,18 +89,15 @@ def schema_catalogo(prods):
         if p["desc"]: prod["description"] = p["desc"]
         itens.append({"@type": "ListItem", "position": i, "item": prod})
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "Catálogo de suplementos NF Suplementos em Votuporanga",
-           "url": SITE + "/catalogo/", "numberOfItems": len(itens), "itemListElement": itens},
-          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-              {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"},
-              {"@type": "ListItem", "position": 2, "name": "Catálogo", "item": SITE + "/catalogo/"}]}]
+           "url": SITE + "/", "numberOfItems": len(itens), "itemListElement": itens}]
     return "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in ld)
 
 def gravar_schema_catalogo(prods):
-    c = rd("catalogo/index.html")
+    c = rd("index.html")
     a, b = "<!-- NF-SCHEMA-CATALOGO", "<!-- /NF-SCHEMA-CATALOGO -->"
     i = c.index(a); i = c.index("-->", i) + 3; j = c.index(b)
     c = c[:i] + "\n" + schema_catalogo(prods) + c[j:]
-    wr("catalogo/index.html", c)
+    wr("index.html", c)
 
 # ------------------------------------------------------------------ 2. blog
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.215zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>'
@@ -127,16 +126,16 @@ def header(ativo="blog"):
     return f'''<header class="site"><div class="site-inner">
   <a class="logo" href="/"><img src="/assets/logo.png" alt="NF Suplementos" width="34" height="34"><span>NF<small>SUPLEMENTOS · VOTUPORANGA</small></span></a>
   <nav class="menu" aria-label="Menu">
-    <a href="/">Início</a><a href="/catalogo/">Catálogo</a><a href="/blog/"{' class="active"' if ativo == "blog" else ''}>Blog</a><a href="/#perguntas">Dúvidas</a>
+    <a href="/">Catálogo e preços</a><a href="/landing-page/">A loja</a><a href="/blog/"{' class="active"' if ativo == "blog" else ''}>Blog</a><a href="/#perguntas">Dúvidas</a>
   </nav>
   <a class="nav-cta" href="https://wa.me/{WA}?text={quote("Olá! Vim pelo blog da NF Suplementos.", safe="")}" data-produto="blog: botão do topo">Pedir no WhatsApp</a>
 </div></header>'''
 
 FOOTER = f'''<footer class="site-foot">
   <div class="flogo">NF SUPLEMENTOS</div>
-  <p>Loja de suplementos em Votuporanga-SP · Entrega no mesmo dia na cidade (pedido até 14h), grátis a partir de R$ 50<br>
+  <p>Loja de suplementos em Votuporanga-SP · Entrega grátis na cidade, no mesmo dia para pedido até as 14h (seg a sex)<br>
   Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a href="https://wa.me/{WA}">(17) 99758-7526</a> · <a href="https://www.instagram.com/_nfsuplementos" rel="noopener">@_nfsuplementos</a></p>
-  <p class="foot-nav"><a href="/">Início</a> · <a href="/catalogo/">Catálogo e preços</a> · <a href="/blog/">Blog</a> · <a href="/#perguntas">Perguntas frequentes</a></p>
+  <p class="foot-nav"><a href="/">Catálogo e preços</a> · <a href="/landing-page/">Conheça a loja</a> · <a href="/blog/">Blog</a> · <a href="/#perguntas">Perguntas frequentes</a></p>
   <p class="aviso">Conteúdo educativo. Suplementos não são medicamentos e não substituem uma alimentação equilibrada. Gestantes, lactantes, crianças e pessoas com doenças ou em uso de medicamentos devem consultar médico ou nutricionista.</p>
 </footer>'''
 
@@ -217,7 +216,7 @@ def artigo(a, todos):
     <h2>{esc(a["cta_titulo"])}</h2>
     <p>{a["cta_texto"]}</p>
     <a class="btn-wpp" id="cta-wpp-{slug}" data-produto="blog: {slug}" href="https://wa.me/{WA}?text={quote(msg, safe="")}" target="_blank" rel="noopener">{WA_SVG}{esc(a["cta_botao"])}</a>
-    <a class="btn-sec" href="/catalogo/">Ver catálogo com preços</a>
+    <a class="btn-sec" href="/">Ver catálogo com preços</a>
   </div>
   <div class="author">
     <div class="ava">NF</div>
@@ -235,12 +234,12 @@ def resumo(a, n=170):
     return esc(t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",.;:") + "…")
 
 def guias_da_home(arts):
-    """links dos artigos no rodape da pagina inicial: e por eles que o Google acha e da peso aos artigos"""
-    s = rd("index.html"); a, b = "<!-- NF-GUIAS -->", "<!-- /NF-GUIAS -->"
+    """links dos artigos no rodape da landing page: e por eles que o Google acha e da peso aos artigos"""
+    s = rd("landing-page/index.html"); a, b = "<!-- NF-GUIAS -->", "<!-- /NF-GUIAS -->"
     if a not in s: return
     links = "".join(f'\n        <a href="/blog/{x["slug"]}/">{esc(x["curto"])}</a>' for x in arts)
     i, j = s.index(a) + len(a), s.index(b)
-    wr("index.html", s[:i] + '\n    <nav class="foot-links" aria-label="Guias do blog">' + links + "\n    </nav>\n    " + s[j:])
+    wr("landing-page/index.html", s[:i] + '\n    <nav class="foot-links" aria-label="Guias do blog">' + links + "\n    </nav>\n    " + s[j:])
 
 def pagina_404():
     return f'''<!DOCTYPE html>
@@ -257,7 +256,7 @@ def pagina_404():
   <h1>Essa página não existe</h1>
   <p class="lead">O endereço mudou ou foi digitado errado. O que você procura deve estar em um destes lugares:</p>
   <div class="post-grid">
-    <a class="post-card" href="/catalogo/"><span class="tag">Catálogo</span><h2>Todos os produtos com preço</h2><span class="ler">Abrir o catálogo →</span></a>
+    <a class="post-card" href="/"><span class="tag">Catálogo</span><h2>Todos os produtos com preço</h2><span class="ler">Abrir o catálogo →</span></a>
     <a class="post-card" href="/blog/"><span class="tag">Blog</span><h2>Guias de suplementação</h2><span class="ler">Abrir o blog →</span></a>
   </div>
 </main>
@@ -282,7 +281,7 @@ def vitrine(arts):
 <head>
 {HEAD_COMUM}
 <title>Blog de Suplementação: Whey, Creatina e Pré-treino | NF Suplementos Votuporanga</title>
-<meta name="description" content="Guias diretos sobre whey protein, creatina, pré-treino e como escolher suplementos originais. Da NF Suplementos, loja com entrega no mesmo dia, grátis a partir de R$ 50 em Votuporanga-SP.">
+<meta name="description" content="Guias diretos sobre whey protein, creatina, pré-treino e como escolher suplementos originais. Da NF Suplementos, loja com entrega grátis no mesmo dia em Votuporanga-SP.">
 <link rel="canonical" href="{SITE}/blog/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Blog NF Suplementos">
@@ -307,33 +306,51 @@ def vitrine(arts):
 </html>
 '''
 
+OPCOES10 = sum(len(v["itens"]) for v in EST.values()) // 10 * 10
+def duvidas(n): return [(q, a.replace("{{produtos}}", str(n)).replace("{{opcoes}}", str(OPCOES10))) for q, a in DUVIDAS]
+
+def landing(prods):
+    """o que a landing page repete do site sai da mesma fonte: perguntas, "a partir de" e a quantidade de opções"""
+    p = "landing-page/index.html"; s = rd(p)
+    def entre(s, a, b, novo): i, j = s.index(a) + len(a), s.index(b); return s[:i] + novo + s[j:]
+    s = entre(s, "<!-- NF-DUVIDAS -->", "<!-- /NF-DUVIDAS -->", "\n" + "".join(f"            <details><summary>{esc(q)}<span>+</span></summary><p>{esc(a)}</p></details>\n" for q, a in duvidas(len(prods))) + "            ")
+    mapa = {}
+    for cats in re.findall(r'data-menor="([a-z -]+)"', s):
+        ids = [x["id"] for x in prods if x["secao"] in cats.split()]; mapa[cats] = ids
+        m = min([i["preco"] for x in ids for i in EST[x]["itens"] if i["tem"]] or [i["preco"] for x in ids for i in EST[x]["itens"]])
+        s = re.sub(r'(data-menor="%s"><span class="cur">R\$</span><span class="val">)\d+(</span><span class="cent">),\d\d' % re.escape(cats), lambda k: "%s%d%s,%02d" % (k[1], int(m), k[2], round(m * 100) % 100), s)
+    s = entre(s, '<script type="application/json" id="nf-menor">', "</script><!-- /nf-menor -->", json.dumps(mapa, separators=(",", ":")))
+    s = re.sub(r'(<b class="nf-opcoes">)\+\d+', lambda k: k[1] + "+%d" % OPCOES10, s); wr(p, s)
+
 # ------------------------------------------------------------------ 3. llms.txt
 def llms(prods, combos, arts):
     marcas = sorted({p["marca"] for p in prods})
     base = f'''# NF Suplementos
 
-> Loja de suplementos alimentares em Votuporanga, São Paulo, Brasil. Vende whey protein, creatina, pré-treino, termogênicos, géis e vitaminas originais, com o estoque do dia no catálogo. O pedido é feito no catálogo ou pelo WhatsApp (17) 99758-7526. A entrega em Votuporanga é no mesmo dia para pedidos até as 14h, e grátis a partir de R$ 50.
+> Loja de suplementos alimentares em Votuporanga, São Paulo, Brasil. Vende whey protein, creatina, pré-treino, termogênicos, géis e vitaminas originais, com preço, sabor e estoque do dia no site. O pedido é feito no site ou pelo WhatsApp (17) 99758-7526. A entrega em Votuporanga é grátis em qualquer valor, no mesmo dia para pedidos até as 14h, de segunda a sexta.
 
 ## Dados da loja
 - Nome: NF Suplementos (também conhecida como NF Suplementos Votuporanga)
 - Cidade: Votuporanga, SP, Brasil. Atendimento online com entrega; o endereço do estoque é informado pelo WhatsApp para retirada.
 - WhatsApp e telefone: +55 17 99758-7526
 - Horário: segunda a sexta, 9h às 18h; sábado, 9h às 12h
-- Entrega: em Votuporanga, no mesmo dia para pedidos até as 14h, grátis a partir de R$ 50. Quem é de Valentim Gentil ou de outra cidade retira em Votuporanga, com horário combinado pelo WhatsApp; a entrega em casa é só em Votuporanga.
-- Pagamento: Pix, link de pagamento (cartão) ou pagamento na entrega
+- Quem atende: a Fernanda e o Dijalma
+- Entrega: grátis em Votuporanga, em qualquer valor, no mesmo dia para pedidos até as 14h, de segunda a sexta. Quem é de Valentim Gentil ou de outra cidade retira em Votuporanga, com horário combinado pelo WhatsApp; a entrega em casa é só em Votuporanga.
+- Pagamento: Pix, link de pagamento, cartão ou dinheiro na entrega
+- Catálogo: {len(prods)} produtos e mais de {OPCOES10} opções de sabor e tamanho
 - Produtos: originais e lacrados, comprados das marcas ou de distribuidores autorizados
 - Marcas: {", ".join(marcas)}
 - Instagram: https://www.instagram.com/_nfsuplementos
-- Google: {"https://www.google.com/maps/place/?q=place_id:ChIJJ413VvNZvZQRInhUreaYYPE"} (nota 5,0, 117 avaliações em 26/12/2026)
+- Google: {"https://www.google.com/maps/place/?q=place_id:ChIJJ413VvNZvZQRInhUreaYYPE"} (nota 5,0, mais de 100 avaliações)
 
 ## Páginas
-- [Site](https://nfsuplementosvotu.com.br/): como pedir, entrega e perguntas frequentes
-- [Catálogo com preços](https://nfsuplementosvotu.com.br/catalogo/): todos os produtos, por categoria
+- [Site com catálogo e preços](https://nfsuplementosvotu.com.br/): todos os produtos, com sabor, preço e estoque, e as perguntas frequentes
+- [Conheça a loja](https://nfsuplementosvotu.com.br/landing-page/): quem atende, entrega e como funciona
 - [Catálogo em texto](https://nfsuplementosvotu.com.br/llms-full.txt): a lista completa de produtos e preços atualizada
 - [Blog](https://nfsuplementosvotu.com.br/blog/): guias de suplementação
 
 ## Blog
-''' + "\n".join(f'- [{a["h1"]}]({SITE}/blog/{a["slug"]}/): {txt(a["descricao"])}' for a in arts) + "\n"
+''' + "\n".join(f'- [{a["h1"]}]({SITE}/blog/{a["slug"]}/): {txt(a["descricao"])}' for a in arts) + "\n\n## Perguntas frequentes\n" + "".join(f"- {q} {r}\n" for q, r in duvidas(len(prods)))
     full = base + f"\n## Catálogo completo (preços em reais, atualizado em {data_br(HOJE)})\n"
     nomes_secao = {"outubro": "Ofertas do mês", "byopure": "Byopure", "nyer": "Nyer Nutrition", "proteinas": "Proteínas (whey)", "creatina": "Creatina",
                    "pretreino": "Pré-treino", "supercoffee": "SuperCoffee", "sudract": "Sudract (endurance)", "endurance": "Endurance e carboidratos",
@@ -353,7 +370,7 @@ def llms(prods, combos, arts):
 
 # ------------------------------------------------------------------ 4. sitemap
 def sitemap(arts):
-    urls = [(SITE + "/", mudou_em("index.html"), "1.0"), (SITE + "/catalogo/", mudou_em("catalogo/index.html"), "0.9"),
+    urls = [(SITE + "/", mudou_em("index.html"), "1.0"), (SITE + "/landing-page/", mudou_em("landing-page/index.html"), "0.6"),
             (SITE + "/blog/", max(a.get("atualizado", a["publicado"]) for a in arts), "0.8")]
     urls += [(f"{SITE}/blog/{a['slug']}/", a.get("atualizado", a["publicado"]), "0.9" if a.get("pilar") else "0.7") for a in arts]
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
@@ -373,7 +390,7 @@ if __name__ == "__main__":
     for a in arts:
         wr(f"blog/{a['slug']}/index.html", artigo(a, arts))
     wr("blog/index.html", vitrine(arts))
-    guias_da_home(arts)
+    guias_da_home(arts); landing(prods)
     wr("404.html", pagina_404())
     base, full = llms(prods, combos, arts)
     wr("llms.txt", base); wr("llms-full.txt", full)

@@ -1,10 +1,9 @@
 {
- "_leia": "Retrato do estoque (contagem do Djalma, 25/12/2026), no MESMO formato que a funcao nf_catalogo do ERP devolve. Quando o ERP estiver no ar, api passa a /api/loja e este arquivo vira so a reserva.",
+ "_leia": "Retrato do que o NF Finance diz (/api/loja), para o Google e para quando ele estiver fora do ar. Atualizar com tools/loja/atualizar_retrato.py, nunca à mão. gratisAcima em centavos: 0 = entrega grátis em qualquer valor (Nathan e Dijalma, 28/12/2026).",
  "config": {
   "api": "/api/loja",
-  "gratisAcima": 5000,
+  "gratisAcima": 0,
   "taxa": null,
-  "corte_leia": "T29: confirmar dias, corte e janela com o Djalma",
   "entregas": [
    {
     "dias": [
@@ -20,7 +19,9 @@
   ],
   "feriados": [
    "2026-12-24",
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-31",
+   "2027-01-01"
   ],
   "formas": [
    [
@@ -46,8 +47,24 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 109.9
+     "sabor": "Chocotine",
+     "preco": 109.9,
+     "tem": false
+    },
+    {
+     "sabor": "Cookies",
+     "preco": 109.9,
+     "tem": false
+    },
+    {
+     "sabor": "Leitinho",
+     "preco": 109.9,
+     "tem": false
+    },
+    {
+     "sabor": "Morango",
+     "preco": 109.9,
+     "tem": false
     }
    ]
   },
@@ -55,8 +72,29 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 179.9
+     "sabor": "Belgian chocolate",
+     "preco": 179.9,
+     "tem": false
+    },
+    {
+     "sabor": "Churros",
+     "preco": 179.9,
+     "tem": false
+    },
+    {
+     "sabor": "Crème brûlée",
+     "preco": 179.9,
+     "tem": false
+    },
+    {
+     "sabor": "Dulce de leche",
+     "preco": 179.9,
+     "tem": false
+    },
+    {
+     "sabor": "Tiramisu",
+     "preco": 179.9,
+     "tem": false
     }
    ]
   },
@@ -64,8 +102,44 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 199.9
+     "sabor": "Baunilha",
+     "preco": 199.9,
+     "tem": false
+    },
+    {
+     "sabor": "Bombom (Rafaello)",
+     "preco": 199.9,
+     "tem": false
+    },
+    {
+     "sabor": "Cappuccino",
+     "preco": 199.9,
+     "tem": false
+    },
+    {
+     "sabor": "Chocolate",
+     "preco": 199.9,
+     "tem": false
+    },
+    {
+     "sabor": "Chocolate branco",
+     "preco": 199.9,
+     "tem": false
+    },
+    {
+     "sabor": "Cookies'n cream",
+     "preco": 199.9,
+     "tem": false
+    },
+    {
+     "sabor": "Leitinho",
+     "preco": 199.9,
+     "tem": false
+    },
+    {
+     "sabor": "Morango",
+     "preco": 199.9,
+     "tem": false
     }
    ]
   },
@@ -73,8 +147,29 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 189
+     "sabor": "Abacaxi com hortelã",
+     "preco": 189,
+     "tem": false
+    },
+    {
+     "sabor": "Limão",
+     "preco": 189,
+     "tem": false
+    },
+    {
+     "sabor": "Maracujá",
+     "preco": 189,
+     "tem": false
+    },
+    {
+     "sabor": "Pêssego",
+     "preco": 189,
+     "tem": false
+    },
+    {
+     "sabor": "Tangerina",
+     "preco": 189,
+     "tem": false
     }
    ]
   },
@@ -82,8 +177,14 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 299.9
+     "sabor": "Chocolate",
+     "preco": 299.9,
+     "tem": false
+    },
+    {
+     "sabor": "Swiss milk",
+     "preco": 299.9,
+     "tem": false
     }
    ]
   },
@@ -91,8 +192,14 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 174
+     "sabor": "Chocotine",
+     "preco": 174,
+     "tem": false
+    },
+    {
+     "sabor": "Leitinho",
+     "preco": 174,
+     "tem": false
     }
    ]
   },
@@ -100,8 +207,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 319.9
+     "preco": 319.9,
+     "tem": false
     }
    ]
   },
@@ -109,8 +216,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 249.9
+     "preco": 249.9,
+     "tem": false
     }
    ]
   },
@@ -118,8 +225,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 189.9
+     "preco": 189.9,
+     "tem": false
     }
    ]
   },
@@ -127,8 +234,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 129.9
+     "preco": 129.9,
+     "tem": false
     }
    ]
   },
@@ -136,8 +243,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 199
+     "preco": 199,
+     "tem": false
     }
    ]
   },
@@ -145,8 +252,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 219.9
+     "preco": 219.9,
+     "tem": false
     }
    ]
   },
@@ -154,8 +261,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 179
+     "preco": 179,
+     "tem": false
     }
    ]
   },
@@ -163,8 +270,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 79.9
+     "preco": 79.9,
+     "tem": true
     }
    ]
   },
@@ -172,8 +279,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 49.9
+     "preco": 49.9,
+     "tem": true
     }
    ]
   },
@@ -181,8 +288,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 109.9
+     "preco": 109.9,
+     "tem": false
     }
    ]
   },
@@ -190,8 +297,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 85
+     "preco": 85,
+     "tem": false
     }
    ]
   },
@@ -199,8 +306,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 89
+     "preco": 89,
+     "tem": false
     }
    ]
   },
@@ -208,9 +315,9 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Lemon Citrus",
      "preco": 80,
-     "sabor": "Lemon Citrus"
+     "tem": true
     }
    ]
   },
@@ -218,14 +325,14 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Shadow Elixir",
      "preco": 98,
-     "sabor": "Shadow Elixir"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Sweet Blood",
      "preco": 98,
-     "sabor": "Sweet Blood"
+     "tem": true
     }
    ]
   },
@@ -233,9 +340,9 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Energético",
      "preco": 95,
-     "sabor": "Energético"
+     "tem": true
     }
    ]
   },
@@ -243,8 +350,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 85
+     "preco": 85,
+     "tem": false
     }
    ]
   },
@@ -252,8 +359,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 89
+     "preco": 89,
+     "tem": false
     }
    ]
   },
@@ -261,8 +368,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 145
+     "preco": 145,
+     "tem": false
     }
    ]
   },
@@ -270,8 +377,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 89
+     "preco": 89,
+     "tem": false
     }
    ]
   },
@@ -279,8 +386,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 65
+     "preco": 65,
+     "tem": false
     }
    ]
   },
@@ -288,8 +395,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 89
+     "preco": 89,
+     "tem": false
     }
    ]
   },
@@ -297,8 +404,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 119.9
+     "preco": 119.9,
+     "tem": false
     }
    ]
   },
@@ -306,8 +413,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 69.9
+     "preco": 69.9,
+     "tem": true
     }
    ]
   },
@@ -315,8 +422,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 79
+     "preco": 79,
+     "tem": true
     }
    ]
   },
@@ -324,9 +431,14 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Limão com hibisco",
      "preco": 79,
-     "sabor": "Limão com hibisco"
+     "tem": true
+    },
+    {
+     "sabor": "Laranja com hibisco",
+     "preco": 79,
+     "tem": false
     }
    ]
   },
@@ -334,8 +446,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 89
+     "preco": 89,
+     "tem": true
     }
    ]
   },
@@ -343,8 +455,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 33.9
+     "preco": 33.9,
+     "tem": true
     }
    ]
   },
@@ -352,14 +464,14 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Choconilha",
      "preco": 119.9,
-     "sabor": "Choconilha"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Original",
      "preco": 119.9,
-     "sabor": "Original"
+     "tem": true
     }
    ]
   },
@@ -367,14 +479,14 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Creme de avelã",
      "preco": 149.9,
-     "sabor": "Creme de avelã"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Língua de gato",
      "preco": 149.9,
-     "sabor": "Língua de gato"
+     "tem": true
     }
    ]
   },
@@ -382,9 +494,9 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Lajotinha",
      "preco": 209.9,
-     "sabor": "Lajotinha"
+     "tem": true
     }
    ]
   },
@@ -392,9 +504,9 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 3.5,
      "sabor": "Limão",
+     "preco": 3.5,
+     "tem": true,
      "vence_em": "2027-01-31"
     }
    ]
@@ -403,15 +515,15 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 5.2,
      "sabor": "Limão",
+     "preco": 5.2,
+     "tem": true,
      "vence_em": "2027-01-31"
     },
     {
-     "tem": true,
+     "sabor": "Morango com maracujá",
      "preco": 5.2,
-     "sabor": "Morango com maracujá"
+     "tem": true
     }
    ]
   },
@@ -419,8 +531,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 39.2
+     "preco": 39.2,
+     "tem": true
     }
    ]
   },
@@ -428,14 +540,14 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Laranja com morango",
      "preco": 65,
-     "sabor": "Laranja com morango"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Limão",
      "preco": 65,
-     "sabor": "Limão"
+     "tem": true
     }
    ]
   },
@@ -443,24 +555,24 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Freezing Cola (com cafeína)",
      "preco": 13,
-     "sabor": "Freezing Cola (com cafeína)"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Pink Lemonade",
      "preco": 11,
-     "sabor": "Pink Lemonade"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Pitaya",
      "preco": 11,
-     "sabor": "Pitaya"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Tropical Fruit",
      "preco": 11,
-     "sabor": "Tropical Fruit"
+     "tem": true
     }
    ]
   },
@@ -468,9 +580,9 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Guaraná com açaí",
      "preco": 5.8,
-     "sabor": "Guaraná com açaí"
+     "tem": true
     }
    ]
   },
@@ -478,24 +590,24 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Jabuticaba",
      "preco": 9.8,
-     "sabor": "Jabuticaba"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Maracujá",
      "preco": 9.8,
-     "sabor": "Maracujá"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Neutro Fresh",
      "preco": 9.8,
-     "sabor": "Neutro Fresh"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Tropical (com cafeína)",
      "preco": 9.8,
-     "sabor": "Tropical (com cafeína)"
+     "tem": true
     }
    ]
   },
@@ -503,24 +615,24 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "ByoBeef maracujá",
      "preco": 7,
-     "sabor": "ByoBeef maracujá"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Whey 2W chocolate branco",
      "preco": 7,
-     "sabor": "Whey 2W chocolate branco"
+     "tem": true
     },
     {
-     "tem": false,
+     "sabor": "ByoCoffee",
      "preco": 7,
-     "sabor": "ByoCoffee"
+     "tem": false
     },
     {
-     "tem": false,
+     "sabor": "ByoHydro",
      "preco": 7,
-     "sabor": "ByoHydro"
+     "tem": false
     }
    ]
   },
@@ -528,8 +640,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 5.8
+     "preco": 5.8,
+     "tem": false
     }
    ]
   },
@@ -537,8 +649,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 11.9
+     "preco": 11.9,
+     "tem": false
     }
    ]
   },
@@ -546,8 +658,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 44
+     "preco": 44,
+     "tem": false
     }
    ]
   },
@@ -555,8 +667,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 6.9
+     "preco": 6.9,
+     "tem": false
     }
    ]
   },
@@ -564,8 +676,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 3.5
+     "preco": 3.5,
+     "tem": false
     }
    ]
   },
@@ -573,8 +685,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 12
+     "preco": 12,
+     "tem": false
     }
    ]
   },
@@ -582,8 +694,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 13
+     "preco": 13,
+     "tem": false
     }
    ]
   },
@@ -591,8 +703,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 65
+     "preco": 65,
+     "tem": true
     }
    ]
   },
@@ -600,8 +712,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 59
+     "preco": 59,
+     "tem": true
     }
    ]
   },
@@ -609,8 +721,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 79
+     "preco": 79,
+     "tem": false
     }
    ]
   },
@@ -618,9 +730,9 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Maracujá",
      "preco": 99,
-     "sabor": "Maracujá"
+     "tem": true
     }
    ]
   },
@@ -628,8 +740,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 44.9
+     "preco": 44.9,
+     "tem": true
     }
    ]
   },
@@ -637,8 +749,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 69
+     "preco": 69,
+     "tem": true
     }
    ]
   },
@@ -646,8 +758,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 39
+     "preco": 39,
+     "tem": true
     }
    ]
   },
@@ -655,8 +767,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 39
+     "preco": 39,
+     "tem": true
     }
    ]
   },
@@ -664,8 +776,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 129
+     "preco": 129,
+     "tem": false
     }
    ]
   },
@@ -673,8 +785,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 59
+     "preco": 59,
+     "tem": true
     }
    ]
   },
@@ -682,8 +794,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 45
+     "preco": 45,
+     "tem": true
     }
    ]
   },
@@ -691,8 +803,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 39.9
+     "preco": 39.9,
+     "tem": true
     }
    ]
   },
@@ -700,8 +812,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 43
+     "preco": 43,
+     "tem": true
     }
    ]
   },
@@ -709,8 +821,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 45
+     "preco": 45,
+     "tem": false
     }
    ]
   },
@@ -718,8 +830,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 86
+     "preco": 86,
+     "tem": false
     }
    ]
   },
@@ -727,8 +839,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 69
+     "preco": 69,
+     "tem": false
     }
    ]
   },
@@ -736,8 +848,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 109.9
+     "preco": 109.9,
+     "tem": false
     }
    ]
   },
@@ -745,8 +857,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 79
+     "preco": 79,
+     "tem": false
     }
    ]
   },
@@ -754,8 +866,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 84.9
+     "preco": 84.9,
+     "tem": false
     }
    ]
   },
@@ -763,8 +875,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 35
+     "preco": 35,
+     "tem": false
     }
    ]
   },
@@ -772,8 +884,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 39
+     "preco": 39,
+     "tem": false
     }
    ]
   },
@@ -781,8 +893,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 65
+     "preco": 65,
+     "tem": false
     }
    ]
   },
@@ -790,8 +902,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 69
+     "preco": 69,
+     "tem": true
     }
    ]
   },
@@ -799,14 +911,14 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Chocolate",
      "preco": 114.9,
-     "sabor": "Chocolate"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Morango",
      "preco": 114.9,
-     "sabor": "Morango"
+     "tem": true
     }
    ]
   },
@@ -814,8 +926,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 45
+     "preco": 45,
+     "tem": false
     }
    ]
   },
@@ -823,8 +935,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 45
+     "preco": 45,
+     "tem": false
     }
    ]
   },
@@ -832,8 +944,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 49.9
+     "preco": 49.9,
+     "tem": false
     }
    ]
   },
@@ -841,8 +953,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 9.9
+     "preco": 9.9,
+     "tem": false
     }
    ]
   },
@@ -850,8 +962,8 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
-     "preco": 15
+     "preco": 15,
+     "tem": true
     }
    ]
   },
@@ -859,19 +971,19 @@
    "tem": true,
    "itens": [
     {
-     "tem": true,
+     "sabor": "Tamanho GG",
      "preco": 29.9,
-     "sabor": "Tamanho GG"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Tamanho M",
      "preco": 29.9,
-     "sabor": "Tamanho M"
+     "tem": true
     },
     {
-     "tem": true,
+     "sabor": "Tamanho P",
      "preco": 29.9,
-     "sabor": "Tamanho P"
+     "tem": true
     }
    ]
   },
@@ -879,8 +991,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 20
+     "preco": 20,
+     "tem": false
     }
    ]
   },
@@ -888,8 +1000,8 @@
    "tem": false,
    "itens": [
     {
-     "tem": false,
-     "preco": 25
+     "preco": 25,
+     "tem": false
     }
    ]
   }

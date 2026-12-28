@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Fiscal de contradição (28/12/2026). O Nathan: "tudo tem que conversar, não dá pra falar uma coisa e depois fazer outra".
+Lê todas as páginas públicas e recusa texto que contraria a ficha da loja (tools/loja/ficha.json, duvidas.json e estoque.json).
+  python3 tools/conferir_textos.py        roda antes de publicar; sai com 1 se achar problema"""
+import glob, html, json, os, re, sys
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); rd = lambda p: open(os.path.join(R, p), encoding="utf-8").read()
+E = json.loads(rd("tools/loja/estoque.json")); N = len(E["produtos"]); O = sum(len(v["itens"]) for v in E["produtos"].values()) // 10 * 10; livre = E["config"]["gratisAcima"] == 0
+P = sorted(set(["index.html", "landing-page/index.html", "bio/index.html", "404.html", "llms.txt", "llms-full.txt", "catalogo/fichas.json"] + [os.path.relpath(f, R) for f in glob.glob(R + "/blog/**/*.html", recursive=True) + glob.glob(R + "/catalogo/*/index.html")]))
+RUIM = [(r"n[ãa]o [ée] bot|atendimento humano|fernanda est[áa] online|falar com a fernanda", "a Lia vai atender e o Dijalma também"), (r"nota fiscal inclu|com nota fiscal|lacrado e nota", "nota só a partir de janeiro"), (r"parceira oficial|loja oficial da byopure", 'a Byopure escreve "loja parceira"'),
+        (r"\+ ?200 produtos|mais de 200|200 produtos", "são %d produtos" % N), (r"(?<!mais de )\b\d{3} avalia[çc][õo]es", 'usar "mais de 100"'), (r"s[áa]bado(?:, | )(?:das )?8h|8h às 1[89]h|até as 16h", "horário antigo"), (r"dr\.? ?peanut|nutrata", "marca que saiu"), (r"[^/]nfsuplementosvotu\.com\.br/catalogo(?![/\w])|href=\"/catalogo/?[\"#?]", "o catálogo é a página inicial")]
+RUIM += [(r"a partir de R\$ ?50(?![,.]?\d)|acima de R\$ ?50(?![,.]?\d)", "a entrega é grátis em qualquer valor")] if livre else [(r"gr[áa]tis em qualquer valor", "a entrega grátis tem mínimo")]
+n = 0
+for p in P:
+    bruto = rd(p); s = re.sub(r"\s+", " ", html.unescape(bruto)); limpo = re.sub(r"<script(?![^>]*json).*?</script>|<style.*?</style>", "", s, flags=re.S | re.I); texto = re.sub(r"<[^>]+>", " ", limpo)
+    for rx, por in RUIM:
+        for m in re.finditer(rx, limpo if "href" in rx else limpo + " " + texto, re.I):
+            t = limpo if "href" in rx else limpo + " " + texto; print(f"{p}: ...{t[max(0, m.start() - 45):m.end() + 35]}...  ({por})"); n += 1; break
+    for q in re.findall(r"(\d+) produtos (?:e mais|originais)", texto): 
+        if int(q) != N: print(f"{p}: diz {q} produtos, são {N}"); n += 1
+    for q in re.findall(r"mais de (\d+) opções", texto):
+        if int(q) != O: print(f"{p}: diz mais de {q} opções, são {O}"); n += 1
+    if "—" in texto and not p.startswith("blog"): print(f"{p}: travessão"); n += 1
+print(f"{len(P)} páginas lidas, {n} contradições"); sys.exit(1 if n else 0)

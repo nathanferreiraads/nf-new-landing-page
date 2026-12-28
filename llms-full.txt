@@ -1,36 +1,52 @@
 # NF Suplementos
 
-> Loja de suplementos alimentares em Votuporanga, São Paulo, Brasil. Vende whey protein, creatina, pré-treino, termogênicos, géis e vitaminas originais, com o estoque do dia no catálogo. O pedido é feito no catálogo ou pelo WhatsApp (17) 99758-7526. A entrega em Votuporanga é no mesmo dia para pedidos até as 14h, e grátis a partir de R$ 50.
+> Loja de suplementos alimentares em Votuporanga, São Paulo, Brasil. Vende whey protein, creatina, pré-treino, termogênicos, géis e vitaminas originais, com preço, sabor e estoque do dia no site. O pedido é feito no site ou pelo WhatsApp (17) 99758-7526. A entrega em Votuporanga é grátis em qualquer valor, no mesmo dia para pedidos até as 14h, de segunda a sexta.
 
 ## Dados da loja
 - Nome: NF Suplementos (também conhecida como NF Suplementos Votuporanga)
 - Cidade: Votuporanga, SP, Brasil. Atendimento online com entrega; o endereço do estoque é informado pelo WhatsApp para retirada.
 - WhatsApp e telefone: +55 17 99758-7526
 - Horário: segunda a sexta, 9h às 18h; sábado, 9h às 12h
-- Entrega: em Votuporanga, no mesmo dia para pedidos até as 14h, grátis a partir de R$ 50. Quem é de Valentim Gentil ou de outra cidade retira em Votuporanga, com horário combinado pelo WhatsApp; a entrega em casa é só em Votuporanga.
-- Pagamento: Pix, link de pagamento (cartão) ou pagamento na entrega
+- Quem atende: a Fernanda e o Dijalma
+- Entrega: grátis em Votuporanga, em qualquer valor, no mesmo dia para pedidos até as 14h, de segunda a sexta. Quem é de Valentim Gentil ou de outra cidade retira em Votuporanga, com horário combinado pelo WhatsApp; a entrega em casa é só em Votuporanga.
+- Pagamento: Pix, link de pagamento, cartão ou dinheiro na entrega
+- Catálogo: 83 produtos e mais de 120 opções de sabor e tamanho
 - Produtos: originais e lacrados, comprados das marcas ou de distribuidores autorizados
 - Marcas: Body Action, Byopure, Caffeine Army, Darkness, Dobro, Dowmith, Dux Nutrition, Integralmédica, NF Suplementos, NewNutrition, Nutra Gold, Nutrition, Nyer Nutrition, Probiótica, Sudract, Venom Labs, Z2
 - Instagram: https://www.instagram.com/_nfsuplementos
-- Google: https://www.google.com/maps/place/?q=place_id:ChIJJ413VvNZvZQRInhUreaYYPE (nota 5,0, 117 avaliações em 26/12/2026)
+- Google: https://www.google.com/maps/place/?q=place_id:ChIJJ413VvNZvZQRInhUreaYYPE (nota 5,0, mais de 100 avaliações)
 
 ## Páginas
-- [Site](https://nfsuplementosvotu.com.br/): como pedir, entrega e perguntas frequentes
-- [Catálogo com preços](https://nfsuplementosvotu.com.br/catalogo/): todos os produtos, por categoria
+- [Site com catálogo e preços](https://nfsuplementosvotu.com.br/): todos os produtos, com sabor, preço e estoque, e as perguntas frequentes
+- [Conheça a loja](https://nfsuplementosvotu.com.br/landing-page/): quem atende, entrega e como funciona
 - [Catálogo em texto](https://nfsuplementosvotu.com.br/llms-full.txt): a lista completa de produtos e preços atualizada
 - [Blog](https://nfsuplementosvotu.com.br/blog/): guias de suplementação
 
 ## Blog
 - [Guia de suplementos para quem treina: whey, creatina e pré-treino](https://nfsuplementosvotu.com.br/blog/guia-de-suplementos/): O que é whey, creatina e pré-treino, para que serve cada um, quanto tomar e como montar o básico sem gastar à toa. Guia da NF Suplementos, Votuporanga-SP.
-- [Onde comprar suplementos originais em Votuporanga?](https://nfsuplementosvotu.com.br/blog/onde-comprar-suplementos-em-votuporanga/): Whey, creatina e pré-treino originais em Votuporanga-SP com entrega no mesmo dia, grátis a partir de R$ 50: como funciona o pedido pelo WhatsApp, marcas, horários e pagamento.
+- [Onde comprar suplementos originais em Votuporanga?](https://nfsuplementosvotu.com.br/blog/onde-comprar-suplementos-em-votuporanga/): Whey, creatina e pré-treino originais em Votuporanga-SP com entrega grátis no mesmo dia: como funciona o pedido pelo WhatsApp, marcas, horários e pagamento.
 - [Como tomar creatina: quanto, quando e por quanto tempo?](https://nfsuplementosvotu.com.br/blog/como-tomar-creatina/): A dose certa de creatina é de 3 a 5 g por dia, todos os dias, inclusive sem treino. Veja quando tomar, se precisa de saturação, se retém líquido e qual escolher.
 - [Qual whey protein escolher: concentrado, isolado ou hidrolisado?](https://nfsuplementosvotu.com.br/blog/qual-whey-protein-escolher/): A diferença entre whey concentrado, isolado e hidrolisado, qual vale para quem tem intolerância à lactose e como ler o rótulo para não pagar caro por pouca proteína.
 - [Como saber se o suplemento é original ou falsificado?](https://nfsuplementosvotu.com.br/blog/como-saber-se-suplemento-e-original/): Os 7 sinais de whey e creatina falsificados: preço, lacre, rótulo, lote e validade. Veja o que conferir no pote e o que fazer se desconfiar.
-- [Onde comprar Byopure em Votuporanga?](https://nfsuplementosvotu.com.br/blog/byopure-em-votuporanga/): A NF Suplementos é a loja parceira oficial da Byopure em Votuporanga-SP. Whey Crazyness, 2W, Byohydro, creatina e pré-treinos originais com entrega no mesmo dia, grátis a partir de R$ 50.
+- [Onde comprar Byopure em Votuporanga?](https://nfsuplementosvotu.com.br/blog/byopure-em-votuporanga/): A NF Suplementos é a loja parceira da Byopure em Votuporanga-SP. Whey Crazyness, 2W, Byohydro, creatina e pré-treinos originais com entrega grátis no mesmo dia.
 - [Vai começar na academia em Votuporanga? O que tomar primeiro](https://nfsuplementosvotu.com.br/blog/suplementos-para-iniciantes-na-academia-votuporanga/): Creatina, whey ou pré-treino: em que ordem comprar, quanto usar e o que deixar para depois. Guia para quem começa a treinar em Votuporanga-SP.
 - [Pré-treino: para que serve, quando tomar e quem deve evitar?](https://nfsuplementosvotu.com.br/blog/pre-treino-para-que-serve/): O pré-treino dá disposição e foco pela cafeína. Veja quanto tempo antes tomar, o limite de cafeína por dia, se tira o sono, quem deve evitar e como escolher.
 - [Gel de carboidrato: quando tomar e quantos levar na corrida?](https://nfsuplementosvotu.com.br/blog/gel-de-carboidrato-quando-tomar/): Treino acima de 1 hora pede de 30 a 60 g de carboidrato por hora. Veja quando tomar o gel, quantos levar, se precisa de água e quando usar com cafeína.
 - [Super Coffee ou ByoCoffe: qual café funcional escolher?](https://nfsuplementosvotu.com.br/blog/super-coffee-ou-byocoffe/): Compare Super Coffee e ByoCoffe: cafeína, ingredientes, número de doses e preço por dose. Veja também como tomar, se emagrece e quem deve evitar.
+
+## Perguntas frequentes
+- Como faço o pedido? Escolha os produtos e os sabores aqui no site, toque em Ver pedido, preencha seu nome, o WhatsApp e a forma de pagamento e envie. A mensagem chega pronta no WhatsApp da loja, e a gente confirma com você. Se preferir, chame direto no (17) 99758-7526.
+- Vocês entregam no mesmo dia em Votuporanga? Sim. De segunda a sexta, pedido feito até as 14h chega no mesmo dia, nos produtos com o selo Pronta entrega. Depois desse horário, chega no próximo dia de entrega.
+- Quanto custa a entrega? A entrega é grátis em Votuporanga, em qualquer valor.
+- Como escolho o sabor? Toque em Escolher sabor. Aparecem os sabores que tem na loja, e o que acabou fica marcado como esgotado. Se o seu acabou, toque em Me avise quando chegar.
+- Quais as formas de pagamento? Pix, link de pagamento, cartão na entrega ou dinheiro na entrega. Você escolhe ao fechar o pedido, e nada é cobrado nesta página.
+- Qual o horário de atendimento? Segunda a sexta, das 9h às 18h, e sábado, das 9h às 12h.
+- Quem atende? A Fernanda e o Dijalma. O atendimento é pelo WhatsApp, e a gente ajuda você a escolher.
+- Os suplementos são originais? Sim. Todos os produtos são originais e lacrados, comprados das marcas ou de distribuidores autorizados. A NF é loja parceira da Byopure em Votuporanga, na lista do site da marca.
+- Quais marcas vocês trabalham? Byopure, Dux, Nutra Gold, Caffeine Army, Dowmith, Sudract, Z2, Dobro, Body Action, Integralmédica, Darkness, Probiótica, Nyer e outras. São 83 produtos e mais de 120 opções de sabor e tamanho no catálogo.
+- Vocês têm loja física? O atendimento é pelo site e pelo WhatsApp, com estoque em Votuporanga-SP e entrega na sua casa. Prefere retirar? O endereço é passado pelo WhatsApp, com horário combinado.
+- Quem é de Valentim Gentil ou de outra cidade consegue comprar? Sim, com retirada em Votuporanga. Monte o pedido no site e combine o horário pelo WhatsApp. A entrega em casa é só em Votuporanga.
+- A NF Suplementos é confiável? A loja tem nota 5,0 no Google, com mais de 100 avaliações, e aparece na lista de lojas parceiras do site da Byopure. Todo produto sai lacrado, e dá para pagar na entrega.
 
 ## Catálogo completo (preços em reais, atualizado em 28 de dezembro de 2026)
 
