@@ -32,7 +32,7 @@ assert set(EST) == set(POR_ID), set(EST) ^ set(POR_ID)
 
 FAQ = [
  ("Como funciona o pedido pelo catálogo?",
-  "Escolha os produtos e os sabores, abra Ver pedido, preencha o endereço e a forma de pagamento e toque em Enviar pedido no WhatsApp. A loja recebe tudo pronto e confirma com você."),
+  "Escolha os produtos e os sabores, abra Ver pedido, preencha o endereço e a forma de pagamento e toque em Enviar no WhatsApp. A loja recebe tudo pronto e confirma com você."),
  ("Como escolho o sabor?",
   "Toque em Escolher sabor. Aparecem os sabores que tem na loja, e o que acabou fica marcado como esgotado."),
  ("Vocês entregam no mesmo dia em Votuporanga?",
@@ -204,17 +204,19 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 </footer>
 
 <button type="button" class="barra" id="barra" hidden aria-haspopup="dialog" aria-controls="pedido">
-<span class="barra-n" id="barra-n">0</span><span class="barra-t">Ver pedido</span><span class="barra-v" id="barra-v">R$ 0,00</span>
+<span class="barra-n" id="barra-n">0</span><span class="barra-t">Ver pedido</span><span class="barra-v" id="barra-v">R$ 0,00</span><small id="barra-g"></small>
 </button>
 
 <div class="fundo" id="fundo" hidden></div>
 <aside class="pedido" id="pedido" role="dialog" aria-modal="true" aria-labelledby="t-pedido" hidden>
-<header class="pedido-h"><h2 id="t-pedido">Seu pedido</h2><button type="button" class="fechar" id="fechar" aria-label="Fechar o pedido">×</button></header>
+<header class="pedido-h"><i class="alca" aria-hidden="true"></i><button type="button" class="volta" id="voltar" aria-label="Voltar aos produtos do pedido" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="t-pedido">Seu pedido</h2><button type="button" class="fechar" id="fechar" aria-label="Fechar o pedido">×</button></header>
 <div class="pedido-corpo">
 <p class="pedido-vazio" id="pedido-vazio">Seu pedido está vazio. Escolha os produtos no catálogo.</p>
-<div class="gratis" id="gratis" hidden><p id="gratis-t"></p><div class="gratis-b"><i id="gratis-i"></i></div><div class="gratis-add" id="gratis-add"></div></div>
-<div id="passo1"><ul class="itens" id="itens"></ul>
-<label class="campo" id="obs-caixa" hidden><span>Observação (opcional)</span><textarea id="obs" rows="2" maxlength="200" placeholder="Ex.: deixar na portaria"></textarea></label></div>
+<div id="passo1"><div class="gratis" id="gratis" hidden><p id="gratis-t"></p><div class="gratis-b"><i id="gratis-i"></i></div><div class="gratis-add" id="gratis-add"></div></div>
+<ul class="itens" id="itens"></ul>
+<button type="button" class="mais-prod" id="mais-prod">+ Adicionar mais produtos</button>
+<label class="campo" id="obs-caixa" hidden><span>Observação (opcional)</span><textarea id="obs" rows="2" maxlength="200" placeholder="Ex.: deixar na portaria"></textarea></label>
+<button type="button" class="limpar" id="limpar">Esvaziar pedido</button></div>
 <div id="passo2" hidden>
 <p class="quando" id="quando"></p>
 <label class="campo" id="cx-nome"><span>Nome</span><input id="f-nome" autocomplete="name" maxlength="80"><small class="erro" id="e-nome" role="alert"></small></label>
@@ -230,23 +232,22 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 </div>
 </div>
 <footer class="pedido-pe" id="pedido-pe" hidden>
-<p class="linha"><span>Produtos</span><span id="lin-prod"></span></p><p class="linha"><span>Entrega</span><span id="lin-frete"></span></p>
-<p class="total"><span>Total</span><strong id="total">R$ 0,00</strong></p>
 <small class="erro" id="e-geral" role="alert"></small>
+<div class="pe-linha"><p class="total"><span id="lin-frete"></span><strong id="total">R$ 0,00</strong></p>
 <button type="button" class="enviar azul" id="continuar">Continuar</button>
-<button type="button" class="enviar" id="conferir" hidden>{WA_SVG}Enviar pedido no WhatsApp</button>
-<a class="enviar" id="enviar" href="{wa("Olá! Quero fazer um pedido pelo catálogo.")}" target="_blank" rel="noopener" hidden>{WA_SVG}Enviar pedido no WhatsApp</a>
-<button type="button" class="limpar" id="voltar" hidden>Voltar aos produtos</button><button type="button" class="limpar" id="limpar">Esvaziar pedido</button>
+<button type="button" class="enviar" id="conferir" hidden>{WA_SVG}<span>Enviar no WhatsApp</span></button>
+<a class="enviar" id="enviar" href="{wa("Olá! Quero fazer um pedido pelo catálogo.")}" target="_blank" rel="noopener" hidden>{WA_SVG}<span>Enviar no WhatsApp</span></a></div>
 </footer>
 </aside>
-<aside class="pedido" id="sabores" role="dialog" aria-modal="true" aria-labelledby="t-sabores" hidden>
-<header class="pedido-h"><h2 id="t-sabores"></h2><button type="button" class="fechar" aria-label="Fechar os sabores">×</button></header>
-<div class="pedido-corpo"><img class="sab-img" id="sab-img" alt="" src="logo-nf.svg"><ul class="sab-lista" id="sab-lista"></ul></div>
-<footer class="pedido-pe"><button type="button" class="enviar azul" id="sab-ok">Pronto</button></footer></aside>
 <aside class="pedido popup" id="pop" role="dialog" aria-modal="true" aria-labelledby="t-pop" hidden>
-<header class="pedido-h"><h2 id="t-pop"></h2><button type="button" class="fechar" aria-label="Fechar a ficha">×</button></header>
-<div class="pedido-corpo"><div class="pop-topo"><span class="pop-img"><img id="pop-img" alt="" width="92" height="92" src="logo-nf.svg"></span><div><strong id="pop-preco"></strong><p id="pop-info"></p></div></div><div id="pop-ficha" aria-live="polite"></div></div>
-<footer class="pedido-pe"><button type="button" class="pop-tab" id="pop-tab">Ver tabela nutricional</button><div class="acao" id="pop-acao"></div></footer></aside>
+<i class="alca" aria-hidden="true"></i><button type="button" class="fechar" aria-label="Fechar o produto">×</button>
+<div class="pedido-corpo"><div class="pop-foto"><img id="pop-img" alt="" width="440" height="440" src="logo-nf.svg"></div>
+<div class="pop-cab"><h2 id="t-pop"></h2><p class="pop-desc" id="pop-desc"></p><p class="pop-val"><span id="pop-preco"></span><span id="pop-info"></span></p></div>
+<div class="pop-sab" id="pop-sab" hidden><h3 id="t-sab">Escolha o sabor</h3><ul class="sab-lista" id="sab-lista"></ul></div>
+<div class="abas" id="abas"><button type="button" id="aba-b" aria-pressed="true">Benefícios</button><button type="button" id="aba-t" aria-pressed="false">Tabela nutricional</button></div>
+<div id="pop-ficha"></div></div>
+<footer class="pedido-pe"><div class="pop-gratis" id="pop-gratis" hidden><span id="pop-gratis-t" role="status"></span><div class="gratis-b"><i id="pop-gratis-i"></i></div></div>
+<div class="pe-linha"><div class="acao" id="pop-acao"></div><button type="button" class="ver" id="pop-ver" hidden></button></div></footer></aside>
 
 <script type="application/json" id="loja">{json.dumps(dict(config={k: v for k, v in LOJA["config"].items() if k != "corte_leia"}, produtos=EST), ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>
 <script src="entrega.js" defer></script>

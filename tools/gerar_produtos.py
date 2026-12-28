@@ -134,4 +134,6 @@ if __name__ == "__main__":
     for i in LISTA:
         f = FI.get(i); ll += f"- [{PROD[i]['falado']}]({SITE}/catalogo/{i}/)" + (f": {f['o_que_e']} Porção {f['porcao']}: " + ", ".join(f"{x[0]} {x[1]}" for x in f["tabela"][:8]) + "." if f else "") + "\n"
     open(os.path.join(RAIZ, "llms-full.txt"), "w", encoding="utf-8").write(ll)
+    # o catalogo busca os textos de todos os produtos de uma vez, com a pagina parada: a janela do produto abre pronta
+    fj = json.dumps({i: re.sub(r"\s*\n\s*", "", ficha(i)).replace(' id="ficha-texto"', "") for i in LISTA}, ensure_ascii=False, separators=(",", ":")); open(os.path.join(RAIZ, "catalogo/fichas.json"), "w", encoding="utf-8").write(fj)
     print("ok: %d paginas de produto, %d com tabela, media %d KB" % (len(LISTA), sum(i in FI for i in LISTA), tam // len(LISTA) // 1024))
