@@ -12,6 +12,7 @@ async function rpc(caminho, corpo) {
 }
 const vezes = new Map(); // freio simples por endereço e por assunto, a cada 10 minutos (vale por instância da função)
 function passou(quem, max) { const t = Date.now(), v = (vezes.get(quem) || []).filter((x) => t - x < 6e5); if (vezes.size > 5000) for (const [k, l] of vezes) if (!l.some((x) => t - x < 6e5)) vezes.delete(k); vezes.set(quem, v); if (v.length >= max) return true; v.push(t); return false; }
+const gente = (v) => txt(v, 60).replace(/[^\p{L}\p{M} .'-]/gu, "").replace(/\s+/g, " ").trim(); // nome é só letra: ele é lido pela equipe e pelo Claude do dono
 const txt = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, n);
 
 // a loja do site e a primeira empresa, gravada pelo gatilho do banco (nf_abertura, que usuario nenhum le nem escreve).
@@ -43,11 +44,11 @@ export default async (req, ctx) => {
   // a pessoa pôs nome e WhatsApp e ainda não enviou: a loja fica sabendo se ela parar no meio (nf_carrinhos). A página não espera a resposta
   if (b.acao === "carrinho") {
     if (passou("c " + ip, 40)) return resp(429, {});
-    try { const r = await rpc("rpc/nf_salvar_carrinho", { p_company: empresa, p: { chave: txt(b.chave, 80), nome: txt(b.cliente?.nome, 80), telefone: txt(b.cliente?.telefone, 20), itens, origem: createHash("sha256").update(E("NF_ERP_CHAVE") + ip).digest("hex").slice(0, 20) } }); return resp(r.ok ? 200 : 422, { ok: r.ok }); } catch { return resp(503, {}); }
+    try { const r = await rpc("rpc/nf_salvar_carrinho", { p_company: empresa, p: { chave: txt(b.chave, 80), nome: gente(b.cliente?.nome), telefone: txt(b.cliente?.telefone, 20), itens, origem: createHash("sha256").update(E("NF_ERP_CHAVE") + ip).digest("hex").slice(0, 20) } }); return resp(r.ok ? 200 : 422, { ok: r.ok }); } catch { return resp(503, {}); }
   }
   if (passou("p " + ip, 6)) return resp(429, { recado: "Muitos pedidos seguidos. Chame a gente no WhatsApp." });
   const e = b.entrega || {}, g = b.pagamento || {}, formas = { pix: "pix", cartao: "credito", link: "link", dinheiro: "dinheiro" };
-  const p = { chave: txt(b.chave, 80), canal: "site", observacao: txt(b.observacao, 400), cliente: { nome: txt(b.cliente?.nome, 80), telefone: txt(b.cliente?.telefone, 20) },
+  const p = { chave: txt(b.chave, 80), canal: "site", observacao: txt(b.observacao, 400), cliente: { nome: gente(b.cliente?.nome), telefone: txt(b.cliente?.telefone, 20) },
     entrega: { tipo: "entrega", cidade: e.cidade === "outra" ? "outra" : "Votuporanga", rua: txt(e.rua, 120), numero: txt(e.numero, 12), bairro: txt(e.bairro, 80), referencia: txt(e.referencia, 120), previsao: txt(e.previsao, 10) },
     pagamento: { forma: formas[g.forma] || "", quando: g.quando === "antes" ? "antes" : "na_entrega", troco: txt(g.troco, 20) }, itens };
   try {
