@@ -212,7 +212,7 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <aside class="pedido" id="pedido" role="dialog" aria-modal="true" aria-labelledby="t-pedido" hidden>
 <header class="pedido-h"><i class="alca" aria-hidden="true"></i><button type="button" class="volta" id="voltar" aria-label="Voltar aos produtos do pedido" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="t-pedido">Seu pedido</h2><button type="button" class="fechar" id="fechar" aria-label="Fechar o pedido">×</button></header>
 <div class="pedido-corpo">
-<p class="pedido-vazio" id="pedido-vazio">Seu pedido está vazio. Escolha os produtos no catálogo.</p>
+<p class="pedido-vazio" id="pedido-vazio"><b id="acabou" role="alert"></b>Seu pedido está vazio. Escolha os produtos no catálogo.</p>
 <div id="passo1"><div class="gratis" id="gratis" hidden><p id="gratis-t"></p><div class="gratis-b"><i id="gratis-i"></i></div><div class="gratis-add" id="gratis-add"></div></div>
 <ul class="itens" id="itens"></ul>
 <button type="button" class="mais-prod" id="mais-prod">+ Adicionar mais produtos</button>
@@ -221,7 +221,7 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <div id="passo2" hidden>
 <p class="quando" id="quando"></p>
 <label class="campo" id="cx-nome"><span>Nome</span><input id="f-nome" autocomplete="name" maxlength="80"><small class="erro" id="e-nome" role="alert"></small></label>
-<label class="campo" id="cx-tel"><span>WhatsApp com DDD</span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(17) 99999-9999" aria-describedby="d-tel"><small class="erro" id="e-tel" role="alert"></small><small class="dica" id="d-tel">Se você parar no meio, a gente pode te chamar por aqui para ajudar.</small></label>
+<label class="campo" id="cx-tel"><span>WhatsApp com DDD</span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(17) 99999-9999"><small class="erro" id="e-tel" role="alert"></small></label>
 <label class="campo"><span>Onde entregar</span><select id="f-cidade"><option value="votu">Votuporanga</option><option value="outra">Outra cidade da região</option></select></label>
 <div role="group" aria-labelledby="r-end"><p class="dica end" id="r-end"><b>Endereço</b> (opcional: se preferir, passe no WhatsApp)</p>
 <div class="dupla"><label class="campo"><span>Rua</span><input id="f-rua" autocomplete="address-line1" maxlength="120"></label>

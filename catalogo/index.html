@@ -185,7 +185,7 @@ body.buscando .ofertas{display:none}
 .pedido-h{position:relative;display:flex;align-items:center;gap:10px;padding:18px 14px 10px 18px}
 .pedido-h h2{flex:1;margin:0;font:800 21px/1.1 var(--texto);font-size:clamp(18px,5.2vw,21px);letter-spacing:-.02em}
 .pedido-corpo{overflow-y:auto;overscroll-behavior:contain;padding:0 18px 12px;flex:1;-webkit-overflow-scrolling:touch}
-.pedido-vazio{color:var(--cinza);padding:6px 0 14px;margin:0}
+.pedido-vazio{color:var(--cinza);padding:6px 0 14px;margin:0}.pedido-vazio b{display:block;color:var(--preto);margin:0 0 6px}.pedido-vazio b:empty{display:none}
 .pedido-pe{padding:10px 16px max(12px,env(safe-area-inset-bottom));border-top:1px solid #E0E5F5;background:#fff}
 .pe-linha{display:flex;align-items:center;gap:12px}
 .itens{list-style:none;margin:0;padding:0}
@@ -1615,7 +1615,7 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <aside class="pedido" id="pedido" role="dialog" aria-modal="true" aria-labelledby="t-pedido" hidden>
 <header class="pedido-h"><i class="alca" aria-hidden="true"></i><button type="button" class="volta" id="voltar" aria-label="Voltar aos produtos do pedido" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="t-pedido">Seu pedido</h2><button type="button" class="fechar" id="fechar" aria-label="Fechar o pedido">×</button></header>
 <div class="pedido-corpo">
-<p class="pedido-vazio" id="pedido-vazio">Seu pedido está vazio. Escolha os produtos no catálogo.</p>
+<p class="pedido-vazio" id="pedido-vazio"><b id="acabou" role="alert"></b>Seu pedido está vazio. Escolha os produtos no catálogo.</p>
 <div id="passo1"><div class="gratis" id="gratis" hidden><p id="gratis-t"></p><div class="gratis-b"><i id="gratis-i"></i></div><div class="gratis-add" id="gratis-add"></div></div>
 <ul class="itens" id="itens"></ul>
 <button type="button" class="mais-prod" id="mais-prod">+ Adicionar mais produtos</button>
@@ -1624,7 +1624,7 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <div id="passo2" hidden>
 <p class="quando" id="quando"></p>
 <label class="campo" id="cx-nome"><span>Nome</span><input id="f-nome" autocomplete="name" maxlength="80"><small class="erro" id="e-nome" role="alert"></small></label>
-<label class="campo" id="cx-tel"><span>WhatsApp com DDD</span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(17) 99999-9999" aria-describedby="d-tel"><small class="erro" id="e-tel" role="alert"></small><small class="dica" id="d-tel">Se você parar no meio, a gente pode te chamar por aqui para ajudar.</small></label>
+<label class="campo" id="cx-tel"><span>WhatsApp com DDD</span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(17) 99999-9999"><small class="erro" id="e-tel" role="alert"></small></label>
 <label class="campo"><span>Onde entregar</span><select id="f-cidade"><option value="votu">Votuporanga</option><option value="outra">Outra cidade da região</option></select></label>
 <div role="group" aria-labelledby="r-end"><p class="dica end" id="r-end"><b>Endereço</b> (opcional: se preferir, passe no WhatsApp)</p>
 <div class="dupla"><label class="campo"><span>Rua</span><input id="f-rua" autocomplete="address-line1" maxlength="120"></label>

@@ -1,5 +1,6 @@
 /* NF Suplementos · loja (26/12/2026). O estoque vem do bloco #loja da página (retrato) e, com o ERP no ar, de /api/loja.
-   Nunca mostra quantidade. Preço da página é só para o cliente ver: quem calcula de verdade é o servidor (nf_criar_pedido).
+   Nunca mostra quantidade. O pedido vai SÓ para o WhatsApp (Nathan, 28/12/2026): no NF Finance entra a venda, lançada no Caixa
+   depois de entregue, com o valor cobrado. Nada do que a pessoa escreve aqui é mandado para lá.
    O <a> de envio leva só um texto neutro no endereço: nome, telefone e rua NÃO podem ficar no href, porque o Tag Manager lê o
    href de todo clique e mandaria isso ao Google e ao Meta. O /js/nf-rastreio.js grava o clique (data-produto) e põe o código do
    visitante; aí a mensagem completa é montada e aberta por aqui. Sem emoji: pelo wa.me ele chega quebrado.
@@ -33,8 +34,7 @@
   function precos() { cards.forEach(function (c) { porPreco(prod[c.getAttribute("data-id")], c.querySelector(".p-preco")); }); }
   function mes(d) { return d ? d.slice(5, 7) + "/" + d.slice(0, 4) : ""; }
 
-  function chave() { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
-  var pedido = {}, ordem = [], passo = 1, tentou = false, ns = chave();   // ns: a chave deste pedido. Enviou, o próximo é outro
+  var pedido = {}, ordem = [], passo = 1, tentou = false;
   try { var sv = JSON.parse(W.localStorage.getItem(CHAVE) || "null"); if (sv && sv.itens) sv.itens.forEach(function (x) { if (item[x[0]] && item[x[0]].tem && x[1] > 0) { pedido[x[0]] = Math.min(50, x[1] | 0); ordem.push(x[0]); } }); if (sv && sv.obs) $("obs").value = String(sv.obs).slice(0, 200); } catch (e) {}
   var campos = ["nome", "tel", "cidade", "rua", "numero", "bairro", "ref", "troco"];
   try { var cl = JSON.parse(W.localStorage.getItem(CLI) || "null"); if (cl) campos.forEach(function (c) { if (cl[c] && c !== "troco") $("f-" + c).value = cl[c]; }); } catch (e) {}
@@ -113,24 +113,14 @@
     var ids = []; ordem.forEach(function (k) { if (ids.indexOf(item[k].slug) < 0) ids.push(item[k].slug); });
     W.NF.checkout({ valor: s.t / 100, itens: s.n, ids: ids, nome: resumo() }, { nome: v("nome"), telefone: tel(), cidade: fora() ? "" : "Votuporanga" });
   }
-  // pôs nome e WhatsApp: a loja fica sabendo se a pessoa parar no meio (o formulário avisa). Espera 3 s sem mexer; saiu da página, manda na hora
-  var relogio = 0, foi = "";
-  function itensDele() { return ordem.map(function (k) { return { id: item[k].id, quantidade: pedido[k] }; }); }
-  function salvarCarrinho() {
-    W.clearTimeout(relogio); relogio = 0; var m = [v("nome"), tel(), JSON.stringify(itensDele())].join("|");
-    if (!C.api || !ordem.length || v("nome").length < 2 || !tel() || m === foi || (passo !== 2 && !foi)) return; foi = m;
-    try { fetch(C.api, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ acao: "carrinho", chave: ns, cliente: { nome: v("nome"), telefone: tel() }, itens: itensDele() }) }).catch(function () {}); } catch (e) {}
-  }
-  function esperarCarrinho() { W.clearTimeout(relogio); relogio = W.setTimeout(salvarCarrinho, 3000); }
-  D.addEventListener("visibilitychange", function () { if (D.visibilityState === "hidden" && relogio) salvarCarrinho(); });
   // dúvida: link novo a cada vez, porque o rastreio marca o link com o texto que ele tinha
   function duvida(cx, sobre, marca) {
     cx.textContent = ""; var a = el("a", "duvida"); a.target = "_blank"; a.rel = "noopener"; a.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent("Olá! " + sobre); a.setAttribute("data-produto", "dúvida: " + marca.slice(0, 80));
     a.appendChild(D.querySelector(".header-wa svg").cloneNode(true)); a.appendChild(el("span", "", "Tirar dúvida no WhatsApp")); cx.appendChild(a);
   }
-  // enviou: o pedido desta página acabou. O próximo começa vazio e com outra chave (antes, mudar o pedido e enviar de novo não entrava no NF Finance)
+  // enviou: o pedido desta página acabou, e o próximo começa vazio
   var ENVIADO = "nf_enviado", link = "";
-  function enviou(u) { link = u; pedido = {}; ordem = []; $("obs").value = ""; ns = chave(); foi = ""; W.clearTimeout(relogio); relogio = 0; guardar(); try { W.sessionStorage.setItem(ENVIADO, u); } catch (e) {} irPasso(3); }
+  function enviou(u) { link = u; pedido = {}; ordem = []; $("obs").value = ""; guardar(); try { W.sessionStorage.setItem(ENVIADO, u); } catch (e) {} irPasso(3); }
   $("de-novo").onclick = function () { abrirZap(link); };
   function abrirZap(u) { var j = W.open(u, "_blank"); if (j) { try { j.opener = null; } catch (e) {} } else W.location.href = u; }
   // endereço com a mensagem inteira, montado só na hora do clique; o código invisível do rastreio vai depois da 1a palavra
@@ -159,9 +149,9 @@
     if (fichaDe) pintarProduto();
     $("barra").hidden = !s.n; $("barra-n").textContent = s.n; $("barra-v").textContent = brl(s.t);
     refazer($("itens"), function (ul) { ordem.forEach(function (k) { var li = el("li"), m = el("span", "mini"), im = el("img"); im.alt = ""; im.src = prod[item[k].slug].img; m.appendChild(im); li.appendChild(m); li.appendChild(el("span", "nm", nome(k))); li.appendChild(el("span", "vl", brl(pedido[k] * item[k].preco))); li.appendChild(el("span", "un", brl(item[k].preco) + " cada" + (item[k].vence ? " · vale até " + mes(item[k].vence) : ""))); li.appendChild(botoes(k)); ul.appendChild(li); }); });
-    if (!s.n && passo !== 3) passo = 1; $("pedido-vazio").hidden = !!s.n || passo === 3; [1, 2, 3].forEach(function (n) { $("passo" + n).hidden = passo !== n; }); $("obs-caixa").hidden = $("limpar").hidden = !s.n; $("duvida-pedido").hidden = passo === 3; $("pedido-pe").hidden = !s.n && passo !== 3; $("total").parentNode.hidden = passo === 3; $("voltar").hidden = passo !== 2; $("t-pedido").textContent = ["Seu pedido", "Entrega e pagamento", "Pedido pronto"][passo - 1]; $("mais-prod").textContent = s.n ? "+ Adicionar mais produtos" : "Escolher produtos";
+    if (!s.n && passo !== 3) passo = 1; $("pedido-vazio").hidden = !!s.n || passo === 3; if (s.n) $("acabou").textContent = ""; [1, 2, 3].forEach(function (n) { $("passo" + n).hidden = passo !== n; }); $("obs-caixa").hidden = $("limpar").hidden = !s.n; $("duvida-pedido").hidden = passo === 3; $("pedido-pe").hidden = !s.n && passo !== 3; $("total").parentNode.hidden = passo === 3; $("voltar").hidden = passo !== 2; $("t-pedido").textContent = ["Seu pedido", "Entrega e pagamento", "Pedido pronto"][passo - 1]; $("mais-prod").textContent = s.n ? "+ Adicionar mais produtos" : "Escolher produtos";
     duvida($("duvida-pedido"), s.n ? "Estou montando um pedido no site e tenho uma dúvida: " + ordem.map(function (k) { return pedido[k] + "x " + nome(k); }).join(", ") + "." : "Tenho uma dúvida.", s.n ? resumo() : "pedido");
-    pintarTotal(s, f); pintarEntrega(); pintarEnvio(); esperarCarrinho();
+    pintarTotal(s, f); pintarEntrega(); pintarEnvio();
   }
   function pintarTotal(s, f) { $("lin-frete").textContent = s.n + (s.n === 1 ? " item" : " itens") + ", entrega " + f.txt; $("total").textContent = brl(s.t + f.v); }
 
@@ -237,22 +227,25 @@
     function solta(e) { if (y === null) return; y = null; if (d > 110 || (d > 30 && d / Math.max(1, e.timeStamp - t) > 0.5)) fechar(d); else j.style.transform = ""; }
     a.addEventListener("pointerup", solta); a.addEventListener("pointercancel", solta);
   });
-  D.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("#pedido")) { guardar(); guardarCliente(); pintarEntrega(); var s = contar(); pintarTotal(s, frete(s.t)); pintarEnvio(); esperarCarrinho(); } });
+  D.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("#pedido")) { guardar(); guardarCliente(); pintarEntrega(); var s = contar(); pintarTotal(s, frete(s.t)); pintarEnvio(); } });
   var certeza = 0;
   $("limpar").onclick = function () {
     var b = $("limpar"), volta = function () { W.clearTimeout(certeza); certeza = 0; b.textContent = "Esvaziar pedido"; };
     if (!certeza) { b.textContent = "Toque de novo para esvaziar"; certeza = W.setTimeout(volta, 4000); return; }
     volta(); pedido = {}; ordem = []; $("obs").value = ""; guardar(); pintar();
   };
-  // com o ERP no ar o pedido é gravado antes de abrir o WhatsApp; se a loja não responder, segue como mensagem
+  // antes de abrir o WhatsApp, confere de novo o que a loja tem. Demorou mais de 2,5 s ou falhou: segue assim mesmo
   $("conferir").onclick = function () {
     tentou = true; pintarEnvio(); var e = erros(); if (e.length) { var c = $("cx-" + e[0][0]); c.scrollIntoView({ block: "center" }); var i = c.querySelector("input"); if (i) i.focus({ preventScroll: true }); return; }
-    iniciou(); if (!C.api) return; W.clearTimeout(relogio); relogio = 0; var b = $("conferir"), r0 = b.querySelector("span"), t = r0.textContent; b.disabled = true; r0.textContent = "Enviando...";
-    // pelo mesmo link de sempre: assim o clique no WhatsApp continua sendo contado e o lead nasce com a origem
-    var ir = function () { b.disabled = false; r0.textContent = t; $("enviar").setAttribute("data-produto", resumo()); $("enviar").click(); };
-    var f = forma(), corpo = { chave: ns, canal: "site", cliente: { nome: v("nome"), telefone: tel() }, entrega: { tipo: "entrega", cidade: fora() ? "outra" : "Votuporanga", rua: v("rua"), numero: v("numero"), bairro: v("bairro"), referencia: v("ref"), previsao: (prox() || {}).dia }, pagamento: { forma: f, quando: f === "pix" || f === "link" ? "antes" : "na_entrega", troco: v("troco") }, observacao: $("obs").value, itens: itensDele() };
-    fetch(C.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
-      .then(function (r) { if (r.s === 200) return ir(); if (r.s === 409) { b.disabled = false; r0.textContent = t; return Promise.resolve(atualizar()).then(function () { $("e-geral").textContent = r.j.recado + " Confira o pedido e envie de novo."; }); } ir(); }).catch(function () { ir(); });
+    iniciou(); if (!C.api) return; var b = $("conferir"), r0 = b.querySelector("span"), t = r0.textContent, tinha = ordem.map(function (k) { return [k, nome(k)]; }), limite = 0, foi = false; b.disabled = true; r0.textContent = "Abrindo o WhatsApp...";
+    function segue() {
+      if (foi) return; foi = true; W.clearTimeout(limite); b.disabled = false; r0.textContent = t;
+      var saiu = tinha.filter(function (x) { return ordem.indexOf(x[0]) < 0; }).map(function (x) { return x[1]; });
+      if (saiu.length) { var a = saiu.join(" e ") + (saiu.length > 1 ? " acabaram agora na loja e saíram do pedido." : " acabou agora na loja e saiu do pedido."); $(ordem.length ? "e-geral" : "acabou").textContent = ordem.length ? a + " Confira e envie de novo." : a; return; }
+      // pelo mesmo link de sempre: assim o clique no WhatsApp continua sendo contado e o lead nasce com a origem
+      $("enviar").setAttribute("data-produto", resumo()); $("enviar").click();
+    }
+    limite = W.setTimeout(segue, 2500); Promise.resolve(atualizar()).then(segue, segue);
   };
   function atualizar() { if (!C.api) return; return fetch(C.api).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j) return; carregar(j.produtos); precos(); if (j.config) Object.keys(j.config).forEach(function (k) { C[k] = j.config[k]; }); ordem = ordem.filter(function (k) { if (item[k] && item[k].tem) return true; delete pedido[k]; return false; }); guardar(); pintar(); }).catch(function () {}); }
 
@@ -285,8 +278,8 @@
     });
   }, { passive: true });
 
-  // rascunho (link de conferir antes de publicar): sem a chave do NF Finance, o pedido só vai para o WhatsApp. Avisar evita teste que "não chegou"
-  if (/--nfsuplementos\.netlify\.app$/.test(location.hostname)) { var av = el("p", "tira rascunho", "Rascunho para conferir. Pedido feito aqui não entra no NF Finance: para testar o pedido, use o site oficial."); D.body.insertBefore(av, D.body.firstChild); }
+  // rascunho (link de conferir antes de publicar)
+  if (/--nfsuplementos\.netlify\.app$/.test(location.hostname)) { var av = el("p", "tira rascunho", "Rascunho para conferir antes de publicar. Não mande para cliente."); D.body.insertBefore(av, D.body.firstChild); }
   pintar(); atualizar(); W.setInterval(pintarEntrega, 60000);
   // o WhatsApp abriu no lugar da página e a pessoa voltou: mostra o caminho para enviar, em vez de um pedido vazio
   try { var nv = W.performance.getEntriesByType("navigation")[0], ja = W.sessionStorage.getItem(ENVIADO); if (ja && !ordem.length && nv && nv.type === "back_forward") { link = ja; irPasso(3); abrir("pedido"); } W.sessionStorage.removeItem(ENVIADO); } catch (e) {}
