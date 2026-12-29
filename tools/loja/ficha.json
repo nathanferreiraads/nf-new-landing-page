@@ -23,7 +23,7 @@
   "telephone": "+55-17-99758-7526",
   "priceRange": "R$ 3 a R$ 320",
   "currenciesAccepted": "BRL",
-  "paymentAccepted": "Pix, cartão, link de pagamento, dinheiro na entrega",
+  "paymentAccepted": "Pix, cartão em até 3x sem juros, link de pagamento, dinheiro na entrega",
   "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJJ413VvNZvZQRInhUreaYYPE",
   "address": {
    "@type": "PostalAddress",
