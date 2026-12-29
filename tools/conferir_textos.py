@@ -29,4 +29,7 @@ for p in P:
     for q in re.findall(r"mais de (\d+) opções", texto):
         if int(q) != O: print(f"{p}: diz mais de {q} opções, são {O}"); n += 1
     if "—" in texto and not p.startswith("blog"): print(f"{p}: travessão"); n += 1
+# o gerar_catalogo.py apaga a lista de produtos que o Google lê e só o gerar_seo.py devolve: sem esta conta, a página ia ao ar sem ela (29/12/2026)
+lista = re.search(r'"@type":"ItemList".*?</script>', rd("index.html"), re.S); no_google = lista[0].count('"@type":"ListItem"') if lista else 0
+if no_google < N * 0.8: print(f"index.html: a lista de produtos do Google tem {no_google} itens, são {N} produtos. Rode python3 tools/gerar_seo.py"); n += 1
 print(f"{len(P)} páginas lidas, {n} contradições"); sys.exit(1 if n else 0)

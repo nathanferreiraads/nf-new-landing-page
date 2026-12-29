@@ -211,7 +211,7 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <div id="passo2" hidden>
 <p class="quando" id="quando"></p>
 <label class="campo" id="cx-nome"><span>Nome</span><input id="f-nome" autocomplete="name" maxlength="80"><small class="erro" id="e-nome" role="alert"></small></label>
-<label class="campo" id="cx-tel"><span>WhatsApp com DDD</span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(17) 99999-9999"><small class="erro" id="e-tel" role="alert"></small></label>
+<label class="campo" id="cx-tel"><span>WhatsApp com DDD</span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(17) 99999-9999" aria-describedby="d-tel"><small class="erro" id="e-tel" role="alert"></small><small class="dica" id="d-tel" hidden>Se você parar no meio, a gente pode te chamar por aqui para ajudar.</small></label>
 <label class="campo"><span>Onde entregar</span><select id="f-cidade"><option value="votu">Votuporanga</option><option value="outra">Outra cidade da região</option></select></label>
 <div role="group" aria-labelledby="r-end"><p class="dica end" id="r-end"><b>Endereço</b> (opcional: se preferir, passe no WhatsApp)</p>
 <div class="dupla"><label class="campo"><span>Rua</span><input id="f-rua" autocomplete="address-line1" maxlength="120"></label>
