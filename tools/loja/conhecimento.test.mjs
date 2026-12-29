@@ -28,5 +28,15 @@ for (const [slug, k] of Object.entries(K)) {
   if ((k[0] || '').length > 500 || (k[1] || '').length > 500) erro(`${slug}: passou de 500 letras (${k[0].length} e ${k[1].length})`);
   if (/—/.test(k.join(' '))) erro(`${slug}: tem travessão`);
 }
+// Como o cliente escreve de verdade no WhatsApp (mensagens de 2026: "wey" 30 vezes, "biopure" 9, "betalanina" 4...). A busca do CRM só acha palavra que exista.
+const { comoEscreve } = await import(new URL('netlify/lib/busca.mjs', raiz));
+const junto = (nome, busca = '') => comoEscreve(nome, busca).split(', ');
+for (const [nome, palavras] of [
+  ['Whey 2W 900g Byopure, Leitinho', ['wey', 'way', 'whei']], ['Byo Blast 150g Byopure, Lemon Citrus', ['byoblast', 'bioblast']], ['Byo Sek 300g Byopure', ['byosek', 'biosek']],
+  ['Byo Hot 120 cáps Byopure', ['byohot', 'biohot']], ['Testo Boost 120 cáps Byopure', ['testoboost', 'testobost']], ['Beta Alanina 150g Byopure', ['betalanina', 'betaalanina']], ['Psyllium 216g NewNutrition', ['psilium', 'psylium']],
+]) for (const p of palavras) if (!junto(nome).includes(p)) erro(`busca de "${nome}" não tem "${p}"`);
+if (!junto('Byo Sek 300g', 'diurético, inchaço').includes('diurético')) erro('perdeu as palavras que já existiam');
+if (comoEscreve('Whey X', 'a'.repeat(495)).length > 500) erro('busca passou de 500 letras');
+
 console.log(`${com} produtos com ficha, ${Object.keys(K).length} textos, ${falhas} falhas`);
 process.exit(falhas ? 1 : 0);

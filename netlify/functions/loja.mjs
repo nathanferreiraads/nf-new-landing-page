@@ -4,10 +4,11 @@
 // A chave do ERP fica só aqui. Sem as variáveis, responde 503 e a página segue com o retrato embutido.
 import { crm, nomeDoItem, qualEmpresa, resp, rpc } from "../lib/estoque.mjs";
 import SABE from "../lib/conhecimento.mjs";
+import { comoEscreve } from "../lib/busca.mjs";
 
 // /api/catalogo: o contrato do NF CRM (nf-skills, nf-crm-nf/references/ligacao-loja.md, 4.2). Um item por sabor; o código é o que se digita no
 // Caixa. Nunca leva custo nem quantidade: a Lia sabe só se tem ou não tem. A foto é JPG, porque o WhatsApp não mostra webp. Todo produto,
-// até o zerado, leva o que faz (descricao) e as palavras com que o cliente pede (busca): lib/conhecimento.mjs.
+// até o zerado, leva o que faz (descricao) e as palavras com que o cliente pede (busca): lib/conhecimento.mjs e lib/busca.mjs.
 // O preço de promoção vem do NF Finance e só ela recebe: a página segue com o do cadastro (Nathan, 28/12: o desconto é na venda)
 function paraLia(grupos, site) {
   const usados = new Set();
@@ -15,7 +16,7 @@ function paraLia(grupos, site) {
     const codigo = i.codigo && !usados.has(i.codigo) ? i.codigo : "ID-" + String(i.id).slice(0, 8); usados.add(codigo);
     const [busca, texto] = SABE[x.slug + "|" + i.sabor] || SABE[x.slug] || [];
     return { codigo, nome: nomeDoItem(x, i), marca: x.marca || undefined, unidade: "un", preco: i.preco, preco_promocional: i.promo ?? undefined, disponivel: !!i.tem,
-      descricao: (texto || x.descricao || "").slice(0, 500) || undefined, busca: busca || x.categoria || undefined,
+      descricao: (texto || x.descricao || "").slice(0, 500) || undefined, busca: comoEscreve(nomeDoItem(x, i), busca || x.categoria) || undefined,
       foto: x.foto && !x.sem_pagina ? `${site}/catalogo/i/${x.slug}-w.jpg` : undefined, aviso: i.vence_em ? "Validade: " + i.vence_em.split("-").reverse().join("/") : undefined };
   })) };
 }
