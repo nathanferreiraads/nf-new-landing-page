@@ -32,4 +32,11 @@ for p in P:
 # o gerar_catalogo.py apaga a lista de produtos que o Google lê e só o gerar_seo.py devolve: sem esta conta, a página ia ao ar sem ela (29/12/2026)
 lista = re.search(r'"@type":"ItemList".*?</script>', rd("index.html"), re.S); no_google = lista[0].count('"@type":"ListItem"') if lista else 0
 if no_google < N * 0.8: print(f"index.html: a lista de produtos do Google tem {no_google} itens, são {N} produtos. Rode python3 tools/gerar_seo.py"); n += 1
+# 29/12/2026: seis géis com cafeína (até 200 mg) estavam sem o aviso que a cápsula tem, e a resposta de glúten saía quebrada ("O rótulo informa: O rótulo informa: contém glúten")
+for i, f in json.loads(rd("tools/catalogo/fichas.json")).items():
+    if not os.path.exists(os.path.join(R, f"catalogo/{i}/index.html")): continue
+    s = html.unescape(rd(f"catalogo/{i}/index.html")); av = re.search(r'<p class="aviso">(.*?)</p>', s); gl = re.search(r"Tem glúten ou lactose\?</summary><p>(.*?)</p>", s)
+    if any(re.match(r"cafeína", t[0], re.I) and not re.match(r"0(,0+)? ?m?g", t[1]) for t in f["tabela"]) and not (av and "cafeína" in av[1]): print(f"catalogo/{i}: tem cafeína no rótulo e a página não avisa"); n += 1
+    if "um sachê a cada" in s and re.search(r"cafeína", s.split("<h2>Perguntas</h2>")[0], re.I) and "limite por dia" not in s: print(f"catalogo/{i}: manda um sachê a cada 40 minutos e o rótulo limita por dia"); n += 1
+    if gl and re.search(r"informa: O rótulo|FAQ|faq|\. [a-zà-ú]", gl[1]): print(f"catalogo/{i}: resposta de glúten quebrada: {gl[1][:90]}"); n += 1
 print(f"{len(P)} páginas lidas, {n} contradições"); sys.exit(1 if n else 0)

@@ -28,6 +28,12 @@ for (const [slug, k] of Object.entries(K)) {
   if ((k[0] || '').length > 500 || (k[1] || '').length > 500) erro(`${slug}: passou de 500 letras (${k[0].length} e ${k[1].length})`);
   if (/—/.test(k.join(' '))) erro(`${slug}: tem travessão`);
 }
+// Número de rótulo só com ficha conferida: em 29/12/2026 a Lia dizia 5,8 g de fibra no Psyllium, e o pote diz 12 g. O sachê da Byopure usa a ficha do pote.
+for (const [slug, k] of Object.entries(K)) {
+  if (!Array.isArray(k) || F[slug] || slug.startsWith('byopure-saches|')) continue;
+  const solto = k[1].match(/\d+(?:[.,]\d+)? ?(?:mg|mcg|µg|UI)\b|\d+(?:[.,]\d+)? ?g de [a-zà-ú]+/i);
+  if (solto) erro(`${slug}: "${solto[0]}" sem ficha conferida`);
+}
 // Como o cliente escreve de verdade no WhatsApp (mensagens de 2026: "wey" 30 vezes, "biopure" 9, "betalanina" 4...). A busca do CRM só acha palavra que exista.
 const { comoEscreve } = await import(new URL('netlify/lib/busca.mjs', raiz));
 const junto = (nome, busca = '') => comoEscreve(nome, busca).split(', ');

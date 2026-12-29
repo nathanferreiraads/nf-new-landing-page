@@ -29,6 +29,16 @@ def rotulo(i):
     al = '<p class="alerg"><b>%s</b></p>' % esc(f["alergenicos"].rstrip(".") + ".") if f["alergenicos"] and "FAQ" not in f["alergenicos"] else ""
     return f'<div class="rot-n"><p class="rot-t">Informação nutricional</p>{doses}<p>Porção: {esc(f["porcao"])}</p><table><thead><tr><td></td><th scope="col">{esc(col)}</th>{"<th scope=col>%VD*</th>" if vd else ""}</tr></thead><tbody>{linhas}</tbody></table>{"<p class=vd>*Percentual de valores diários fornecidos pela porção.</p>" if vd else ""}</div>{al}<p class="fonte">{esc(fonte)}Vale sempre o que está na embalagem.</p>'
 
+def frase(s):
+    """rotulo em CAIXA ALTA vira frase normal; cada frase comeca com maiuscula"""
+    s = s.lower() if s == s.upper() else s
+    return re.sub(r"(^|\. )([a-zà-ú])", lambda m: m[1] + m[2].upper(), s)
+
+def aviso(i):
+    """o aviso do tipo do produto, ou o que vale so para este (gel com cafeina)"""
+    a = TX.get("aviso_por_id", {}).get(i) or TX["tipos"][TX["por_id"][i]].get("aviso")
+    return f'<p class="aviso">{esc(TX["avisos"][a])}</p>' if a else ""
+
 def ficha(i):
     """o resumo do pop-up do catalogo (que busca este pedaco na pagina do produto) e da propria pagina"""
     tx = TX["tipos"][TX["por_id"][i]]; f = FI.get(i)
@@ -37,7 +47,7 @@ def ficha(i):
 <section><h2>Por que tomar</h2><ul class="dores">{"".join("<li><b>%s</b> %s</li>" % (esc(a), esc(b)) for a, b in tx["porque"])}</ul></section>
 {('<section><h2>Como usar</h2><p>' + esc(f["uso"]) + '</p></section>') if f and f["uso"] else ""}
 <details class="tab"><summary>Ver tabela nutricional</summary>{rotulo(i)}</details>
-{('<p class="aviso">' + esc(TX["avisos"][tx["aviso"]]) + '</p>') if tx.get("aviso") else ""}
+{aviso(i)}
 </div>'''
 
 def parecidos(i):
@@ -54,7 +64,7 @@ def pagina(i):
     nome = p["falado"]; sab = [x for x in e["itens"] if x.get("sabor")]; tem = e["tem"]
     desc = (f["o_que_e"] if f else tx["serve"]); meta = f"{nome} por R$ {reais(preco)} em Votuporanga. {desc}"; meta = meta if len(meta) <= 158 else meta[:155].rsplit(" ", 1)[0].rstrip(",.;") + "..."
     faq = list(tx["faq"])
-    if f and f["alergenicos"]: faq.insert(0, ["Tem glúten ou lactose?", "O rótulo informa: " + f["alergenicos"].rstrip(".") .capitalize() + ". Confira sempre a embalagem."])
+    if f and f["alergenicos"]: faq.insert(0, ["Tem glúten ou lactose?", ("" if "segundo o fabricante" in f["alergenicos"].lower() else "O rótulo informa: ") + frase(f["alergenicos"].rstrip(".")) + ". Confira sempre a embalagem."])
     faq.append(["Entrega hoje em Votuporanga?", "Pedido até as 14h, de segunda a sexta, sai no mesmo dia, se o produto estiver a pronta entrega. A entrega é grátis em Votuporanga, em qualquer valor."])
     ld = [{"@context": "https://schema.org", "@type": "Product", "@id": url + "#produto", "name": nome, "sku": i, "brand": {"@type": "Brand", "name": p["marca"]}, "category": c["titulo"], "image": SITE + "/catalogo/" + p["img"], "description": desc,
            "offers": {"@type": "Offer", "url": url, "price": "%.2f" % (preco / 100), "priceCurrency": "BRL", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/" + ("InStock" if tem else "OutOfStock"), "seller": {"@id": SITE + "/#store"}, "areaServed": {"@type": "City", "name": "Votuporanga"}}},

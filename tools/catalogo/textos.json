@@ -260,7 +260,7 @@
    "faq": [
     [
      "Quando tomar?",
-     "Em treino longo, o comum é um sachê a cada 40 a 60 minutos, com água. Teste no treino, nunca na prova."
+     "Em treino longo, o comum é um sachê a cada 40 a 60 minutos, com água. O que tem cafeína tem limite por dia: siga o rótulo. Teste no treino, nunca na prova."
     ],
     [
      "Com ou sem cafeína?",
@@ -702,7 +702,17 @@
  },
  "avisos": {
   "cafeina": "Contém cafeína. Não é indicado para crianças, gestantes, lactantes e pessoas sensíveis à cafeína. Quem tem pressão alta, problema de coração ou usa remédio deve falar antes com o médico. Não some com outro estimulante no mesmo dia.",
-  "melatonina": "Para maiores de 19 anos. Não é indicado para gestantes, lactantes, crianças e quem faz atividade que exige atenção constante. Quem tem alguma doença ou usa remédio deve falar antes com o médico."
+  "melatonina": "Para maiores de 19 anos. Não é indicado para gestantes, lactantes, crianças e quem faz atividade que exige atenção constante. Quem tem alguma doença ou usa remédio deve falar antes com o médico.",
+  "cafeina-gel": "Contém cafeína e não é indicado para crianças, gestantes, lactantes e pessoas sensíveis à cafeína. Quem tem pressão alta, problema de coração ou usa remédio deve falar antes com o médico. Conte a cafeína de todos os sachês do dia.",
+  "cafeina-gel-sabor": "Tem sabor com e sem cafeína. O sabor com cafeína não é indicado para crianças, gestantes, lactantes e pessoas sensíveis à cafeína. Quem tem pressão alta, problema de coração ou usa remédio deve falar antes com o médico. Conte a cafeína de todos os sachês do dia."
+ },
+ "aviso_por_id": {
+  "sudract-energy-gel-black": "cafeina-gel",
+  "body-action-energel-black-30g": "cafeina-gel",
+  "dobro-bt-gel-nitrato-30g-com-cafeina": "cafeina-gel",
+  "probiotica-carb-up-gel-black": "cafeina-gel",
+  "z2-gel-z2-40g": "cafeina-gel-sabor",
+  "dobro-carbs-gel": "cafeina-gel-sabor"
  },
  "por_id": {
   "byopure-crazyness-whey-1kg": "whey",

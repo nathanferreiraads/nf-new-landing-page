@@ -2347,7 +2347,7 @@
    "Selo MEG-3 no rótulo",
    "120 cápsulas"
   ],
-  "alergenicos": "O rótulo informa: contém glúten.",
+  "alergenicos": "Contém glúten.",
   "oficial": false,
   "sabor": "",
   "lido": "26/12/2026"
@@ -2616,7 +2616,7 @@
    "Site informa certificações MEG-3 e IFOS",
    "Não é vegano"
   ],
-  "alergenicos": "O FAQ do site responde que o produto tem glúten e que pode conter traços de leite.",
+  "alergenicos": "Contém glúten e pode conter traços de leite, segundo o fabricante.",
   "oficial": true,
   "sabor": "",
   "lido": "26/12/2026"
@@ -2676,7 +2676,7 @@
    "20 g de proteína por porção",
    "Sem adição de açúcares (0 g de açúcares adicionados)"
   ],
-  "alergenicos": "Contém lactose. O FAQ do site diz que os sabores Cookies, Butter Cookies e Banoffee têm trigo; os demais podem ter contaminação cruzada de glúten.",
+  "alergenicos": "Contém lactose. Segundo o fabricante, os sabores Cookies, Butter Cookies e Banoffee têm trigo, e os outros podem ter traços de glúten.",
   "oficial": true,
   "sabor": "Chocolate",
   "lido": "26/12/2026"
@@ -2987,6 +2987,113 @@
   "oficial": false,
   "sabor": "Chocolate",
   "lido": "26/12/2026"
+ },
+ "nyer-nutrition-brutal-termogenico": {
+  "o_que_e": "Termogênico em cápsulas com 200 mg de cafeína por cápsula, extratos de chá verde, laranja amarga e guaraná, e picolinato de cromo.",
+  "porcao": "0,6 g (1 cápsula)",
+  "doses": "60",
+  "tabela": [
+   [
+    "Valor energético",
+    "5 kcal"
+   ],
+   [
+    "Cafeína anidra",
+    "200 mg"
+   ],
+   [
+    "Extrato de chá verde",
+    "100 mg"
+   ],
+   [
+    "Picolinato de cromo",
+    "200 mcg",
+    "571%"
+   ],
+   [
+    "Extrato de laranja amarga",
+    "50 mg"
+   ],
+   [
+    "Extrato de guaraná (25 mg de cafeína)",
+    "50 mg"
+   ]
+  ],
+  "uso": "1 cápsula por dia, 1 hora antes do exercício. Não passar de 1 por dia. Para maiores de 19 anos.",
+  "diferenciais": [
+   "200 mg de cafeína por cápsula",
+   "Mais 25 mg de cafeína do guaraná",
+   "Para maiores de 19 anos"
+  ],
+  "alergenicos": "Não contém glúten",
+  "oficial": false,
+  "sabor": "",
+  "lido": "29/12/2026"
+ },
+ "probiotica-carb-up-gel-black": {
+  "o_que_e": "Gel de carboidrato em sachê de 30 g, com 18 g de carboidrato (maltodextrina e waxy maize), 8,1 mg de cafeína e 93 mg de taurina.",
+  "porcao": "30 g (1 sachê)",
+  "doses": "1",
+  "tabela": [
+   [
+    "Valor energético",
+    "72 kcal"
+   ],
+   [
+    "Carboidratos",
+    "18 g"
+   ],
+   [
+    "Açúcares",
+    "1,5 g"
+   ],
+   [
+    "Cafeína",
+    "8,1 mg"
+   ],
+   [
+    "Taurina",
+    "93 mg"
+   ],
+   [
+    "Glucoronolactona",
+    "58 mg"
+   ],
+   [
+    "Inositol",
+    "4,6 mg"
+   ],
+   [
+    "Niacina",
+    "6,1 mg"
+   ],
+   [
+    "Ácido pantotênico",
+    "1,9 mg"
+   ],
+   [
+    "Vitamina B6",
+    "0,50 mg"
+   ],
+   [
+    "Vitamina B2",
+    "0,15 mg"
+   ],
+   [
+    "Vitamina B12",
+    "0,92 mcg"
+   ]
+  ],
+  "uso": "1 a 2 sachês por dia, antes ou durante o treino.",
+  "diferenciais": [
+   "18 g de carboidratos por sachê",
+   "8,1 mg de cafeína por sachê",
+   "93 mg de taurina por sachê"
+  ],
+  "alergenicos": "Não contém glúten. Pode conter derivados de leite, de ovo e de soja",
+  "oficial": false,
+  "sabor": "",
+  "lido": "29/12/2026"
  },
  "sudract-carbo-ultra-gel": {
   "o_que_e": "Gel de alta carga de carboidrato (maltodextrina e frutose na proporção 1:0,8) para provas longas, 40 g de carboidratos e 150 mg de sódio por sachê.",
@@ -3377,7 +3484,7 @@
     "200 mg"
    ]
   ],
-  "uso": "Pelo rótulo do Freezing Cola: 1 sachê por dia, 1 hora antes da atividade física, ou conforme orientação profissional.",
+  "uso": "Pelo rótulo do Freezing Cola: 1 sachê por dia, 1 hora antes da atividade física, ou conforme orientação profissional. Para maiores de 19 anos.",
   "diferenciais": [
    "25 g de carboidratos por sachê (Freezin' Cola e Pitaya)",
    "Rótulo indica produto para maiores de 19 anos"
