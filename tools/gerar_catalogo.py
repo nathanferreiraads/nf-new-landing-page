@@ -218,7 +218,7 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <label class="campo"><span>Número</span><input id="f-numero" maxlength="12"></label></div>
 <label class="campo"><span id="rot-bairro">Bairro</span><input id="f-bairro" maxlength="80"></label>
 <label class="campo"><span>Complemento ou referência</span><input id="f-ref" maxlength="120"></label></div>
-<fieldset class="campo" id="cx-forma"><legend>Como você vai pagar?</legend>{"".join('<label class="opcao"><input type="radio" name="forma" value="%s"><span>%s</span></label>' % (a, esc(b)) for a, b in LOJA["config"]["formas"])}<small class="erro" id="e-forma" role="alert"></small></fieldset>
+<fieldset class="campo" id="cx-forma"><legend>Como você vai pagar?</legend>{"".join('<label class="opcao"><input type="radio" name="forma" value="%s"><span>%s%s</span></label>' % (a, esc(b), " <em>em até 3x sem juros</em>" if a in ("cartao", "link") else "") for a, b in LOJA["config"]["formas"])}<small class="erro" id="e-forma" role="alert"></small></fieldset>
 <label class="campo" id="cx-troco" hidden><span>Troco para quanto? (opcional)</span><input id="f-troco" inputmode="decimal" maxlength="20" placeholder="Ex.: R$ 100"></label>
 <p class="p-desc">Usamos seus dados para montar o pedido, falar com você sobre ele e, de forma codificada, medir os nossos anúncios.</p>
 </div>

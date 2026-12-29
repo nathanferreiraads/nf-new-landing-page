@@ -8,6 +8,9 @@ E = json.loads(rd("tools/loja/estoque.json")); N = len(E["produtos"]); O = sum(l
 P = sorted(set(["index.html", "landing-page/index.html", "bio/index.html", "404.html", "llms.txt", "llms-full.txt", "catalogo/fichas.json"] + [os.path.relpath(f, R) for f in glob.glob(R + "/blog/**/*.html", recursive=True) + glob.glob(R + "/catalogo/*/index.html")]))
 RUIM = [(r"n[ãa]o [ée] bot|atendimento humano|fernanda est[áa] online|falar com a fernanda", "a Lia vai atender e o Dijalma também"), (r"nota fiscal inclu|com nota fiscal|lacrado e nota", "nota só a partir de janeiro"), (r"parceira oficial|loja oficial da byopure", 'a Byopure escreve "loja parceira"'),
         (r"\+ ?200 produtos|mais de 200|200 produtos", "são %d produtos" % N), (r"(?<!mais de )\b\d{3} avalia[çc][õo]es", 'usar "mais de 100"'), (r"s[áa]bado(?:, | )(?:das )?8h|8h às 1[89]h|até as 16h", "horário antigo"), (r"dr\.? ?peanut|nutrata", "marca que saiu"), (r"[^/]nfsuplementosvotu\.com\.br/catalogo(?![/\w])|href=\"/catalogo/?[\"#?]", "o catálogo é a página inicial")]
+# fatos fechados pelo Nathan em 29/12/2026: +4.000 clientes e cartao em ate 3x sem juros
+RUIM += [(r"\+ ?3\.?[05]00\s+clientes|mais de 3\.?[05]00 clientes", "são +4.000 clientes"), (r"\b(?:2|[4-9]|1[0-2])x sem juros", "o cartão é em até 3x sem juros"),
+         (r"cart[ãa]o (?:na entrega )?ou dinheiro na entrega", "dizer até 3x sem juros no cartão")]
 RUIM += [(r"a partir de R\$ ?50(?![,.]?\d)|acima de R\$ ?50(?![,.]?\d)", "a entrega é grátis em qualquer valor")] if livre else [(r"gr[áa]tis em qualquer valor", "a entrega grátis tem mínimo")]
 n = 0
 for p in P:
