@@ -336,7 +336,7 @@ def llms(prods, combos, arts):
 - Horário: segunda a sexta, 9h às 18h; sábado, 9h às 12h
 - Quem atende: a Fernanda e o Dijalma
 - Entrega: grátis em Votuporanga, em qualquer valor, no mesmo dia para pedidos até as 14h, de segunda a sexta. Quem é de Valentim Gentil ou de outra cidade retira em Votuporanga, com horário combinado pelo WhatsApp; a entrega em casa é só em Votuporanga.
-- Pagamento: Pix, link de pagamento, cartão ou dinheiro na entrega
+- Pagamento: Pix, cartão em até 3x sem juros (por link ou na entrega) e dinheiro na entrega
 - Catálogo: {len(prods)} produtos e mais de {OPCOES10} opções de sabor e tamanho
 - Produtos: originais e lacrados, comprados das marcas ou de distribuidores autorizados
 - Marcas: {", ".join(marcas)}

@@ -267,6 +267,7 @@ body.buscando .ofertas{display:none}
 .dupla{display:grid;grid-template-columns:1fr 104px;gap:10px}
 .opcao{display:flex;align-items:center;gap:10px;min-height:46px;border:1.5px solid #CBD4F2;border-radius:12px;padding:0 12px;margin-bottom:8px;font-size:15px;font-weight:500}
 .opcao input{width:20px;height:20px;accent-color:#0024FF;margin:0}
+.opcao em{font-style:normal;font-weight:400;font-size:13.5px;color:#4A5878}
 .opcao:has(input:checked){border-color:#0024FF;background:#F5F7FE}
 .erro{display:block;color:#B42318;font-size:13px;font-weight:600}
 .erro:not(:empty){margin-top:4px}
