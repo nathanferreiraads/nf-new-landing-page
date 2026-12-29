@@ -5,6 +5,7 @@
 import { crm, nomeDoItem, qualEmpresa, resp, rpc } from "../lib/estoque.mjs";
 import SABE from "../lib/conhecimento.mjs";
 import { comoEscreve } from "../lib/busca.mjs";
+import { avisoDoItem } from "../lib/aviso.mjs";
 
 // /api/catalogo: o contrato do NF CRM (nf-skills, nf-crm-nf/references/ligacao-loja.md, 4.2). Um item por sabor; o código é o que se digita no
 // Caixa. Nunca leva custo nem quantidade: a Lia sabe só se tem ou não tem. A foto é JPG, porque o WhatsApp não mostra webp. Todo produto,
@@ -17,7 +18,7 @@ function paraLia(grupos, site) {
     const [busca, texto] = SABE[x.slug + "|" + i.sabor] || SABE[x.slug] || [];
     return { codigo, nome: nomeDoItem(x, i), marca: x.marca || undefined, unidade: "un", preco: i.preco, preco_promocional: i.promo ?? undefined, disponivel: !!i.tem,
       descricao: (texto || x.descricao || "").slice(0, 500) || undefined, busca: comoEscreve(nomeDoItem(x, i), busca || x.categoria) || undefined,
-      foto: x.foto && !x.sem_pagina ? `${site}/catalogo/i/${x.slug}-w.jpg` : undefined, aviso: i.vence_em ? "Validade: " + i.vence_em.split("-").reverse().join("/") : undefined };
+      foto: x.foto && !x.sem_pagina ? `${site}/catalogo/i/${x.slug}-w.jpg` : undefined, aviso: avisoDoItem(i) };
   })) };
 }
 const NA_BORDA = { "Cache-Control": "public, max-age=0, must-revalidate", "Netlify-CDN-Cache-Control": "public, s-maxage=20, stale-while-revalidate=40" };
