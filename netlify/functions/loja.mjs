@@ -2,15 +2,20 @@
 // O que a loja tem (tem ou não tem; nunca quantidade nem custo), o preço e as regras de entrega. SÓ LEITURA desde 28/12/2026: o pedido do site vai
 // para o WhatsApp e não entra no NF Finance (Nathan). Lá entra a venda, lançada no Caixa depois de entregue, com o valor cobrado.
 // A chave do ERP fica só aqui. Sem as variáveis, responde 503 e a página segue com o retrato embutido.
-import { crm, nomeDoItem, qualEmpresa, resp, rpc } from "../lib/estoque.mjs";
+import { crm, qualEmpresa, resp, rpc } from "../lib/estoque.mjs";
+import SABE from "../lib/conhecimento.mjs";
 
 // /api/catalogo: o contrato do NF CRM (nf-skills, nf-crm-nf/references/ligacao-loja.md, 4.2). Um item por sabor; o código é o que se digita no
-// Caixa. Nunca leva custo nem quantidade: a Lia sabe só se tem ou não tem. A foto é JPG, porque o WhatsApp não mostra webp
+// Caixa. Nunca leva custo nem quantidade: a Lia sabe só se tem ou não tem. A foto é JPG, porque o WhatsApp não mostra webp. O tipo vai no nome e o
+// para que serve na descrição (lib/conhecimento.mjs), para ela achar por "pré-treino" ou "imunidade" e vender o que está zerado quando voltar.
+// O preço de promoção vem do NF Finance e só ela recebe: a página segue com o do cadastro (Nathan, 28/12: o desconto é na venda)
 function paraLia(grupos, site) {
   const usados = new Set();
   return { versao: 1, produtos: grupos.flatMap((x) => x.itens.map((i) => {
     const codigo = i.codigo && !usados.has(i.codigo) ? i.codigo : "ID-" + String(i.id).slice(0, 8); usados.add(codigo);
-    return { codigo, nome: nomeDoItem(x, i), marca: x.marca || undefined, unidade: "un", preco: i.preco, disponivel: !!i.tem,
+    const [tipo, texto] = SABE[x.slug] || [];
+    return { codigo, nome: x.nome + (tipo ? ` (${tipo})` : "") + (i.sabor ? ", " + i.sabor : ""), marca: x.marca || undefined, unidade: "un", preco: i.preco, preco_promocional: i.promo ?? undefined, disponivel: !!i.tem,
+      descricao: (texto || x.descricao || "").slice(0, 500) || undefined,
       foto: x.foto ? `${site}/catalogo/i/${x.slug}-w.jpg` : undefined, aviso: i.vence_em ? "Validade: " + i.vence_em.split("-").reverse().join("/") : undefined };
   })) };
 }
