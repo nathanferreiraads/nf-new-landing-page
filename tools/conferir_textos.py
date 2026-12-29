@@ -9,6 +9,12 @@ P = sorted(set(["index.html", "landing-page/index.html", "bio/index.html", "404.
 RUIM = [(r"n[ãa]o [ée] bot|atendimento humano|fernanda est[áa] online|falar com a fernanda", "a Lia vai atender e o Dijalma também"), (r"nota fiscal inclu|com nota fiscal|lacrado e nota", "nota só a partir de janeiro"), (r"parceira oficial|loja oficial da byopure", 'a Byopure escreve "loja parceira"'),
         (r"\+ ?200 produtos|mais de 200|200 produtos", "são %d produtos" % N), (r"(?<!mais de )\b\d{3} avalia[çc][õo]es", 'usar "mais de 100"'), (r"s[áa]bado(?:, | )(?:das )?8h|8h às 1[89]h|até as 16h", "horário antigo"), (r"dr\.? ?peanut|nutrata", "marca que saiu"), (r"[^/]nfsuplementosvotu\.com\.br/catalogo(?![/\w])|href=\"/catalogo/?[\"#?]", "o catálogo é a página inicial")]
 RUIM += [(r"a partir de R\$ ?50(?![,.]?\d)|acima de R\$ ?50(?![,.]?\d)", "a entrega é grátis em qualquer valor")] if livre else [(r"gr[áa]tis em qualquer valor", "a entrega grátis tem mínimo")]
+# 29/12/2026: as IAs repetiam marca que a loja nao vende porque um artigo do blog ainda citava. Marca conhecida so passa se estiver no catalogo.
+VENDE = {p["marca"].lower() for c in json.loads(rd("tools/catalogo/produtos.json"))["categorias"] for p in c["itens"]}
+FORA = [m for m in ("Max Titanium", "Black Skull", "ISN", "Growth", "Dr. Peanut", "Nutrata", "New Millen", "Under Labz", "Atlhetica", "Vitafor", "Optimum Nutrition") if m.lower() not in VENDE]
+RUIM += [(r"\b(" + "|".join(re.escape(m) for m in FORA) + r")\b", "marca que a loja não vende"), (r"ofertas do m[êe]s", "não tem oferta do mês no site"),
+         (r"creatina monohidratada de v[áa]rias marcas", "dizer as marcas que tem"), (r"atende somente Votuporanga", "quem é de fora compra e retira aqui"),
+         (r"no mesmo dia,?\s+para pedidos (?:feitos )?at[ée] as 14h(?!,? de segunda)", "faltou dizer de segunda a sexta")]
 n = 0
 for p in P:
     bruto = rd(p); s = re.sub(r"\s+", " ", html.unescape(bruto)); limpo = re.sub(r"<script(?![^>]*json).*?</script>|<style.*?</style>", "", s, flags=re.S | re.I); texto = re.sub(r"<[^>]+>", " ", limpo)
