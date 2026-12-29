@@ -45,5 +45,12 @@ for (const [item, certo] of [
   [{ preco: '9.80', promo: '9.31', vence_em: '2027-01-31' }, 'Em promoção: de R$ 9,80 por R$ 9,31, enquanto durar. Validade: 31/01/2027'], [{ preco: 95, promo: 95 }, undefined],
 ]) if (avisoDoItem(item) !== certo) erro(`aviso de ${JSON.stringify(item)}: "${avisoDoItem(item)}"`);
 
-console.log(`${com} produtos com ficha, ${Object.keys(K).length} textos, ${falhas} falhas`);
+// A tabela nutricional em foto e em texto (tools/gerar_tabelas.mjs): uma para cada ficha com tabela, sem número faltando e sem sobra. Ficha mudou? Rode o gerador.
+const TAB = (await import(new URL('netlify/lib/tabelas.mjs', raiz))).default, PAG = new Set(JSON.parse(fs.readFileSync(new URL('tools/catalogo/produtos.json', raiz), 'utf8')).categorias.flatMap((c) => c.itens.map((p) => p.id)));
+const comTabela = Object.keys(F).filter((id) => PAG.has(id) && F[id]?.tabela?.length), fotos = fs.readdirSync(new URL('catalogo/t', raiz)).filter((a) => a.endsWith('.jpg')).map((a) => a.slice(0, -4));
+if (JSON.stringify(comTabela.slice().sort()) !== JSON.stringify(Object.keys(TAB).sort())) erro('tabelas.mjs não bate com as fichas');
+if (JSON.stringify(comTabela.slice().sort()) !== JSON.stringify(fotos.sort())) erro('catalogo/t não bate com as fichas');
+for (const id of comTabela) { for (const l of F[id].tabela) if (!TAB[id].includes(l[0] + ' ' + l[1])) erro(`${id}: a tabela em texto não tem "${l[0]} ${l[1]}"`); if (TAB[id].length > 1500) erro(`${id}: tabela longa demais`); }
+
+console.log(`${com} produtos com ficha, ${comTabela.length} com a tabela em foto, ${Object.keys(K).length} textos, ${falhas} falhas`);
 process.exit(falhas ? 1 : 0);

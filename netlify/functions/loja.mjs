@@ -7,20 +7,25 @@ import { crm, nomeDoItem, qualEmpresa, resp, rpc } from "../lib/estoque.mjs";
 import SABE from "../lib/conhecimento.mjs";
 import { comoEscreve } from "../lib/busca.mjs";
 import { avisoDoItem } from "../lib/aviso.mjs";
+import TABELAS from "../lib/tabelas.mjs";
 
 // /api/catalogo: o contrato do NF CRM (nf-skills, nf-crm-nf/references/ligacao-loja.md, 4.2). Um item por sabor; o código é o que se digita no
 // Caixa. Leva quantas unidades há, para o CRM recusar pedido acima do estoque, e por isso a porta tem senha (NF_LIA_CHAVE) e não fica guardada na borda.
-// Nunca leva custo. A foto é JPG, porque o WhatsApp não mostra webp. Todo produto,
+// Nunca leva custo. A foto é JPG, porque o WhatsApp não mostra webp; a tabela nutricional vai em foto e em texto (tools/gerar_tabelas.mjs). Todo produto,
 // até o zerado, leva o que faz (descricao) e as palavras com que o cliente pede (busca): lib/conhecimento.mjs e lib/busca.mjs.
 // O preço de promoção vem do NF Finance e só ela recebe: a página segue com o do cadastro (Nathan, 28/12: o desconto é na venda)
+// o sachê é a mesma fórmula do pote: usa a tabela dele
+const TABELA_DO_POTE = { "ByoBeef maracujá": "byopure-byobeef", "Whey 2W chocolate branco": "byopure-whey-2w-isolado-conc", ByoCoffee: "byopure-byocoffe-300g", ByoHydro: "byopure-byohydro-isolado-hidro" };
 function paraLia(grupos, site) {
   const usados = new Set();
   return { versao: 1, produtos: grupos.flatMap((x) => x.itens.map((i) => {
     const codigo = i.codigo && !usados.has(i.codigo) ? i.codigo : "ID-" + String(i.id).slice(0, 8); usados.add(codigo);
+    const pote = x.slug === "byopure-saches" && TABELA_DO_POTE[i.sabor], tab = pote || x.slug;
     const [busca, texto] = SABE[x.slug + "|" + i.sabor] || SABE[x.slug] || [];
     return { codigo, nome: nomeDoItem(x, i), marca: x.marca || undefined, unidade: "un", preco: i.preco, preco_promocional: i.promo ?? undefined, disponivel: !!i.tem, estoque: i.qtd ?? undefined,
       descricao: (texto || x.descricao || "").slice(0, 500) || undefined, busca: comoEscreve(nomeDoItem(x, i), busca || x.categoria) || undefined,
-      foto: x.foto && !x.sem_pagina ? `${site}/catalogo/i/${x.slug}-w.jpg` : undefined, aviso: avisoDoItem(i) };
+      foto: x.foto && !x.sem_pagina ? `${site}/catalogo/i/${x.slug}-w.jpg` : undefined, tabela: TABELAS[tab] ? `${site}/catalogo/t/${tab}.jpg` : undefined, tabela_texto: TABELAS[tab] && (pote ? "Tabela do pote, a mesma fórmula do sachê. " : "") + TABELAS[tab],
+      aviso: avisoDoItem(i) };
   })) };
 }
 const NA_BORDA = { "Cache-Control": "public, max-age=0, must-revalidate", "Netlify-CDN-Cache-Control": "public, s-maxage=20, stale-while-revalidate=40" };
