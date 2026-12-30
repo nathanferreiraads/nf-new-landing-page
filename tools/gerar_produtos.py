@@ -8,7 +8,7 @@ Uma pagina leve por produto: catalogo/<id>/index.html. O catalogo continua leve:
 Sem ficha, a pagina sai sem a tabela: nada e inventado. Acrescenta as paginas ao sitemap.xml e ao llms-full.txt.
 """
 import json, os, re, shutil
-from gerar_catalogo import RAIZ, SITE, WA, WA_SVG, D, EST, LOJA, esc, centavos, reais, wa
+from gerar_catalogo import RAIZ, SITE, WA, WA_SVG, D, EST, LOJA, esc, centavos, reais, wa, por_sabor, ofertas
 rd = lambda p: open(os.path.join(RAIZ, p), encoding="utf-8").read()
 TX = json.loads(rd("tools/catalogo/textos.json")); FI = json.loads(rd("tools/catalogo/fichas.json"))
 CSS = re.sub(r"\n+", "\n", rd("tools/catalogo/produto.css"))
@@ -57,17 +57,19 @@ def parecidos(i):
 
 def mini(x):
     p = PROD[x]
-    return f'<a class="mini{"" if EST[x]["tem"] else " sem"}" href="/catalogo/{x}/"><span class="mini-i"><img src="/catalogo/i/{x}-p.webp" alt="" loading="lazy" decoding="async" width="200" height="200"></span><span class="mini-n">{esc(p["falado"])}</span><span class="mini-p">R$ {reais(centavos(p["preco"]))}{"" if EST[x]["tem"] else " · esgotado"}</span></a>'
+    return f'<a class="mini{"" if EST[x]["tem"] else " sem"}" href="/catalogo/{x}/"><span class="mini-i"><img src="/catalogo/i/{x}-p.webp" alt="" loading="lazy" decoding="async" width="200" height="200"></span><span class="mini-n">{esc(p["falado"])}</span><span class="mini-p">{"a partir de " if por_sabor(x) else ""}R$ {reais(centavos(p["preco"]))}{"" if EST[x]["tem"] else " · esgotado"}</span></a>'
 
 def pagina(i):
     p = PROD[i]; c = CATS[i]; e = EST[i]; t = TX["por_id"][i]; tx = TX["tipos"][t]; f = FI.get(i); url = f"{SITE}/catalogo/{i}/"; preco = centavos(p["preco"])
-    nome = p["falado"]; sab = [x for x in e["itens"] if x.get("sabor")]; tem = e["tem"]
-    desc = (f["o_que_e"] if f else tx["serve"]); meta = f"{nome} por R$ {reais(preco)} em Votuporanga. {desc}"; meta = meta if len(meta) <= 158 else meta[:155].rsplit(" ", 1)[0].rstrip(",.;") + "..."
+    nome = p["falado"]; sab = [x for x in e["itens"] if x.get("sabor")]; tem = e["tem"]; ps = por_sabor(i)
+    faixa = f"de R$ {reais(preco)} a R$ {reais(max(c for _, c in ps))}" if ps else ""; sabores = ", ".join(x["sabor"] for x in sab)
+    if ps: sabores = ", ".join(f"{s} R$ {reais(c)}" for s, c in ps) + "".join(f", {x['sabor']} (esgotado)" for x in sab if x["sabor"] not in dict(ps))
+    desc = (f["o_que_e"] if f else tx["serve"]); meta = f"{nome} {faixa or 'por R$ ' + reais(preco)} em Votuporanga. {desc}"; meta = meta if len(meta) <= 158 else meta[:155].rsplit(" ", 1)[0].rstrip(",.;") + "..."
     faq = list(tx["faq"])
     if f and f["alergenicos"]: faq.insert(0, ["Tem glúten ou lactose?", ("" if "segundo o fabricante" in f["alergenicos"].lower() else "O rótulo informa: ") + frase(f["alergenicos"].rstrip(".")) + ". Confira sempre a embalagem."])
     faq.append(["Entrega hoje em Votuporanga?", "Pedido até as 14h, de segunda a sexta, sai no mesmo dia, se o produto estiver a pronta entrega. A entrega é grátis em Votuporanga, em qualquer valor."])
     ld = [{"@context": "https://schema.org", "@type": "Product", "@id": url + "#produto", "name": nome, "sku": i, "brand": {"@type": "Brand", "name": p["marca"]}, "category": c["titulo"], "image": SITE + "/catalogo/" + p["img"], "description": desc,
-           "offers": {"@type": "Offer", "url": url, "price": "%.2f" % (preco / 100), "priceCurrency": "BRL", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/" + ("InStock" if tem else "OutOfStock"), "seller": {"@id": SITE + "/#store"}, "areaServed": {"@type": "City", "name": "Votuporanga"}}},
+           "offers": ofertas(i, {"@type": "Offer", "url": url, "price": "%.2f" % (preco / 100), "priceCurrency": "BRL", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/" + ("InStock" if tem else "OutOfStock"), "seller": {"@id": SITE + "/#store"}, "areaServed": {"@type": "City", "name": "Votuporanga"}})},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n, "name": a, "item": b} for n, (a, b) in enumerate([("Início", SITE + "/"), (c["titulo"], SITE + "/#" + c["id"]), (nome, url)], 1)]},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
     if f: ld[0]["additionalProperty"] = [{"@type": "PropertyValue", "name": a + " por porção", "value": x[1]} for a, *x in [(t[0], *t) for t in f["tabela"][:12]]]
@@ -86,7 +88,7 @@ def pagina(i):
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="NF Suplementos">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="{esc(nome)} · R$ {reais(preco)}">
+<meta property="og:title" content="{esc(nome)} · {faixa or 'R$ ' + reais(preco)}">
 <meta property="og:description" content="{esc(desc[:200])}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/catalogo/{esc(p['img'])}">
@@ -112,8 +114,8 @@ def pagina(i):
 <div class="compra">
 <p class="p-marca">{esc(p['marca'])}</p>
 <h1>{esc(nome)}</h1>
-<p class="preco"{(' data-de="%s"' % p["de"].replace(".", "").replace(",", ".")) if p.get("de") else ""}>{("<s>R$ " + esc(p["de"]) + "</s>") if p.get("de") and float(p["de"].replace(".", "").replace(",", ".")) * 100 > preco + .5 else ""}<strong>R$ {reais(preco)}</strong> <span class="selo{'' if tem else ' selo-fim'}">{"Pronta entrega" if tem else "Esgotado"}</span></p>
-<div id="acao">{("<p class=sabs>Sabores: " + esc(", ".join(x["sabor"] for x in sab)) + "</p>") if sab else ""}</div>
+<p class="preco"{(' data-de="%s"' % p["de"].replace(".", "").replace(",", ".")) if p.get("de") else ""}>{("<s>R$ " + esc(p["de"]) + "</s>") if p.get("de") and float(p["de"].replace(".", "").replace(",", ".")) * 100 > preco + .5 else ""}{"<small>a partir de</small>" if ps else ""}<strong>R$ {reais(preco)}</strong> <span class="selo{'' if tem else ' selo-fim'}">{"Pronta entrega" if tem else "Esgotado"}</span></p>
+<div id="acao">{("<p class=sabs>Sabores: " + esc(sabores) + "</p>") if sab else ""}</div>
 <p class="entrega" id="entrega">Entrega grátis em Votuporanga.</p>
 <a class="duvida" href="{esc(wa("Olá! Tenho uma dúvida sobre: " + nome + "."))}" target="_blank" rel="noopener" data-produto="dúvida: {esc(nome)}">{WA_SVG}Tirar dúvida no WhatsApp</a>
 </div>

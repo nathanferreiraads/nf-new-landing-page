@@ -39,4 +39,36 @@ for i, f in json.loads(rd("tools/catalogo/fichas.json")).items():
     if any(re.match(r"cafeína", t[0], re.I) and not re.match(r"0(,0+)? ?m?g", t[1]) for t in f["tabela"]) and not (av and "cafeína" in av[1]): print(f"catalogo/{i}: tem cafeína no rótulo e a página não avisa"); n += 1
     if "um sachê a cada" in s and re.search(r"cafeína", s.split("<h2>Perguntas</h2>")[0], re.I) and "limite por dia" not in s: print(f"catalogo/{i}: manda um sachê a cada 40 minutos e o rótulo limita por dia"); n += 1
     if gl and re.search(r"informa: O rótulo|FAQ|faq|\. [a-zà-ú]", gl[1]): print(f"catalogo/{i}: resposta de glúten quebrada: {gl[1][:90]}"); n += 1
+# 29/12/2026: no card dos sachês o whey custa R$ 14,90 e o ByoBeef R$ 7,00, e o Google e as IAs só liam o menor (o Gel Z2 tinha o mesmo defeito).
+# O preço escrito é o do NF Finance e, quando muda por sabor, aparece o de cada um. Preço posto à mão no produtos.json também cai aqui.
+CAT = {p["id"]: p for c in json.loads(rd("tools/catalogo/produtos.json"))["categorias"] for p in c["itens"]}; brl = lambda v: "R$ " + ("%.2f" % v).replace(".", ",")
+def ofertas(s, i):
+    """os preços que o Google lê para este produto (dados estruturados da página)"""
+    achou = []
+    def anda(x):
+        if isinstance(x, list): [anda(y) for y in x]
+        elif isinstance(x, dict):
+            if x.get("@type") == "Product" and x.get("sku") == i: achou.extend(x["offers"] if isinstance(x["offers"], list) else [x["offers"]])
+            else: [anda(y) for y in x.values()]
+    [anda(json.loads(b)) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)]
+    return sorted({float(o["price"]) for o in achou})
+inicio, ias = rd("index.html"), rd("llms-full.txt").split("\n"); minis = [(p, a, html.unescape(b)) for p in P if p.endswith(".html") for a, b in re.findall(r'class="mini[^"]*" href="/catalogo/([a-z0-9-]+)/">.*?class="mini-p">([^<]*)', rd(p), re.S)]
+for i, e in E["produtos"].items():
+    pr = sorted({x["preco"] for x in ([x for x in e["itens"] if x["tem"]] or e["itens"])}); c = CAT[i]; f = f"catalogo/{i}/index.html"; ruim = []
+    if "R$ " + c["preco"].replace(".", "") != brl(pr[0]): ruim.append(f"produtos.json diz R$ {c['preco']} e o NF Finance diz {brl(pr[0])}: rode tools/loja/atualizar_retrato.py")
+    for v in re.findall(r"R\$ [\d.]+,\d\d", c["desc"]):
+        if v not in [brl(x["preco"]) for x in e["itens"]]: ruim.append(f"a descrição diz {v}, e nenhum sabor custa isso")
+    if ofertas(inicio, i) != pr: ruim.append(f"a página inicial diz ao Google {ofertas(inicio, i)}, são {pr}")
+    linha = [l for l in ias if l.startswith(f"- {c['marca']} {c['nome'].title()}" + (f" · {c['desc']}" if c["desc"] else "") + ": ")]
+    if len(linha) != 1 or not all(brl(v) in linha[0] for v in pr): ruim.append(f"o llms-full.txt não diz {[brl(v) for v in pr]}")
+    if os.path.exists(os.path.join(R, f)):
+        s = html.unescape(rd(f)); topo = re.search(r'<p class="preco".*?</p>', s, re.S)[0]; corpo = re.sub(r"<script.*?</script>|<style.*?</style>", "", s.split("<body>")[1], flags=re.S)
+        if ofertas(rd(f), i) != pr: ruim.append(f"a página dele diz ao Google {ofertas(rd(f), i)}, são {pr}")
+        if not all(brl(v) in corpo for v in pr): ruim.append(f"a página dele não escreve {[brl(v) for v in pr if brl(v) not in corpo]}")
+        if brl(pr[0]) not in topo or ("a partir de" in topo) != (len(pr) > 1): ruim.append("o preço grande da página não bate com o do cartão")
+        for nome, rx in (("descrição", r'<meta name="description" content="([^"]*)'), ("título de quem compartilha", r'<meta property="og:title" content="([^"]*)')):
+            if not (brl(pr[0]) in re.search(rx, s)[1] and brl(pr[-1]) in re.search(rx, s)[1]): ruim.append(f"a {nome} não vai de {brl(pr[0])} a {brl(pr[-1])}")
+    for p, a, b in minis:
+        if a == i and (brl(pr[0]) not in b or b.startswith("a partir de") != (len(pr) > 1)): ruim.append(f"{p} mostra ele por {b!r}")
+    for x in ruim: print(f"{i}: {x}"); n += 1
 print(f"{len(P)} páginas lidas, {n} contradições"); sys.exit(1 if n else 0)

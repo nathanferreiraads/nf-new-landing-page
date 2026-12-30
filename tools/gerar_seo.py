@@ -27,6 +27,7 @@ artigos.json e rode de novo. Nada aqui e editado a mao no arquivo gerado.
 """
 import json, os, re, html, datetime, subprocess, sys
 from urllib.parse import quote
+from gerar_catalogo import por_sabor, ofertas
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://nfsuplementosvotu.com.br"
@@ -83,9 +84,9 @@ def schema_catalogo(prods):
     for i, p in enumerate(prods, 1):
         prod = {"@type": "Product", "name": "%s %s" % (p["marca"], p["nome"].title()), "brand": {"@type": "Brand", "name": p["marca"]},
                 "sku": p["id"], "image": p["img"], "category": p.get("titulo_secao") or p["secao"],
-                "offers": {"@type": "Offer", "price": p["preco"], "priceCurrency": "BRL", "availability": "https://schema.org/" + ("InStock" if p["tem"] else "OutOfStock"),
+                "offers": ofertas(p["id"], {"@type": "Offer", "price": p["preco"], "priceCurrency": "BRL", "availability": "https://schema.org/" + ("InStock" if p["tem"] else "OutOfStock"),
                            "itemCondition": "https://schema.org/NewCondition", "url": SITE + url_produto(p["id"]), "seller": {"@id": SITE + "/#store"},
-                           "areaServed": {"@type": "City", "name": "Votuporanga"}}}
+                           "areaServed": {"@type": "City", "name": "Votuporanga"}})}
         if p["desc"]: prod["description"] = p["desc"]
         itens.append({"@type": "ListItem", "position": i, "item": prod})
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "Catálogo de suplementos NF Suplementos em Votuporanga",
@@ -362,7 +363,8 @@ def llms(prods, combos, arts):
             sec = p["secao"]; full += f"\n### {p.get('titulo_secao') or nomes_secao.get(sec, sec)}\n"
         preco = p["preco"].replace(".", ",")
         de = f" (de R$ {p['de']})" if p["de"] and float(p["de"].replace(".", "").replace(",", ".")) > float(p["preco"]) else ""
-        full += f"- {p['marca']} {p['nome'].title()}" + (f" · {p['desc']}" if p["desc"] else "") + f": R$ {preco}{de}" + (" (disponível)" if p["tem"] else " (esgotado no momento)") + "\n"
+        valor = ", ".join(f"{s} R$ {reais(c / 100)}" for s, c in por_sabor(p["id"])) or f"R$ {preco}{de}"   # preco que muda por sabor: o de cada um
+        full += f"- {p['marca']} {p['nome'].title()}" + (f" · {p['desc']}" if p["desc"] else "") + f": {valor}" + (" (disponível)" if p["tem"] else " (esgotado no momento)") + "\n"
     if combos:
         full += "\n### Combos\n" + "".join(f"- {c['nome'].title()} ({c['desc']}): R$ {c['preco']}\n" for c in combos)
     full += "\nPreços sujeitos a alteração e ao estoque do dia. Para pedir: WhatsApp +55 17 99758-7526.\n"
