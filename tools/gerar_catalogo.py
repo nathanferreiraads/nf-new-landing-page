@@ -20,6 +20,9 @@ def esc(s): return html.escape(str(s), quote=True)
 def centavos(p): return int(round(float(p.replace(".", "").replace(",", ".")) * 100))
 def reais(c): return ("%d,%02d" % (c // 100, c % 100))
 def wa(msg): return "https://wa.me/%s?text=%s" % (WA, quote(msg, safe=""))
+def em_script(x, sep=(",", ":")):
+    """todo dado que vai dentro de <script> passa aqui: sem "<" cru, um nome digitado com codigo nao fecha a etiqueta"""
+    return json.dumps(x, ensure_ascii=False, separators=sep).replace("<", "\\u003c")
 
 D = json.load(open(os.path.join(RAIZ, "tools/catalogo/produtos.json"), encoding="utf-8"))
 POR_ID = {i["id"]: i for c in D["categorias"] for i in c["itens"]}
@@ -95,9 +98,8 @@ def pagina():
 </section>
 '''
     faq_html = "".join('<details><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)) for q, a in FAQ)
-    faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
-        ensure_ascii=False, separators=(",", ":"))
+    faq_ld = em_script({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]})
     atual = "%d de %s de %d" % (HOJE.day, MESES[HOJE.month - 1], HOJE.year)
     css = open(os.path.join(RAIZ, "tools/catalogo/catalogo.css"), encoding="utf-8").read()
     oi = wa("Olá! Vim pelo catálogo e quero tirar uma dúvida.")
@@ -124,8 +126,8 @@ def pagina():
 <link rel="alternate" type="text/plain" href="{SITE}/llms-full.txt" title="Catálogo em texto">
 <!-- NF-SCHEMA-CATALOGO (gerado por tools/gerar_seo.py a partir do produtos.json; nao editar a mao) -->
 <!-- /NF-SCHEMA-CATALOGO -->
-<script type="application/ld+json">{json.dumps(FICHA["store"], ensure_ascii=False, separators=(",", ":"))}</script>
-<script type="application/ld+json">{json.dumps(FICHA["website"], ensure_ascii=False, separators=(",", ":"))}</script>
+<script type="application/ld+json">{em_script(FICHA["store"])}</script>
+<script type="application/ld+json">{em_script(FICHA["website"])}</script>
 <script type="application/ld+json">{faq_ld}</script>
 <meta name="theme-color" content="#FFFFFF">
 <!-- rastreio da NF: ANTES do GTM -->
@@ -251,7 +253,7 @@ Seg a sex 9h às 18h · Sáb 9h às 12h · WhatsApp <a class="foot-social" href=
 <footer class="pedido-pe"><div class="pop-gratis" id="pop-gratis" hidden><span id="pop-gratis-t" role="status"></span><div class="gratis-b"><i id="pop-gratis-i"></i></div></div>
 <div class="pe-linha"><div class="acao" id="pop-acao"></div><button type="button" class="ver" id="pop-ver" hidden></button></div></footer></aside>
 
-<script type="application/json" id="loja">{json.dumps(dict(config={k: v for k, v in LOJA["config"].items() if k != "corte_leia"}, produtos=EST), ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>
+<script type="application/json" id="loja">{em_script(dict(config={k: v for k, v in LOJA["config"].items() if k != "corte_leia"}, produtos=EST))}</script>
 <script src="entrega.js" defer></script>
 <script src="carrinho.js" defer></script>
 <script src="combos.js" defer></script>

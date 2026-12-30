@@ -8,7 +8,7 @@ Uma pagina leve por produto: catalogo/<id>/index.html. O catalogo continua leve:
 Sem ficha, a pagina sai sem a tabela: nada e inventado. Acrescenta as paginas ao sitemap.xml e ao llms-full.txt.
 """
 import json, os, re, shutil
-from gerar_catalogo import RAIZ, SITE, WA, WA_SVG, D, EST, LOJA, esc, centavos, reais, wa, por_sabor, ofertas
+from gerar_catalogo import RAIZ, SITE, WA, WA_SVG, D, EST, LOJA, esc, centavos, reais, wa, em_script, por_sabor, ofertas
 rd = lambda p: open(os.path.join(RAIZ, p), encoding="utf-8").read()
 TX = json.loads(rd("tools/catalogo/textos.json")); FI = json.loads(rd("tools/catalogo/fichas.json"))
 CSS = re.sub(r"\n+", "\n", rd("tools/catalogo/produto.css"))
@@ -73,9 +73,9 @@ def pagina(i):
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n, "name": a, "item": b} for n, (a, b) in enumerate([("Início", SITE + "/"), (c["titulo"], SITE + "/#" + c["id"]), (nome, url)], 1)]},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
     if f: ld[0]["additionalProperty"] = [{"@type": "PropertyValue", "name": a + " por porção", "value": x[1]} for a, *x in [(t[0], *t) for t in f["tabela"][:12]]]
-    dados = json.dumps({"id": i, "nome": nome, "itens": e["itens"], "config": {k: v for k, v in LOJA["config"].items() if k != "corte_leia"}}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    dados = em_script({"id": i, "nome": nome, "itens": e["itens"], "config": {k: v for k, v in LOJA["config"].items() if k != "corte_leia"}})
     if f: faq.insert(0, ["O que é o " + nome + "?" if not re.match(r"(Creatina|Beta|Vitamina|Melatonina|Cafeína|Glutamina|Arginina|Própolis|Coenzyme|Palatinose|Maltodextrina|Dextrose|Pasta)", nome) else "O que é a " + nome + "?", f["o_que_e"]])
-    lds = "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") for x in ld)
+    lds = "".join('<script type="application/ld+json">%s</script>\n' % em_script(x) for x in ld)
     return f'''<!DOCTYPE html>
 <html lang="pt-BR" data-nf-id="{i}" data-nf-produto="{esc(nome)}" data-nf-valor="{preco / 100:.2f}">
 <head>

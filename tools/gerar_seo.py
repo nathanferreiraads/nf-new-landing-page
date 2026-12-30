@@ -27,7 +27,7 @@ artigos.json e rode de novo. Nada aqui e editado a mao no arquivo gerado.
 """
 import json, os, re, html, datetime, subprocess, sys
 from urllib.parse import quote
-from gerar_catalogo import por_sabor, ofertas
+from gerar_catalogo import em_script, por_sabor, ofertas
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://nfsuplementosvotu.com.br"
@@ -91,7 +91,7 @@ def schema_catalogo(prods):
         itens.append({"@type": "ListItem", "position": i, "item": prod})
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "Catálogo de suplementos NF Suplementos em Votuporanga",
            "url": SITE + "/", "numberOfItems": len(itens), "itemListElement": itens}]
-    return "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in ld)
+    return "".join('<script type="application/ld+json">%s</script>\n' % em_script(x) for x in ld)
 
 def gravar_schema_catalogo(prods):
     c = rd("index.html")
@@ -171,7 +171,7 @@ def artigo(a, todos):
     if faq:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": txt(r)}} for q, r in faq]})
-    lds = "\n".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)
+    lds = "\n".join('<script type="application/ld+json">%s</script>' % em_script(x, (", ", ": ")) for x in ld)
     faq_html = ""
     if faq:
         faq_html = '<section class="faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas frequentes</h2>\n' + "\n".join(
@@ -289,8 +289,8 @@ def vitrine(arts):
 <meta property="og:description" content="Whey, creatina e pré-treino explicados sem enrolação. NF Suplementos, Votuporanga-SP.">
 <meta property="og:url" content="{SITE}/blog/">
 <meta property="og:image" content="{SITE}/assets/og-nf-suplementos.jpg">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<script type="application/ld+json">{json.dumps(migalha, ensure_ascii=False)}</script>
+<script type="application/ld+json">{em_script(ld, (", ", ": "))}</script>
+<script type="application/ld+json">{em_script(migalha, (", ", ": "))}</script>
 </head>
 <body>
 {GTM_NOSCRIPT}
@@ -320,7 +320,7 @@ def landing(prods):
         ids = [x["id"] for x in prods if x["secao"] in cats.split()]; mapa[cats] = ids
         m = min([i["preco"] for x in ids for i in EST[x]["itens"] if i["tem"]] or [i["preco"] for x in ids for i in EST[x]["itens"]])
         s = re.sub(r'(data-menor="%s"><span class="cur">R\$</span><span class="val">)\d+(</span><span class="cent">),\d\d' % re.escape(cats), lambda k: "%s%d%s,%02d" % (k[1], int(m), k[2], round(m * 100) % 100), s)
-    s = entre(s, '<script type="application/json" id="nf-menor">', "</script><!-- /nf-menor -->", json.dumps(mapa, separators=(",", ":")))
+    s = entre(s, '<script type="application/json" id="nf-menor">', "</script><!-- /nf-menor -->", em_script(mapa))
     s = re.sub(r'(<b class="nf-opcoes">)\+\d+', lambda k: k[1] + "+%d" % OPCOES10, s); wr(p, s)
 
 # ------------------------------------------------------------------ 3. llms.txt
