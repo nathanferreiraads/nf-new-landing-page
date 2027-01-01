@@ -41,6 +41,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .chip b{color:var(--neon)}
   .chip .stars{color:#FFB800;letter-spacing:1px}
   .btns{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:24px}
+  .ela{display:flex;align-items:flex-end;justify-content:flex-end;gap:2px;height:104px;margin:-2px 10px -12px 0;text-decoration:none;color:var(--txt);-webkit-tap-highlight-color:transparent}
+  .ela .fala{align-self:center;max-width:178px;margin-bottom:6px;padding:10px 14px;background:#fff;border:2px solid #0024FF;border-radius:16px 16px 4px 16px;font-size:14px;line-height:1.35;box-shadow:0 8px 22px rgba(6,10,34,.12)}.ela .fala b{display:block}
+  .ela .corpo{position:relative;flex:none;width:104px;height:104px}.ela img{position:absolute;inset:0;width:100%;height:100%}.ela .b{opacity:0}
+  @media (prefers-reduced-motion:no-preference){.ela .a{animation:ela-a .56s steps(1) .8s 7}.ela .b{animation:ela-b .56s steps(1) .8s 7}}
+  @keyframes ela-a{0%{opacity:1}50%{opacity:0}}@keyframes ela-b{0%{opacity:0}50%{opacity:1}}
   .bt{display:flex;align-items:center;gap:14px;width:100%;text-decoration:none;color:var(--txt);background:var(--card);border:1px solid var(--line);
       border-radius:16px;padding:15px 16px;transition:transform .15s ease,border-color .15s ease,background .15s ease;-webkit-tap-highlight-color:transparent}
   .bt:active{transform:scale(.98)}
@@ -78,6 +83,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 
   <nav class="btns">
+    <!-- ela acenando em cima do botão verde (fase 1 da T146, 01/01/2027): o mesmo WhatsApp, contado no painel como "Ela acenando" -->
+    <a class="ela" data-produto="Ela acenando" aria-label="Tire sua dúvida ou peça pelo WhatsApp" href="https://wa.me/5517997587526?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">
+      <span class="fala"><b>Oi! 👋</b>Tire sua dúvida ou peça por aqui</span>
+      <span class="corpo"><img class="a" alt="" width="330" height="330" src="/assets/ela/acena-1.webp"><img class="b" alt="" width="330" height="330" src="/assets/ela/acena-2.webp"></span>
+    </a>
     <a class="bt wa bio-wa" href="https://wa.me/5517997587526?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">
       <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12 0C5.37 0 0 5.37 0 12c0 2.63.85 5.06 2.28 7.03L.79 23.49a.75.75 0 0 0 .92.92l4.46-1.5A11.95 11.95 0 0 0 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0zm0 22c-2.38 0-4.59-.7-6.45-1.9l-.45-.29-2.65.89.89-2.65-.3-.45A9.96 9.96 0 0 1 2 12C2 6.49 6.49 2 12 2s10 4.49 10 10-4.49 10-10 10z"/></svg></span>
       <span class="tx"><span class="t1">Pedir pelo WhatsApp</span><span class="t2">Tire uma dúvida ou feche o pedido</span></span>

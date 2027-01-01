@@ -30,6 +30,11 @@ for p in P:
         if int(q) != O: print(f"{p}: diz mais de {q} opções, são {O}"); n += 1
     if "—" in texto and not p.startswith("blog"): print(f"{p}: travessão"); n += 1
 # o gerar_catalogo.py apaga a lista de produtos que o Google lê e só o gerar_seo.py devolve: sem esta conta, a página ia ao ar sem ela (29/12/2026)
+# alergia (T147, rótulo do fabricante): 2W Chocolate branco e Bombom (Rafaello) levam amendoim; o sachê de whey é o de chocolate branco; o 2W Cappuccino tem cafeína
+for pag, tem in (("byopure-whey-2w-isolado-conc", ("amendoim", "30 mg de cafeína")), ("byopure-saches", ("amendoim",))):
+    av = re.search(r'<p class="aviso">.*?</p>', rd(f"catalogo/{pag}/index.html"), re.S); av = av[0] if av else ""
+    for x in tem:
+        if x not in av: print(f"catalogo/{pag}: o aviso não fala em {x}"); n += 1
 lista = re.search(r'"@type":"ItemList".*?</script>', rd("index.html"), re.S); no_google = lista[0].count('"@type":"ListItem"') if lista else 0
 if no_google < N * 0.8: print(f"index.html: a lista de produtos do Google tem {no_google} itens, são {N} produtos. Rode python3 tools/gerar_seo.py"); n += 1
 # 29/12/2026: seis géis com cafeína (até 200 mg) estavam sem o aviso que a cápsula tem, e a resposta de glúten saía quebrada ("O rótulo informa: O rótulo informa: contém glúten")

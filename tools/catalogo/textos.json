@@ -704,9 +704,13 @@
   "cafeina": "Contém cafeína. Não é indicado para crianças, gestantes, lactantes e pessoas sensíveis à cafeína. Quem tem pressão alta, problema de coração ou usa remédio deve falar antes com o médico. Não some com outro estimulante no mesmo dia.",
   "melatonina": "Para maiores de 19 anos. Não é indicado para gestantes, lactantes, crianças e quem faz atividade que exige atenção constante. Quem tem alguma doença ou usa remédio deve falar antes com o médico.",
   "cafeina-gel": "Contém cafeína e não é indicado para crianças, gestantes, lactantes e pessoas sensíveis à cafeína. Quem tem pressão alta, problema de coração ou usa remédio deve falar antes com o médico. Conte a cafeína de todos os sachês do dia.",
-  "cafeina-gel-sabor": "Tem sabor com e sem cafeína. O sabor com cafeína não é indicado para crianças, gestantes, lactantes e pessoas sensíveis à cafeína. Quem tem pressão alta, problema de coração ou usa remédio deve falar antes com o médico. Conte a cafeína de todos os sachês do dia."
+  "cafeina-gel-sabor": "Tem sabor com e sem cafeína. O sabor com cafeína não é indicado para crianças, gestantes, lactantes e pessoas sensíveis à cafeína. Quem tem pressão alta, problema de coração ou usa remédio deve falar antes com o médico. Conte a cafeína de todos os sachês do dia.",
+  "whey-2w": "Tem alergia a amendoim? Não tome os sabores Chocolate branco e Bombom (Rafaello): os dois levam amendoim e coco. O sabor Cappuccino tem 30 mg de cafeína por dose e não é indicado para crianças, gestantes, lactantes e pessoas sensíveis à cafeína. Confira sempre a embalagem.",
+  "saches-byopure": "Tem alergia a amendoim? Não tome o sachê de Whey 2W chocolate branco: ele leva amendoim e coco. O sachê de ByoCoffee tem cafeína e não é indicado para crianças, gestantes, lactantes e pessoas sensíveis à cafeína. Confira sempre a embalagem."
  },
  "aviso_por_id": {
+  "byopure-whey-2w-isolado-conc": "whey-2w",
+  "byopure-saches": "saches-byopure",
   "sudract-energy-gel-black": "cafeina-gel",
   "body-action-energel-black-30g": "cafeina-gel",
   "dobro-bt-gel-nitrato-30g-com-cafeina": "cafeina-gel",
