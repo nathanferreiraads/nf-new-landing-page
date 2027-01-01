@@ -496,7 +496,8 @@
     {
      "sabor": "Lajotinha",
      "preco": 209.9,
-     "tem": true
+     "tem": true,
+     "vence_em": "2027-03-31"
     }
    ]
   },
@@ -562,7 +563,8 @@
     {
      "sabor": "Pink Lemonade",
      "preco": 11,
-     "tem": true
+     "tem": true,
+     "vence_em": "2027-03-31"
     },
     {
      "sabor": "Pitaya",
@@ -592,7 +594,8 @@
     {
      "sabor": "Jabuticaba",
      "preco": 9.8,
-     "tem": true
+     "tem": true,
+     "vence_em": "2027-03-31"
     },
     {
      "sabor": "Maracujá",
@@ -607,7 +610,8 @@
     {
      "sabor": "Tropical (com cafeína)",
      "preco": 9.8,
-     "tem": true
+     "tem": true,
+     "vence_em": "2027-03-31"
     }
    ]
   },
@@ -786,7 +790,8 @@
    "itens": [
     {
      "preco": 59,
-     "tem": true
+     "tem": true,
+     "vence_em": "2027-03-31"
     }
    ]
   },

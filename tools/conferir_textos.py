@@ -76,4 +76,9 @@ for i, e in E["produtos"].items():
     for p, a, b in minis:
         if a == i and (brl(pr[0]) not in b or b.startswith("a partir de") != (len(pr) > 1)): ruim.append(f"{p} mostra ele por {b!r}")
     for x in ruim: print(f"{i}: {x}"); n += 1
+# 01/01/2027: o gerar_seo.py reescreve o sitemap e o llms-full.txt sem as páginas de produto, e quem as põe de volta é o gerar_produtos.py. Fora de ordem, o Google perdia 79 endereços e nada acusava
+mapa, fichas = rd("sitemap.xml"), rd("llms-full.txt"); proprias = [i for i in E["produtos"] if os.path.exists(os.path.join(R, f"catalogo/{i}/index.html"))]
+for nome, txt in (("sitemap.xml", mapa), ("llms-full.txt", fichas)):
+    fora = [i for i in proprias if f"/catalogo/{i}/" not in txt]
+    if fora: print(f"{nome}: faltam {len(fora)} de {len(proprias)} páginas de produto. Rode na ordem gerar_catalogo.py, gerar_seo.py, gerar_produtos.py"); n += 1
 print(f"{len(P)} páginas lidas, {n} contradições"); sys.exit(1 if n else 0)
